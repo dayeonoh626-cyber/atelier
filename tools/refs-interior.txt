@@ -1,0 +1,34 @@
+scandi: Paimio Chair~파이미오 체어 (알토); Egg (chair)~에그 체어 (야콥센); PH lamp~PH 램프 (헤닝센); Carl Larsson~칼 라르손의 집 그림; Wishbone chair~위시본 체어 (베그너); Artek~아르텍; Villa Mairea~빌라 마이레아 (알토)
+japandi: Katsura Imperial Villa~가쓰라 별궁; Tatami~다다미; Shoji~쇼지; Akari (lamp)~아카리 램프 (노구치); Finn Juhl~핀 율; Kintsugi~킨츠기
+mcm: Eames House~임스 하우스; Eames Lounge Chair~임스 라운지 체어; Farnsworth House~판스워스 하우스; Noguchi table~노구치 테이블; Tulip chair~튤립 체어 (사리넨); Kaufmann Desert House~카우프만 사막 주택; Case Study Houses~케이스 스터디 하우스
+bauhaus: Bauhaus Dessau~바우하우스 데사우 교사; Wassily Chair~바실리 체어 (브로이어); Haus am Horn~하우스 암 호른; Masters' Houses (Dessau)~마이스터하우스; Wagenfeld lamp~바겐펠트 램프; Cesca chair~체스카 체어; Frankfurt kitchen~프랑크푸르트 키친
+wien: Palais Stoclet~스토클레 저택; Wiener Werkstätte~빈 공방; Josef Hoffmann~요제프 호프만; Kolo Moser~콜로 모저; Purkersdorf Sanatorium~푸르커스도르프 요양원; Looshaus~로스하우스; American Bar (Vienna)~아메리칸 바 (로스); Thonet No. 14 chair~토넷 No.14
+biedermeier: Biedermeier~비더마이어 실내; Josef Danhauser~단하우저; Hofmobiliendepot~황실가구관 (빈); Georg Friedrich Kersting~케르스팅의 실내화; Rudolf von Alt~루돌프 폰 알트; Secretary desk~세크리테르; Geymüllerschlössel~가이뮐러슐뢰셀 (빈); Wien Museum~빈 박물관; Sofa~소파의 탄생
+deco: Chrysler Building~크라이슬러 빌딩 로비; Eltham Palace~엘텀 궁; Émile-Jacques Ruhlmann~륄만; Normandie (ship)~노르망디호; Villa Cavrois~빌라 카브루아; Radio City Music Hall~라디오 시티 뮤직 홀
+nouveau: Hôtel Tassel~타셀 저택 (오르타); Casa Batlló~카사 바트요; Victor Horta~빅토르 오르타; Louis Comfort Tiffany~티파니 램프; Hector Guimard~기마르; Mathildenhöhe~마틸덴회에 (다름슈타트); Émile Gallé~갈레
+minimal: Barcelona Pavilion~바르셀로나 파빌리온; Villa Tugendhat~투겐트하트 주택; John Pawson~존 포슨; Donald Judd~도널드 저드 (마파); Tadao Ando~안도 다다오; Barcelona chair~바르셀로나 체어
+industrial: Loft~로프트; Edison screw~에디슨 전구; Tolix~톨릭스 체어; Brick~노출 벽돌; Jieldé~지엘데 램프; Zollverein Coal Mine Industrial Complex~졸페라인 (에센)
+wabi: Wabi-sabi~와비사비; Japanese tea house~다실; Raku ware~라쿠 도자기; Tai-an~다이안 다실; Ryōan-ji~료안지; Kintsugi~킨츠기
+hanok: Hanok~한옥; Bukchon Hanok Village~북촌 한옥마을; Ondol~온돌; Maru (architecture)~마루; Korean furniture~한국 전통 가구; Moon jar~달항아리; Changdeokgung~창덕궁 낙선재
+medit: Santorini~산토리니; Tadelakt~타데락트; Zellige~젤리지; Terracotta~테라코타; Majorelle Garden~마조렐 정원; Trullo~트룰로
+paris: Haussmann's renovation of Paris~오스만 아파트; Herringbone pattern~헤링본 (쇠브롱) 마루; Mansard roof~망사르드 지붕; Chevron (insignia)~쉐브론; Fireplace mantel~벽난로 맨틀; Wainscoting~웨인스코팅
+country: English country house~잉글리시 컨트리 하우스; Chintz~친츠; Aga cooker~아가 쿠커; Laura Ashley~로라 애슐리; Chesterfield (sofa)~체스터필드 소파; Toile de Jouy~투알 드 주이
+farm: Farmhouse~팜하우스; Shiplap~쉽랩; Farmhouse sink~팜하우스 싱크; Barn~헛간; Windsor chair~윈저 체어
+brutal: Barbican Estate~바비칸 단지; Unité d'habitation~위니테 다비타시옹; Béton brut~베통 브뤼; Trellick Tower~트렐릭 타워; Habitat 67~해비타트 67
+memphis: Memphis Group~멤피스 그룹; Ettore Sottsass~소트사스; Carlton (bookcase)~칼튼 책장; Alessandro Mendini~멘디니; Michael Graves~마이클 그레이브스; Postmodern architecture~포스트모던 건축; Terrazzo~테라조; High-pressure laminate~HPL 라미네이트; Postmodernism~포스트모더니즘
+maxi: Leighton House Museum~레이튼 하우스; Strawberry Hill House~스트로베리 힐; Sir John Soane's Museum~존 소안 경 박물관; Wallpaper~벽지; Chinoiserie~시누아즈리
+boho: Rattan~라탄; Macramé~마크라메; Kilim~킬림; Peacock chair~피콕 체어; Suzani (textile)~수자니
+coastal: Shingle style architecture~싱글 스타일; Wicker~위커; Linen~리넨; Beach house~비치 하우스; Board and batten~보드 앤 배튼
+gustav: Gustavian style~구스타비안 양식; Gustav III~구스타브 3세; Mora clock~모라 시계; Gripsholm Castle~그립스홀름 성; Carl Larsson~칼 라르손; Haga Palace~하가 궁; Drottningholm Palace~드로트닝홀름 궁; Kakelugn~카켈룽 (타일 난로); Rococo~로코코의 영향
+alpine: Stube~슈투베; Kachelofen~카헬오펜 (타일 난로); Chalet~샬레; Swiss pine~스톤파인 (치르벤); Bauernmalerei~농가 채색 가구
+baroque: Palace of Versailles~베르사유; Hall of Mirrors~거울의 방; Amalienburg~아말리엔부르크; Schönbrunn Palace~쇤브룬 궁; Belvedere, Vienna~벨베데레; Würzburg Residence~뷔르츠부르크 레지덴츠; Boiserie~부아즈리
+neoclass: Robert Adam~로버트 아담; Syon House~사이언 하우스; Osterley Park~오스털리 파크; Karl Friedrich Schinkel~싱켈; Charlottenhof Palace~샤를로텐호프; Wedgwood~웨지우드 재스퍼웨어
+organic: Fallingwater~낙수장; Taliesin West~탈리아신 웨스트; Isamu Noguchi~노구치; George Nakashima~조지 나카시마; Live edge~라이브 엣지; Pierre Jeanneret~피에르 잔느레 (찬디가르)
+regency: Dorothy Draper~도로시 드레이퍼; The Greenbrier~그린브라이어; Kelly Wearstler~켈리 웨어스틀러; Lucite~루사이트; Velvet~벨벳; Hollywood Regency~할리우드 리젠시
+contemporary: Zaha Hadid~자하 하디드; Patricia Urquiola~파트리시아 우르키올라; Vitra Design Museum~비트라 디자인 뮤지엄; Ronan & Erwan Bouroullec~부홀렉 형제; Hella Jongerius~헬라 용에리위스; Fondation Louis Vuitton~루이비통 재단; Elbphilharmonie~엘프필하모니; VitraHaus~비트라하우스; Open plan~오픈 플랜; Interior design~인테리어 디자인
+altbau: Gründerzeit~그륀더차이트; Altbau~알트바우; Stucco~천장 스투코; Herringbone pattern~헤링본 마루; Kastenfenster~이중 박스창; Tiled stove~타일 난로
+italian: Gio Ponti~지오 폰티; Superleggera~수페르레제라 체어; Arco lamp~아르코 램프; Achille Castiglioni~카스틸리오니; Pirelli Tower~피렐리 타워; Villa Necchi Campiglio~빌라 네키; Carlo Scarpa~카를로 스카르파
+spaceage: Panton Chair~판톤 체어; Ball Chair~볼 체어; Verner Panton~베르너 판톤; Joe Colombo~조 콜롬보; Futuro~푸투로 하우스; Pierre Paulin~피에르 폴랑
+destijl: Rietveld Schröder House~리트펠트 슈뢰더 하우스; Red and Blue Chair~레드 앤 블루 체어; De Stijl~데 스테일; Piet Mondrian~몬드리안; Zig-Zag Chair~지그재그 체어; Café de Unie~카페 드 위니
+shaker: Shakers~셰이커; Hancock Shaker Village~행콕 셰이커 빌리지; Shaker furniture~셰이커 가구; Canterbury Shaker Village~캔터베리 셰이커 빌리지; Oval box~오벌 박스
+arts: Red House, Bexleyheath~레드 하우스 (모리스); William Morris~윌리엄 모리스; Morris & Co.~모리스 상회; Gamble House (Pasadena, California)~갬블 하우스; Hill House, Helensburgh~힐 하우스 (매킨토시); Standen~스탠든; Stickley~스티클리

@@ -1,0 +1,60 @@
+h0: Ancient Egyptian furniture~고대 이집트 가구; Klismos~클리스모스 의자; Roman villa~로마 빌라; Pompeii~폼페이 벽화; House of the Vettii~베티 가의 집
+h1: Gothic furniture~고딕 가구; Gothic art~고딕 미술; Linenfold~리넨폴드 패널; Wartburg~바르트부르크
+h2: Studiolo of Federico da Montefeltro~우르비노 스투디올로; Cassone~카소네; Palazzo Davanzati~팔라초 다반차티; Villa Farnesina~빌라 파르네시나
+h3: Palace of Versailles~베르사유; Hall of Mirrors~거울의 방; Boulle work~불 상감; Upper Belvedere~상궁 벨베데레
+h4: Amalienburg~아말리엔부르크; Sanssouci~상수시; Commode~코모드; Chinoiserie~시누아즈리; Würzburg Residence~뷔르츠부르크 레지덴츠
+h5: Syon House~사이언 하우스; Gustavian style~구스타비안; Charlottenhof Palace~샤를로텐호프; Directoire style~디렉투아르
+h6: Biedermeier~비더마이어; Hofmobiliendepot~황실가구관; Geymüllerschlössel~가이뮐러슐뢰셀; Secretary desk~세크리테르
+h7: Victorian decorative arts~빅토리안 장식미술; Linderhof Palace~린더호프 궁; Neuschwanstein Castle~노이슈반슈타인 실내; Palais Ferstel~팔레 페르스텔
+h8: Thonet~토넷; Bentwood~곡목; Gebrüder Thonet~토넷 형제사; Thonet No. 14 chair~No.14 체어
+h9: Red House, Bexleyheath~레드 하우스; Morris & Co.~모리스 상회; Kelmscott Manor~켈름스콧 매너; Standen~스탠든; Blackwell (house)~블랙웰
+h10: Hôtel Tassel~타셀 저택; Casa Batlló~카사 바트요; Mathildenhöhe~마틸덴회에; Musée de l'École de Nancy~낭시파 미술관; Majolikahaus~마욜리카하우스
+h11: Palais Stoclet~스토클레 저택; Purkersdorf Sanatorium~푸르커스도르프 요양원; Looshaus~로스하우스; Villa Müller~뮐러 주택 (로스); Wiener Werkstätte~빈 공방; Secession Building~분리파 전시관
+h12: Deutscher Werkbund~독일공작연맹; Weissenhof Estate~바이센호프; Fagus Factory~파구스 공장; AEG turbine factory~AEG 터빈 공장
+h13: Rietveld Schröder House~리트펠트 슈뢰더 하우스; Red and Blue Chair~레드 앤 블루 체어; Café de Unie~카페 드 위니; De Stijl~데 스테일
+h14: Bauhaus Dessau~바우하우스 교사; Haus am Horn~하우스 암 호른; Masters' Houses (Dessau)~마이스터하우스; Bauhaus Museum Weimar~바우하우스 박물관 바이마르
+h15: Chrysler Building~크라이슬러 빌딩; Eltham Palace~엘텀 궁; Villa Cavrois~빌라 카브루아; Normandie (ship)~노르망디호
+h16: Villa Savoye~빌라 사보아; Villa Tugendhat~투겐트하트; Barcelona Pavilion~바르셀로나 파빌리온; Unité d'habitation~위니테 다비타시옹
+h17: Eames House~임스 하우스; Case Study Houses~케이스 스터디 하우스; Finn Juhl's House~핀 율 하우스; Villa Mairea~빌라 마이레아
+h18: Panton Chair~판톤 체어; Futuro~푸투로; Ball Chair~볼 체어; Visiona~비시오나
+h19: Memphis Group~멤피스 그룹; Postmodern architecture~포스트모던 건축; Neue Staatsgalerie~슈투트가르트 신국립미술관; Haas Haus~하스하우스
+h20: Minimalism~미니멀리즘; Therme Vals~발스 온천; Chinati Foundation~치나티 재단; Neues Museum~신박물관 (치퍼필드)
+h21: Bosco Verticale~보스코 베르티칼레; Passive house~패시브하우스; Cross-laminated timber~CLT; Vitra Design Museum~비트라 디자인 뮤지엄
+h22: Hanok~한옥; Bukchon Hanok Village~북촌 한옥마을; Apartment~아파트; Ondol~온돌; Namsangol Hanok Village~남산골 한옥마을
+i0: Thonet No. 14 chair~No.14 체어; Bentwood~곡목
+i1: Sitzmaschine~지츠마쉬네; Josef Hoffmann~호프만 가구
+i2: Kubus (furniture)~쿠부스 암체어; Wiener Werkstätte~빈 공방
+i3: Red and Blue Chair~레드 앤 블루 체어
+i4: Wassily Chair~바실리 체어
+i5: Cesca chair~체스카 체어
+i6: MR10 chair~MR10 체어; Weissenhof Estate~바이센호프
+i7: Barcelona chair~바르셀로나 체어; Barcelona Pavilion~바르셀로나 파빌리온
+i8: LC4 chaise longue~LC4 셰이즈 롱
+i9: LC2 (chair)~LC2
+i10: Zig-Zag Chair~지그재그 체어
+i11: PH lamp~PH 램프
+i12: Ant (chair)~앤트 체어
+i13: Series 7 chair~시리즈 7
+i14: Egg (chair)~에그 체어; SAS Royal Hotel~SAS 로열 호텔
+i15: Wishbone chair~위시본 체어
+i16: Womb chair~움 체어
+i17: Tulip chair~튤립 체어
+i18: Eames Lounge Chair~임스 라운지 체어
+i19: Eames Fiberglass Armchair~임스 쉘 체어
+i20: Noguchi table~노구치 테이블
+i21: Akari (lamp)~아카리 램프
+i22: Ball Chair~볼 체어
+i23: Panton Chair~판톤 체어
+i24: Arco lamp~아르코 램프
+i25: Togo (sofa)~토고 소파; Ligne Roset~리네 로제
+i26: Tolomeo desk lamp~톨로메오; Artemide~아르테미데
+i27: Atollo~아톨로; Oluce~올루체
+i28: USM Haller~USM 할러
+i29: Frankfurt kitchen~프랑크푸르트 키친
+m_wood: Oak~오크; Walnut~월넛; Ash tree~애쉬; Beech~너도밤나무; Swiss pine~잣나무 (치르벤); Larch~낙엽송; Parquetry~쪽매 마루; Herringbone pattern~헤링본; Wood grain~나뭇결; Teak~티크
+m_stone: Carrara marble~카라라 대리석; Calacatta marble~칼라카타; Travertine~트래버틴; Limestone~라임스톤; Terrazzo~테라조; Slate~슬레이트; Onyx~오닉스; Granite~화강석; Marble~대리석
+m_tile: Zellige~젤리주; Encaustic tile~엔커스틱 타일; Subway tile~서브웨이 타일; Mosaic~모자이크; Terracotta~테라코타; Delftware~델프트 타일; Azulejo~아줄레주; Porcelain tile~포셀린 타일
+m_textile: Linen~리넨; Bouclé~부클레; Velvet~벨벳; Wool~울; Kilim~킬림; Persian carpet~페르시안 카펫; Toile de Jouy~투알 드 주이; Loden~로덴
+m_metal: Brass~황동; Patina~파티나; Bronze~청동; Stainless steel~스테인리스; Corten steel~코르텐강; Wrought iron~연철; Chrome plating~크롬 도금
+m_finish: Tadelakt~타데락트; Venetian plaster~베네치안 플라스터; Lime plaster~석회 미장; Microcement~마이크로시멘트; Stucco~스투코; Exposed concrete~노출 콘크리트; Linoleum~리놀륨; Wallpaper~벽지
+sys: Kachelofen~카헬오펜; Underfloor heating~바닥 난방; Ondol~온돌; Radiator~라디에이터; Heat recovery ventilation~열회수 환기; Roller shutter~롤러 셔터; Window~창호; Pendant light~펜던트 조명
