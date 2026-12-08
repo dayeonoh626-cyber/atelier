@@ -88,19 +88,17 @@ I|Hollyhock_kitchen.jpg|주방
 I|Hollyhock_House_exterior_(color).jpg|외관
 I|Exterior_view_of_the_Hollyhock_House,_Los_Angeles,_1921_(shulman-1997-JS-217-ISLA).jpg|외관 (줄리어스 슐먼 사진)
 #soane
-P|Sir John Soane's House and Museum; plans of the basement and Wellcome V0013535.jpg|?
-I|2025-09-18 Inside Sir John Soane's Museum - 08.jpg|?
-I|2025-09-18 Inside Sir John Soane's Museum - 03.jpg|?
-I|2025-09-18 Inside Sir John Soane's Museum - 19.jpg|?
-I|2025-09-18 Inside Sir John Soane's Museum - 11.jpg|?
-I|2025-09-18 Inside Sir John Soane's Museum - 06.jpg|?
-I|2025-09-18 Inside Sir John Soane's Museum - 16.jpg|?
-I|Sir John Soane's House and Museum; the picture gallery at gr Wellcome V0013536.jpg|?
-I|Soane Breakfast Room ILN 1864.jpg|?
-I|Sir John Soane's House and Museum; the dressing room at grou Wellcome V0013539.jpg|?
+P|Sir John Soane's House and Museum; plans of the basement and Wellcome V0013535.jpg|지하층·1층 평면 (19세기 석판화)
+I|2025-09-18 Inside Sir John Soane's Museum - 08.jpg|돔(Dome): 천창 아래 여러 층을 관통하는 조각 전시 공간
+I|2025-09-18 Inside Sir John Soane's Museum - 03.jpg|좁은 방을 가득 채운 수집품과 붙박이 진열장
+I|2025-09-18 Inside Sir John Soane's Museum - 19.jpg|노란 벽의 응접실(Drawing Room)
+I|2025-09-18 Inside Sir John Soane's Museum - 11.jpg|돔 공간을 올려다본 모습
+I|2025-09-18 Inside Sir John Soane's Museum - 06.jpg|돔 벽면의 고대 건축 파편
+I|Sir John Soane's House and Museum; the picture gallery at gr Wellcome V0013536.jpg|그림 전시실: 접이식 벽판에 그림을 겹겹이 건 모습 (19세기 석판화)
+I|Soane Breakfast Room ILN 1864.jpg|조찬실: 낮은 돔과 볼록거울 (1864년 판화)
 #lovell-beach
-P|Lovell Beach House drawing.png|?
-P|Lovell Beach House drawing2.JPG|?
+P|Lovell Beach House drawing.png|생활층 평면도: 주방·식당·2층 높이 거실
+P|Lovell Beach House drawing2.JPG|북측 입면도 (HABS)
 I|CLERESTORY, LIVING AREA - Lovell Beach House, 1242 West Ocean Front, Newport Beach, Orange County, CA HABS CAL,30-NEWBE,1-8.tif|거실 영역과 고측창
 I|CLERESTORY, DINING AREA - Lovell Beach House, 1242 West Ocean Front, Newport Beach, Orange County, CA HABS CAL,30-NEWBE,1-9.tif|식당 영역과 고측창
 I|Lovell House bedroom interior HABS CAL,30-NEWBE,1-10.jpg|침실 (HABS)
@@ -108,3 +106,21 @@ I|DOORS AND BUILT-IN DRAWERS, BEDROOM - Lovell Beach House, 1242 West Ocean Fron
 I|ENTRANCE PLATFORM, NORTH (KITCHEN) STAIRS IN BACKGROUND - Lovell Beach House, 1242 West Ocean Front, Newport Beach, Orange County, CA HABS CAL,30-NEWBE,1-5.tif|진입 플랫폼과 주방 쪽 계단
 I|THREE CENTRAL BAYS, WEST ELEVATION - Lovell Beach House, 1242 West Ocean Front, Newport Beach, Orange County, CA HABS CAL,30-NEWBE,1-3.tif|서측 입면의 콘크리트 프레임
 I|NORTH ELEVATION, CLOSE VIEW - Lovell Beach House, 1242 West Ocean Front, Newport Beach, Orange County, CA HABS CAL,30-NEWBE,1-7.tif|북측 입면
+#villa-muller
+P|Müller villa.jpg|?
+I|Salone Villa Müller.jpg|?
+I|Sala da pranzo Villa Müller.jpg|?
+I|Boudoir 1 Villa Müller.jpg|?
+I|Biblioteca Villa Müller.jpg|?
+I|Vestibolo villa Müller.jpg|?
+I|Cucina Villa Müller.jpg|?
+I|Camera bambini Villa Müller.jpg|?
+I|Sala da pranzo estiva Villa Müller.jpg|?
+I|Villa Muller 054.jpg|?
+#villa-mairea
+P|Esquemas espacios Interiores.jpg|?
+P|Emplaçament.jpg|?
+I|Villa Mairea living room.jpg|?
+I|Villa Mairea interior.jpg|?
+I|Mairea bookshelves.jpg|?
+I|Villa Mairea bookshelves.jpg|?

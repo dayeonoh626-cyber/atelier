@@ -98,4 +98,10 @@
 {"id":"kelmscott","w":"Kelmscott Manor","q":["Kelmscott Manor plan"]},
 {"id":"horta-house","w":"Horta Museum","q":["Maison Horta plan"]},
 {"id":"tassel","w":"Hôtel Tassel","q":["Hôtel Tassel plan"]},
-{"id":"hvitrask2","w":"Villa Stenersen","q":["Villa Stenersen plan"]}]
+{"id":"hvitrask2","w":"Villa Stenersen","q":["Villa Stenersen plan"]},
+{"id":"baek-inje","w":"Baek In-je House","q":["백인제 가옥","Baek Inje House","Baek In-je house interior"]},
+{"id":"rosenbaum-habs","w":"","q":["Rosenbaum House Florence Alabama HABS sheet","Rosenbaum House floor plan"]},
+{"id":"hvitrask-plan","w":"","q":["Hvitträsk pohjapiirustus","Hvitträsk pohjakaava","Hvitträsk plan"]},
+{"id":"seoul-apt","w":"","q":["아파트 평면도","Korean apartment floor plan","Mapo apartment plan"]},
+{"id":"leighton-plan","w":"","q":["Leighton House plan Aitchison","Leighton House ground plan"]},
+{"id":"tugendhat-plan","w":"","q":["Tugendhat Grundriss","Vila Tugendhat půdorys","Tugendhat floor plan"]}]
