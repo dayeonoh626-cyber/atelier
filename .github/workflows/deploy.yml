@@ -1,8 +1,13 @@
-# 정적 앱을 GitHub Pages로 배포 (Settings → Pages → Source: GitHub Actions)
+# Builds and deploys the static app to GitHub Pages (Settings → Pages → Source: GitHub Actions).
+# Like Kiosk, a schedule refreshes the "영상" channel feed: tools/fetch-videos.js reads the
+# YouTube RSS feeds in tools/channels.json and writes data/videos.json into the build only,
+# so there are no bot commits. If the fetch fails, the committed data/videos.json is used.
 name: Deploy
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,10 +21,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Refresh video feed
+        run: node tools/fetch-videos.js || echo "::warning::video feed refresh failed, keeping committed data/videos.json"
+      - name: Refresh reel feeds (news, shorts, TikTok)
+        run: |
+          for s in news shorts tiktok; do
+            if [ -f "tools/fetch-$s.js" ]; then
+              node "tools/fetch-$s.js" || echo "::warning::$s refresh failed, keeping committed data/$s.json"
+            fi
+          done
       - name: Prepare site
         run: |
           mkdir _site
-          cp -r index.html manifest.webmanifest sw.js css js icons _site/
+          cp -r index.html manifest.webmanifest sw.js css js data icons _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

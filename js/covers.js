@@ -1,0 +1,23 @@
+// Hand-picked feed covers where the default lead image was a logo, map, chart or portrait.
+// Chosen from each reference gallery after a visual review (contact sheet).
+window.COVERS={"int:japandi":"6/68/Youkoukan06n4592.jpg",
+"int:wien":"1/1e/View_of_the_Dining_Room_at_Palais_Stoclet.jpg",
+"int:medit":"3/35/%D9%86%D8%B8%D8%B1%D8%A9_%D9%85%D9%82%D8%B1%D8%A8%D8%A9_%D9%84%D9%84%D8%B2%D9%84%D9%8A%D8%AC_%D9%81%D9%8A_%D9%85%D8%AF%D8%B1%D8%B3%D8%A9_%D8%A7%D8%A8%D9%86_%D9%8A%D9%88%D8%B3%D9%81.jpeg",
+"int:brutal":"e/e3/Habitat_panorama.jpg",
+"int:boho":"1/1d/Kermina_Suzani.jpg",
+"int:coastal":"6/64/Luxury_waterfront_townhomes_in_Maryland_.jpeg",
+"int:italian":"0/0b/Villa_Necchi_Campiglio_-_the_green_room.jpg",
+"a:deco":"4/46/Zeppelin_bij_Empire_State_Building_in_aanbouw_-_Zeppelin_near_the_Empire_State_Building_under_construction_%286943970242%29.jpg",
+"a:brutal":"7/7d/Salk_Institute_2.jpg",
+"a:hightech":"f/f3/Lloyd%27s_12.jpg",
+"a:decon":"c/c7/Museo_Guggenheim%2C_Bilbao_%2831273245344%29.jpg",
+"a:regional":"6/61/7132_hotel.jpg",
+"a:param":"e/eb/%E2%80%9CAr%C5%9F%C4%B1n_mal_alan%E2%80%9D_filminin_r%C9%99ngli_formatda_premyeras%C4%B1.jpg",
+"a:sustain":"a/a4/Passive_house_in_La_Crosse.jpg",
+"a:kmodern":"5/5e/Seoul_City_Hall_from_Plaza.jpg",
+"g:schiele":"d/d0/Egon_Schiele_069.jpg",
+"g:brucke":"b/b8/Kirchner_1909_Marzella.jpg",
+"g:cub":"3/3c/Le_Canigou_Juan_Gris.jpeg",
+"g:futur":"f/fe/Umberto_Boccioni_001.jpg",
+"g:action":"0/06/Arnulf_Rainer%2C_Sternsucher%2C_1994%2C_ein_Film_von_Herbert_Br%C3%B6dl.jpg",
+"g:paik":"a/a9/Korea-Nam_June_Paik-One_hundread-and-eight_Tourments.jpg"};

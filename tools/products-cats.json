@@ -1,0 +1,7 @@
+[{"id":"chair","g":"가구","n":"의자","en":"Chairs"},{"id":"lounge","g":"가구","n":"라운지체어·소파","en":"Lounge & Sofas"},{"id":"table","g":"가구","n":"테이블·데스크","en":"Tables & Desks"},{"id":"storage","g":"가구","n":"수납·선반","en":"Storage & Shelving"},{"id":"bed","g":"가구","n":"침대·데이베드","en":"Beds & Daybeds"},
+{"id":"pendant","g":"조명","n":"펜던트","en":"Pendants"},{"id":"lamp","g":"조명","n":"테이블·플로어 램프","en":"Table & Floor Lamps"},{"id":"wall","g":"조명","n":"벽·천장·매입 조명","en":"Wall, Ceiling & Recessed"},
+{"id":"vase","g":"소품·오브제","n":"화병·도자·오브제","en":"Vases & Objects"},{"id":"textile","g":"소품·오브제","n":"러그·텍스타일","en":"Rugs & Textiles"},{"id":"mirror","g":"소품·오브제","n":"거울·시계·액세서리","en":"Mirrors, Clocks & Accessories"},{"id":"tableware","g":"소품·오브제","n":"테이블웨어","en":"Tableware"},
+{"id":"molding","g":"마감재","n":"몰딩·걸레받이·로제트","en":"Mouldings"},{"id":"tile","g":"마감재","n":"타일","en":"Tiles"},{"id":"wallpaper","g":"마감재","n":"벽지·페인트","en":"Wallpaper & Paint"},{"id":"floor","g":"마감재","n":"바닥재(마루·리놀륨·석재)","en":"Flooring"},
+{"id":"faucet","g":"욕실","n":"수전·샤워","en":"Taps & Showers"},{"id":"basin","g":"욕실","n":"세면대·욕조","en":"Basins & Baths"},{"id":"wc","g":"욕실","n":"변기·비데","en":"WC & Bidets"},
+{"id":"kitchen","g":"주방","n":"주방 시스템·싱크","en":"Kitchens & Sinks"},{"id":"kfaucet","g":"주방","n":"주방 수전·온수탭","en":"Kitchen Taps"},{"id":"appliance","g":"주방","n":"후드·쿡탑·가전","en":"Hoods, Hobs & Appliances"},
+{"id":"handle","g":"하드웨어","n":"도어핸들·손잡이","en":"Door Handles"},{"id":"switch","g":"하드웨어","n":"스위치·콘센트","en":"Switches & Sockets"}]
