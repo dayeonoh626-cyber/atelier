@@ -42,8 +42,15 @@ const prodsOfDes = d => { const ks = surnames(d.en); return PRODUCTS_.filter(p =
 const projsOfDes = d => { const ks = surnames(d.en); return PROJECTS_.filter(j => ks.some(k => new RegExp(`\\b${k}\\b`).test(norm(j.d)))); };
 const projById = id => PROJECTS_.find(j => j.id === id);
 // products named in a project's "prod" notes
-const prodsInProject = j => PRODUCTS_.filter(p => p.n.length > 2 && (j.prod || []).some(t => norm(t).includes(norm(p.n))));
-const projsWithProd = p => PROJECTS_.filter(j => p.n.length > 2 && (j.prod || []).some(t => norm(t).includes(norm(p.n))));
+// a product counts as "in" a project when a room item points at it (pid) or a listed piece names it
+const itemIs = (it, p) => it.pid === p.id || (p.n.length > 2 && norm(it.n || "").includes(norm(p.n)));
+const prodsInProject = j => PRODUCTS_.filter(p => (p.n.length > 2 && (j.prod || []).some(t => norm(t).includes(norm(p.n)))) || (j.rooms || []).some(r => (r.items || []).some(it => itemIs(it, p))));
+const projsWithProd = p => PROJECTS_.filter(j => prodsInProject(j).includes(p));
+// where exactly: [{ j, r, it }] for each room that holds the product (r is null for project-level mentions)
+const prodSightings = p => PROJECTS_.flatMap(j => {
+  const rs = (j.rooms || []).flatMap(r => (r.items || []).filter(it => itemIs(it, p)).map(it => ({ j, r, it })));
+  return rs.length ? rs : prodsInProject(j).includes(p) ? [{ j, r: null, it: null }] : [];
+});
 const projCover = j => j.img?.[0]?.[0] || j.plan?.[0]?.[0];
 const desCover = d => d.works?.[0]?.[0];
 

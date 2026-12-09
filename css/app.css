@@ -670,3 +670,11 @@ a.icard:hover { box-shadow: inset 0 0 0 1px var(--ink); }
 .colp .q .fr { aspect-ratio: 1; border-radius: var(--r-sm); background: #fff; }
 .colp .go { margin-top: 12px; font-size: 13.5px; font-weight: 650; display: inline-flex; align-items: center; gap: 4px; }
 .colp:hover .go { color: var(--accent); }
+/* product: interiors that use it */
+.sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+.scard { display: flex; flex-direction: column; gap: 10px; }
+.scard .fr { aspect-ratio: 4 / 3; border-radius: var(--r-md); }
+.scard .in { display: flex; flex-direction: column; gap: 3px; }
+.scard b { font-family: var(--serif); font-size: 18px; font-weight: 600; }
+.scard small { color: var(--muted); font-size: 12.5px; }
+.scard:hover b { text-decoration: underline; text-underline-offset: 3px; }

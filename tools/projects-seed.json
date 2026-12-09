@@ -71,6 +71,61 @@
     "외관"
    ]
   ],
+  "rooms": [
+   {
+    "id": "living",
+    "n": "거실·침실 영역",
+    "en": "Living area",
+    "t": "유리벽으로 둘러싸인 하나의 큰 방을 나무 코어가 거실·식사·침실 영역으로 나눈다. 바닥은 이탈리아산 트래버틴, 천장은 흰 플라스터로 마감해 재료 수를 최소화했다. 커튼을 치고 걷는 것이 유일한 공간 조절 장치다.",
+    "img": [
+     [
+      "6/62/Farnsworth_House_Interior.jpg",
+      "거실",
+      "사방 유리벽: 커튼이 유일한 칸막이"
+     ],
+     [
+      "5/5a/Farnsworth_House_by_Mies_Van_Der_Rohe_-_interior_fireplace.jpg",
+      "벽난로",
+      "코어 벽에 붙은 벽난로가 거실의 중심"
+     ],
+     [
+      "8/8b/Farnsworth_House_by_Mies_Van_Der_Rohe_-_interior.jpg",
+      "거실 영역: 바르셀로나 체어가 놓인 현재 연출",
+      "가구 배치만으로 영역을 나눈다"
+     ]
+    ],
+    "items": [
+     {
+      "n": "Barcelona Chair",
+      "ko": "바르셀로나 체어",
+      "d": "Ludwig Mies van der Rohe, Lilly Reich",
+      "b": "Knoll",
+      "y": 1929,
+      "pid": "knoll-barcelona",
+      "m": "크롬 도금 스틸 프레임, 가죽 쿠션",
+      "note": "현재 박물관 실내 연출에 놓인 미스의 의자 — 넓은 바닥 위에서 가구가 공간의 중심을 만든다"
+     }
+    ]
+   },
+   {
+    "id": "kitchen",
+    "n": "주방",
+    "en": "Kitchen",
+    "t": "코어의 한쪽 면 전체를 일렬형 주방으로 쓰고, 맞은편은 유리벽이라 요리하면서도 숲을 본다. 수납과 설비를 모두 나무 코어 안에 감췄다.",
+    "img": [
+     [
+      "d/d4/Farnsworth_House_by_Mies_Van_Der_Rohe_-_interior_kitchen.jpg",
+      "코어에 붙은 주방",
+      "코어 측면에 일렬로 붙인 갤리 키친"
+     ],
+     [
+      "9/93/FarnsworthHouse-Mies-3.jpg",
+      "코어 옆 일렬형 주방",
+      "나무 코어 수납과 유리벽 사이의 좁은 통로"
+     ]
+    ]
+   }
+  ],
   "visit": "현재 박물관(National Trust for Historic Preservation 소유)으로 가이드 투어 운영",
   "wiki": "Farnsworth House"
  },
@@ -138,72 +193,51 @@
     "안방 테라스에서 본 폭포"
    ]
   ],
+  "rooms": [
+   {
+    "id": "living",
+    "n": "거실",
+    "en": "Living room",
+    "t": "원래 있던 바위가 벽난로 앞 바닥 위로 솟아 있고, 바닥은 왁스를 먹인 판석이다. 천장이 낮고 창이 수평으로 길게 이어져 시선이 숲으로 흘러간다. 바닥의 유리 해치를 열면 계단으로 바로 계곡 물가에 내려갈 수 있다.",
+    "img": [
+     [
+      "b/ba/Fallingwater_-_Living_Room_from_Kitchen_-_HABS_PA%2C26-OHPY.V%2C1-48.jpg",
+      "주방 쪽에서 본 거실 (HABS)",
+      "바닥의 판석과 낮은 천장"
+     ],
+     [
+      "8/8a/Fallingwater_sitting_area.jpg",
+      "거실 좌석 공간",
+      "창가를 따라 붙박이 좌석"
+     ],
+     [
+      "e/e4/Fallingwater_interior.JPG",
+      "거실",
+      ""
+     ],
+     [
+      "3/35/Fallingwater_-_ob%C3%BDvac%C3%AD_pokoj_6.png",
+      "거실에서 계곡으로 내려가는 해치 계단",
+      "거실 바닥의 해치를 열면 계곡으로 내려가는 계단"
+     ]
+    ]
+   },
+   {
+    "id": "terrace",
+    "n": "테라스",
+    "en": "Terraces",
+    "t": "각 침실에 딸린 캔틸레버 테라스가 실내 면적만큼 넓다. 테라스 난간은 둥근 모서리의 콘크리트 판으로, 집 전체의 수평선을 만든다.",
+    "img": [
+     [
+      "d/d3/Fallingwater%2C_Stewart_Township%2C_Fayette_County%2C_Pennsylvania_-_20211018_-_04_-_waterfall_seen_from_terrace_off_master_bedroom.jpg",
+      "안방 테라스에서 본 폭포",
+      "침실마다 딸린 테라스"
+     ]
+    ]
+   }
+  ],
   "visit": "Western Pennsylvania Conservancy가 박물관으로 운영, 가이드 투어(예약)",
   "wiki": "Fallingwater"
- },
- {
-  "id": "eames-house",
-  "era": "classic",
-  "n": "임스 하우스 (케이스 스터디 하우스 No. 8)",
-  "en": "Eames House (Case Study House No. 8)",
-  "d": "Charles Eames, Ray Eames",
-  "y": "1945–1949",
-  "loc": "Pacific Palisades, 로스앤젤레스, 미국",
-  "cc": "US",
-  "lat": 34.02972,
-  "lng": -118.51944,
-  "type": "단독주택 + 작업실",
-  "area": 140,
-  "an": "주거동 1,500 sq ft (스튜디오동 93㎡ 별도), Wikipedia(EN)",
-  "st": [
-   "mcm"
-  ],
-  "ar": "intl",
-  "t": "잡지 《Arts & Architecture》의 케이스 스터디 하우스 프로그램으로 지어진 임스 부부의 자택 겸 스튜디오다. 카탈로그에서 주문한 기성 철골·창호 부재로 지었고, 패널마다 다른 색과 재료를 끼워 몬드리안 같은 입면을 만들었다. 주거동과 스튜디오동 두 상자를 마당을 사이에 두고 일렬로 놓았고, 안은 부부가 평생 모은 물건과 직접 디자인한 가구로 채워졌다.",
-  "pts": [
-   "주거동과 스튜디오동을 분리하고 그 사이를 중정으로 비워 '일과 생활'을 나눈다",
-   "주거동 거실은 2층 높이의 오픈 공간, 침실은 메자닌으로 거실을 내려다본다",
-   "표준 규격 철골 프레임 덕분에 평면이 일정한 모듈(베이)로 나뉜다 — 치수감 연습에 좋은 예",
-   "옹벽(언덕) 쪽에 길게 붙여 배치해 앞의 초원과 유칼립투스 숲을 남겼다",
-   "가구·오브제·식물이 인테리어의 주인공: 구조는 배경에 머문다"
-  ],
-  "prod": [
-   "임스 부부 자신이 디자인한 가구(플라이우드·파이버글라스 의자 등)"
-  ],
-  "plan": [
-   [
-    "6/61/Plantas_Casa_Eames.jpg",
-    "평면도: 주거동과 스튜디오동"
-   ]
-  ],
-  "img": [
-   [
-    "7/77/Eames_House_Interior.jpg",
-    "2층 높이 거실 (전시 사진)"
-   ],
-   [
-    "a/a9/Eames-House-Case-Study-House-No-8-Pacific-Palisades-California-04-2014a.jpg",
-    "유칼립투스 숲 뒤의 주거동 외관"
-   ],
-   [
-    "7/75/Eames-House-Case-Study-House-No-8-Pacific-Palisades-California-04-2014b.jpg",
-    "외관"
-   ],
-   [
-    "f/f3/Eames-House-Case-Study-House-No-8-Pacific-Palisades-California-04-2014c.jpg",
-    "스튜디오동 외관"
-   ],
-   [
-    "0/0b/Case_Study_House_8_%28Eames_House%29_%2849842290206%29.jpg",
-    "외관"
-   ],
-   [
-    "d/df/Case_Study_House_8_%28Eames_House%29_%2849841752358%29.jpg",
-    "외관"
-   ]
-  ],
-  "visit": "Eames Foundation이 관리, 외부 및 실내 관람은 사전 예약제",
-  "wiki": "Eames House"
  },
  {
   "id": "schroder",
@@ -262,6 +296,36 @@
     "b/bf/Wastafel_in_het_Rietveld_Schr%C3%B6der_Huis%2C_RP-F-2016-129.jpg",
     "세면대"
    ]
+  ],
+  "rooms": [
+   {
+    "id": "upper",
+    "n": "2층 생활층",
+    "en": "Upper floor",
+    "t": "미닫이 칸막이를 모두 열면 거실·식당·침실이 하나의 큰 방이 되고, 닫으면 아이들 방이 따로 생긴다. 방마다 세면대와 붙박이 수납을 넣어 칸막이를 닫아도 각 방이 독립적으로 쓰인다.",
+    "img": [
+     [
+      "0/09/Rietveld_Schroeder_Huis_Utrecht_Upper_Interior.jpg",
+      "2층: 칸막이를 연 열린 공간",
+      "칸막이를 열면 하나의 큰 방"
+     ],
+     [
+      "7/74/%D0%94%D0%BE%D0%BC_%D0%A8%D1%80%D1%91%D0%B4%D0%B5%D1%80_-_%D0%BA%D0%BE%D0%BC%D0%BD%D0%B0%D1%82%D0%B0_%D1%81%D1%8B%D0%BD%D0%B0_%281%29.jpg",
+      "아들 방",
+      ""
+     ],
+     [
+      "c/c0/Stapelkast_in_het_Rietveld_Schr%C3%B6der_Huis%2C_RP-F-2016-128.jpg",
+      "붙박이 수납장",
+      "붙박이 수납"
+     ],
+     [
+      "b/bf/Wastafel_in_het_Rietveld_Schr%C3%B6der_Huis%2C_RP-F-2016-129.jpg",
+      "세면대",
+      "방마다 붙박이 세면대"
+     ]
+    ]
+   }
   ],
   "visit": "위트레흐트 중앙박물관(Centraal Museum)이 운영, 사전 예약 투어",
   "wiki": "Rietveld Schröder House"
@@ -336,6 +400,198 @@
    [
     "4/44/Robie_House_Interior_HABS_ILL%2C16-CHIG%2C33-7.jpg",
     "실내 (HABS)"
+   ],
+   [
+    "9/9c/Living_Room_Window%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL_-_54213920523.jpg",
+    "거실"
+   ],
+   [
+    "8/8b/Dining_Room_Door%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL.jpg",
+    "식당"
+   ],
+   [
+    "8/84/Dining_Room%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL_-_54213690361.jpg",
+    "식당"
+   ],
+   [
+    "3/35/Staircase%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL_-_54214044195.jpg",
+    "계단"
+   ],
+   [
+    "5/5f/Staircase%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL.jpg",
+    "계단"
+   ]
+  ],
+  "rooms": [
+   {
+    "id": "living",
+    "n": "거실",
+    "en": "Living room",
+    "t": "2층 주층의 남쪽 절반을 차지하는 긴 방으로, 벽난로 굴뚝이 거실과 식당을 나누지만 굴뚝 위쪽은 열려 있어 천장이 두 방을 이어 준다. 남쪽 벽 전체가 아트 글라스 프렌치 도어로 발코니에 열린다.",
+    "img": [
+     [
+      "5/58/Living_Room_Fireplace%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL.jpg",
+      "거실 벽난로",
+      ""
+     ],
+     [
+      "3/35/Living_Room_Hallway%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL_-_54214078535.jpg",
+      "거실과 이어진 복도",
+      ""
+     ],
+     [
+      "a/af/Living_Room_Windows%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL.jpg",
+      "거실 창",
+      ""
+     ],
+     [
+      "5/55/Living_Room_Cabinet%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL.jpg",
+      "거실 붙박이장",
+      ""
+     ],
+     [
+      "9/9c/Living_Room_Window%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL_-_54213920523.jpg",
+      "거실",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "dining",
+    "n": "식당",
+    "en": "Dining room",
+    "t": "거실과 같은 축선 위, 벽난로 건너편 공간이다. 높은 등받이 의자들이 식탁을 둘러싸 넓은 오픈 플랜 안에 아늑한 '방 속의 방'을 만든다.",
+    "img": [
+     [
+      "c/c0/Dining_Room%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL_-_54213655576.jpg",
+      "식당",
+      ""
+     ],
+     [
+      "f/fc/Dining_Room_Ceiling%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL.jpg",
+      "식당 천장",
+      ""
+     ],
+     [
+      "8/8b/Dining_Room_Door%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL.jpg",
+      "식당",
+      ""
+     ],
+     [
+      "8/84/Dining_Room%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL_-_54213690361.jpg",
+      "식당",
+      ""
+     ]
+    ],
+    "items": [
+     {
+      "n": "Robie House dining chair",
+      "ko": "로비 하우스 하이백 다이닝 체어",
+      "d": "Frank Lloyd Wright",
+      "y": 1909,
+      "m": "오크",
+      "note": "등받이가 사람 키만큼 높아 식탁 둘레에 벽처럼 선다 — 식탁 모서리 기둥의 조명과 한 세트로 디자인되었다"
+     }
+    ]
+   },
+   {
+    "id": "stair",
+    "n": "계단",
+    "en": "Stair",
+    "t": "현관에서 주층으로 올라가는 계단으로, 낮은 천장 아래를 지나 밝은 거실로 나서게 하는 '압축 후 확장' 동선의 일부다.",
+    "img": [
+     [
+      "3/35/Staircase%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL_-_54214044195.jpg",
+      "계단",
+      ""
+     ],
+     [
+      "5/5f/Staircase%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL.jpg",
+      "계단",
+      ""
+     ],
+     [
+      "6/63/Stairway_Ceiling%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL_-_54213657436.jpg",
+      "계단",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "playroom",
+    "n": "1층 놀이방",
+    "en": "Playroom",
+    "t": "1층에는 당구실과 아이들 놀이방이 있어 정원과 바로 이어진다. 아트 글라스 창이 낮은 위치에 있다.",
+    "img": [
+     [
+      "7/79/Playroom%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL_-_54212739037.jpg",
+      "1층 놀이방",
+      ""
+     ],
+     [
+      "1/15/Playroom_Window%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL_-_54213885223.jpg",
+      "1층 놀이방",
+      ""
+     ],
+     [
+      "3/32/Playroom%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL.jpg",
+      "1층 놀이방",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "bed",
+    "n": "침실",
+    "en": "Bedrooms",
+    "t": "3층 침실층으로, 넓은 처마 아래 띠창이 이어진다.",
+    "img": [
+     [
+      "a/a1/Bedroom_Fireplace%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL.jpg",
+      "침실",
+      ""
+     ],
+     [
+      "f/fd/Bedroom%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL_-_54213897818.jpg",
+      "침실",
+      ""
+     ],
+     [
+      "1/1a/Bedroom_Windows%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL_-_54213664781.jpg",
+      "침실",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "bath",
+    "n": "욕실",
+    "en": "Bathroom",
+    "t": "원래 타일과 설비가 남아 있는 욕실.",
+    "img": [
+     [
+      "d/dd/Bathroom%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL.jpg",
+      "욕실",
+      ""
+     ],
+     [
+      "f/fe/Bathroom%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL_-_54213659921.jpg",
+      "욕실",
+      ""
+     ]
+    ]
+   }
+  ],
+  "det": [
+   [
+    "f/fc/Dining_Room_Ceiling%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL.jpg",
+    "식당 천장의 목재 띠와 조명",
+    "천장 목재 띠가 공간의 축을 그린다"
+   ],
+   [
+    "5/55/Living_Room_Cabinet%2C_Frederick_C._Robie_House%2C_Woodlawn_Avenue_and_58th_Street%2C_Hyde_Park%2C_Chicago%2C_IL.jpg",
+    "거실 붙박이장",
+    "가구가 벽과 한 몸이 된 디테일"
    ]
   ],
   "visit": "Frank Lloyd Wright Trust가 운영, 가이드 투어",
@@ -399,6 +655,43 @@
    [
     "4/44/The_Hill_House%2C_Helensburgh_01.jpg",
     "외관"
+   ]
+  ],
+  "rooms": [
+   {
+    "id": "drawing",
+    "n": "응접실",
+    "en": "Drawing room",
+    "t": "흰 벽에 장미 스텐실을 두르고, 창가 좌석·피아노 알코브 등 기능별 자리를 나눈 L자형 방이다. 여름과 겨울에 쓰는 자리를 따로 두었다고 알려져 있다.",
+    "img": [
+     [
+      "3/3d/Hill_House_drawing_room_1_%2837407785511%29.jpg",
+      "응접실(드로잉 룸)",
+      "흰 벽, 장미 스텐실, 은은한 조명"
+     ],
+     [
+      "f/f6/Hill_House_drawing_room_3_%2837407794361%29.jpg",
+      "응접실의 피아노 알코브와 스텐실 장식 벽",
+      ""
+     ],
+     [
+      "7/79/Hill_House_drawing_room_6_%2823555144098%29.jpg",
+      "응접실",
+      ""
+     ],
+     [
+      "6/6a/Hill_House_drawing_room_detail_2_%2823555159768%29.jpg",
+      "응접실 디테일",
+      ""
+     ]
+    ]
+   }
+  ],
+  "det": [
+   [
+    "8/8c/Hill_House_drawing_room_detail_1_%2837360016646%29.jpg",
+    "응접실 벽의 스테인드글라스 패널: 분홍 격자와 줄기 모티프",
+    "매킨토시 특유의 장미·줄기 추상 문양"
    ]
   ],
   "visit": "National Trust for Scotland 소유, 보존 공사용 덮개 구조물 'The Box' 안에서 관람",
@@ -470,6 +763,77 @@
     "쇼이켄의 이치노마"
    ]
   ],
+  "rooms": [
+   {
+    "id": "chushoin",
+    "n": "주쇼인",
+    "en": "Middle Shoin",
+    "t": "다다미가 깔린 이치노마·니노마·산노마가 장지문으로 이어진 서원이다. 문을 모두 열면 방들과 툇마루, 정원이 한 공간처럼 된다.",
+    "img": [
+     [
+      "e/e3/Ichi-no-ma_in_Ch%C5%AB-shoin.png",
+      "주쇼인의 이치노마(첫째 방)",
+      "다다미 모듈과 장지문"
+     ],
+     [
+      "1/1f/San-no-ma_in_Ch%C5%AB-shoin_seen_from_Irori-no-ma_in_Ko-shoin.png",
+      "고쇼인 이로리노마에서 본 주쇼인 산노마 — 장지문으로 이어지는 방들",
+      "장지문을 열면 방들이 한 줄로 이어진다"
+     ],
+     [
+      "5/5e/Hallway_in_the_back_of_Ch%C5%AB-shoin_-_Sat%C5%8D_Tatsuz%C5%8D.png",
+      "주쇼인 뒤편 툇마루 복도",
+      "툇마루: 실내와 정원 사이의 완충 공간"
+     ]
+    ]
+   },
+   {
+    "id": "shingoten",
+    "n": "신고텐",
+    "en": "New Palace",
+    "t": "가장 나중에 지어진 서원으로, 1662년 고미즈노오 상황의 행차에 맞춰 마련되었다고 전한다. 여러 나무를 조합한 장식 선반 '가쓰라다나'가 유명하다.",
+    "img": [
+     [
+      "6/68/Ni-no-ma%2C_its_floor_and_Ichi-no-ma_seen_from_Ni-no-ma_in_Shin-goten.png",
+      "신고텐의 니노마와 이치노마",
+      ""
+     ],
+     [
+      "2/20/Katsura-dana.png",
+      "신고텐의 가쓰라다나(장식 선반)",
+      "여러 나무를 조합한 장식 선반"
+     ]
+    ],
+    "items": [
+     {
+      "n": "Katsura-dana",
+      "ko": "가쓰라다나(桂棚)",
+      "d": "작자 미상",
+      "y": "17세기",
+      "m": "여러 수종의 목재",
+      "note": "일본 3대 명붕(名棚) 가운데 하나로 꼽히는 붙박이 장식 선반 — 수납이 곧 장식"
+     }
+    ]
+   },
+   {
+    "id": "teahouse",
+    "n": "다실·정자",
+    "en": "Tea houses",
+    "t": "정원 곳곳에 흩어진 쇼킨테이·쇼이켄 등 다실은 몸을 낮춰 들어가는 작은 출입구(니지리구치)와 다양한 창으로 정원의 장면을 골라 보여 준다.",
+    "img": [
+     [
+      "f/f7/Tea_room%2C_its_Nijiri-guchi_and_window_in_Sh%C5%8Dkin-tei.png",
+      "쇼킨테이 다실: 니지리구치(낮은 출입구)와 창",
+      "몸을 낮춰 들어가는 출입구"
+     ],
+     [
+      "6/67/Ichi-no-ma_of_Sh%C5%8Di-ken_seen_from_Naka-no-ma.png",
+      "쇼이켄의 이치노마",
+      ""
+     ]
+    ]
+   }
+  ],
   "visit": "궁내청 관리, 사전 예약 또는 당일 선착순 가이드 투어 (실내 출입은 불가, 외부에서 관람)",
   "wiki": "Katsura Imperial Villa"
  },
@@ -532,6 +896,60 @@
     "e/eb/Luis_Barrag%C3%A1n_House_facade_looking_north_along_General_Francisco_Ramirez.jpg",
     "거리 쪽 파사드"
    ]
+  ],
+  "rooms": [
+   {
+    "id": "entry",
+    "n": "현관 홀",
+    "en": "Entrance hall",
+    "t": "분홍 벽과 천창에서 떨어지는 빛, 계단이 만나는 공간.",
+    "img": [
+     [
+      "2/2b/Luis_Barragan_-_Casa_Luis_Barragan_%E5%BC%B5%E5%9F%BA%E7%BE%A9%E8%80%81%E5%B8%AB%E6%8B%8D%E6%94%9D_010.jpg",
+      "현관 홀: 분홍 벽과 천창 아래 계단",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "study",
+    "n": "서재",
+    "en": "Library",
+    "t": "책장과 긴 작업 테이블, 높은 창이 있는 방.",
+    "img": [
+     [
+      "6/60/Luis_Barragan_-_Casa_Luis_Barragan_%E5%BC%B5%E5%9F%BA%E7%BE%A9%E8%80%81%E5%B8%AB%E6%8B%8D%E6%94%9D_039.jpg",
+      "서재와 작업 테이블",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "living",
+    "n": "거실",
+    "en": "Living room",
+    "t": "정원 쪽 벽 전체를 십자형 프레임의 큰 창으로 열어, 실내가 정원의 초록으로 채워진다.",
+    "img": [
+     [
+      "a/a8/Luis_Barragan_-_Casa_Luis_Barragan_%E5%BC%B5%E5%9F%BA%E7%BE%A9%E8%80%81%E5%B8%AB%E6%8B%8D%E6%94%9D_015.jpg",
+      "정원 쪽 대형 창을 둔 거실",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "roof",
+    "n": "옥상 테라스",
+    "en": "Roof terrace",
+    "t": "높은 색 벽으로 둘러싸 하늘만 보이게 한 외부 방.",
+    "img": [
+     [
+      "a/a2/Luis_Barragan_House_Roof1.jpg",
+      "옥상 테라스",
+      ""
+     ]
+    ]
+   }
   ],
   "visit": "박물관으로 운영, 사전 예약 가이드 투어만 가능",
   "wiki": "Luis Barragán House and Studio"
@@ -597,6 +1015,83 @@
     "b/b6/Soane_Breakfast_Room_ILN_1864.jpg",
     "조찬실: 낮은 돔과 볼록거울 (1864년 판화)"
    ]
+  ],
+  "rooms": [
+   {
+    "id": "dome",
+    "n": "돔",
+    "en": "The Dome",
+    "t": "지하에서 천창까지 여러 층을 관통하는 좁고 높은 공간에 고대 조각 파편과 석고 모형을 벽 가득 걸었다. 위에서 내려오는 빛이 층층이 떨어지며 작은 집을 깊어 보이게 한다.",
+    "img": [
+     [
+      "9/96/2025-09-18_Inside_Sir_John_Soane%27s_Museum_-_08.jpg",
+      "돔(Dome): 천창 아래 여러 층을 관통하는 조각 전시 공간",
+      "지하부터 천창까지 뚫린 수직 공간"
+     ],
+     [
+      "c/c0/2025-09-18_Inside_Sir_John_Soane%27s_Museum_-_11.jpg",
+      "돔 공간을 올려다본 모습",
+      ""
+     ],
+     [
+      "2/24/2025-09-18_Inside_Sir_John_Soane%27s_Museum_-_06.jpg",
+      "돔 벽면의 고대 건축 파편",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "drawing",
+    "n": "응접실",
+    "en": "South Drawing Room",
+    "t": "노란 벽과 큰 창의 응접실로, 집에서 가장 '보통 집' 같은 방이다. 수집품으로 빽빽한 다른 방들과 대비된다.",
+    "img": [
+     [
+      "8/80/2025-09-18_Inside_Sir_John_Soane%27s_Museum_-_19.jpg",
+      "노란 벽의 응접실(Drawing Room)",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "library",
+    "n": "서재·식당",
+    "en": "Library-Dining Room",
+    "t": "붉은 벽과 붙박이 책장, 수집품이 가득한 방. 좁은 면적에서 벽 전체를 수납·전시로 쓴다.",
+    "img": [
+     [
+      "3/35/2025-09-18_Inside_Sir_John_Soane%27s_Museum_-_03.jpg",
+      "좁은 방을 가득 채운 수집품과 붙박이 진열장",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "picture",
+    "n": "그림 전시실",
+    "en": "Picture Room",
+    "t": "벽판이 경첩으로 열려 그 뒤에 또 그림이 걸린 방. 작은 방의 벽 면적을 몇 배로 늘리는 장치다.",
+    "img": [
+     [
+      "9/9e/Sir_John_Soane%27s_House_and_Museum%3B_the_picture_gallery_at_gr_Wellcome_V0013536.jpg",
+      "그림 전시실: 접이식 벽판에 그림을 겹겹이 건 모습 (19세기 석판화)",
+      "벽판을 열면 뒤에 또 그림이 걸려 있다"
+     ]
+    ]
+   },
+   {
+    "id": "breakfast",
+    "n": "조찬실",
+    "en": "Breakfast Room",
+    "t": "천장을 낮은 펜던티브 돔으로 덮고 볼록거울을 곳곳에 달아, 작은 방이 크고 밝게 느껴지도록 했다.",
+    "img": [
+     [
+      "b/b6/Soane_Breakfast_Room_ILN_1864.jpg",
+      "조찬실: 낮은 돔과 볼록거울 (1864년 판화)",
+      "낮은 돔과 볼록거울로 작은 방을 넓게"
+     ]
+    ]
+   }
   ],
   "visit": "박물관으로 무료 개방(수–일 운영, 방문 전 운영 시간 확인)",
   "wiki": "Sir John Soane's Museum"
@@ -669,6 +1164,44 @@
     "북측 입면"
    ]
   ],
+  "rooms": [
+   {
+    "id": "living",
+    "n": "거실·식당",
+    "en": "Living & dining",
+    "t": "2층 높이의 거실과 식당 영역이 고측창의 빛을 함께 받는다. 콘크리트 프레임이 실내에 그대로 드러난다.",
+    "img": [
+     [
+      "7/72/CLERESTORY%2C_LIVING_AREA_-_Lovell_Beach_House%2C_1242_West_Ocean_Front%2C_Newport_Beach%2C_Orange_County%2C_CA_HABS_CAL%2C30-NEWBE%2C1-8.tif",
+      "거실 영역과 고측창",
+      ""
+     ],
+     [
+      "a/a4/CLERESTORY%2C_DINING_AREA_-_Lovell_Beach_House%2C_1242_West_Ocean_Front%2C_Newport_Beach%2C_Orange_County%2C_CA_HABS_CAL%2C30-NEWBE%2C1-9.tif",
+      "식당 영역과 고측창",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "bed",
+    "n": "침실",
+    "en": "Bedroom",
+    "t": "작은 침실에 문·서랍·수납을 붙박이로 넣어 가구를 최소화했다.",
+    "img": [
+     [
+      "5/52/Lovell_House_bedroom_interior_HABS_CAL%2C30-NEWBE%2C1-10.jpg",
+      "침실 (HABS)",
+      ""
+     ],
+     [
+      "1/1f/DOORS_AND_BUILT-IN_DRAWERS%2C_BEDROOM_-_Lovell_Beach_House%2C_1242_West_Ocean_Front%2C_Newport_Beach%2C_Orange_County%2C_CA_HABS_CAL%2C30-NEWBE%2C1-10.tif",
+      "침실의 붙박이 서랍과 문",
+      ""
+     ]
+    ]
+   }
+  ],
   "visit": "개인 소유 주택으로 내부 비공개",
   "wiki": "Lovell Beach House"
  },
@@ -723,6 +1256,44 @@
     "b/b5/Villa_Mairea_bookshelves.jpg",
     "서재 공간의 책장과 창"
    ]
+  ],
+  "rooms": [
+   {
+    "id": "living",
+    "n": "거실",
+    "en": "Living room",
+    "t": "기둥 몇 개만 선 큰 방으로, 나무 루버 천장 아래 영역을 카펫·가구·바닥 재료로 나눈다. 벽난로 쪽 바닥은 붉은 타일로 구분된다.",
+    "img": [
+     [
+      "0/0e/Villa_Mairea_living_room.jpg",
+      "거실: 라탄 라운지 체어와 종이 펜던트",
+      "등나무 라운지 체어와 종이 펜던트"
+     ],
+     [
+      "5/5d/Villa_Mairea_interior.jpg",
+      "거실 벽난로 코너",
+      "흰 벽난로 매스와 붉은 타일 바닥"
+     ]
+    ]
+   },
+   {
+    "id": "library",
+    "n": "서재 공간",
+    "en": "Library",
+    "t": "거실의 한쪽을 이동식 책장으로 막아 만든 서재 영역. 높은 책장이 칸막이 역할을 한다.",
+    "img": [
+     [
+      "4/47/Mairea_bookshelves.jpg",
+      "서재 공간의 책장",
+      ""
+     ],
+     [
+      "b/b5/Villa_Mairea_bookshelves.jpg",
+      "서재 공간의 책장과 창",
+      ""
+     ]
+    ]
+   }
   ],
   "visit": "마이레아 재단이 관리, 사전 예약 가이드 투어로 관람",
   "wiki": "Villa Mairea"
@@ -794,6 +1365,59 @@
     "정면 입구"
    ]
   ],
+  "rooms": [
+   {
+    "id": "living",
+    "n": "거실",
+    "en": "Living room",
+    "t": "벽난로를 중심으로 한 큰 방으로, 붙박이 소파와 책장, 낮게 매달린 조명이 한 덩어리가 되어 있다. 벽돌 기둥 묶음 사이로 식당·서재가 보인다.",
+    "img": [
+     [
+      "1/12/Darwin_D._Martin_House_Living_Room_N.jpg",
+      "거실: 붙박이 소파와 배럴 체어 (초기 사진)",
+      "붙박이 소파와 배럴 체어"
+     ],
+     [
+      "4/46/Historic_American_Buildings_Survey%2C_Plate_-_53%2C_%27Wohnhaus_Martin%2C_Buffalo%2C_N._Y._Wohnzimmer_mit_Heizkorper_und_Beleuchtung%27_in_Frank_Lloyd_Wright_Ausgefuhrte_Bauten_%28Berlin-_Ernst_HABS_NY%2C15-BUF%2C5-11.tif",
+      "거실과 라디에이터 디테일 (1910년 바스무트 작품집)",
+      ""
+     ],
+     [
+      "3/30/Historic_American_Buildings_Survey%2C_Plate_-_50%2C_%27Wohnhaus_Martin%2C_Buffalo%2C_N._Y._Kamin_in_Wohnzimmer%27_in_Frank_Lloyd_Wright_Ausgefuhrte_Bauten_%28Berlin-_Ernst_Wasmuth_A._G.%2C_1911%29%2C_HABS_NY%2C15-BUF%2C5-10.tif",
+      "거실 벽난로 (1910년 바스무트 작품집)",
+      ""
+     ]
+    ],
+    "items": [
+     {
+      "n": "Barrel Chair",
+      "ko": "배럴 체어",
+      "d": "Frank Lloyd Wright",
+      "y": 1904,
+      "m": "오크, 가죽 또는 직물 좌판",
+      "note": "반원형 등받이의 의자로, 라이트가 이 집을 위해 처음 디자인했다 — 사진 속 붙박이 소파 옆에서 볼 수 있다"
+     }
+    ]
+   },
+   {
+    "id": "dining",
+    "n": "응접실·식당",
+    "en": "Reception & dining",
+    "t": "응접실과 식당이 기둥 묶음으로만 느슨하게 나뉘어 하나의 축으로 이어진다. 1910년 바스무트 작품집 사진에 당시 가구 배치가 남아 있다.",
+    "img": [
+     [
+      "a/a8/Darwin_D._Martin_House_Reception_Room_%26_Dining_Room_HABS_NY%2C15-BUF%2C5-13.jpg",
+      "응접실과 식당 (HABS)",
+      ""
+     ],
+     [
+      "2/25/Historic_American_Buildings_Survey%2C_Plate_-_51%2C_%27Wohnhaus_Martin%2C_Buffalo%2C_N._Y._Gesellschaftszimmer_und_Speisezimmer%27_in_Frank_Lloyd_Wright_Ausgefuhrte_Bauten_%28Berlin-_Ernst_HABS_NY%2C15-BUF%2C5-13.tif",
+      "응접실과 식당 (1910년 바스무트 작품집)",
+      ""
+     ]
+    ]
+   }
+  ],
   "visit": "Martin House 재단이 박물관으로 운영, 가이드 투어",
   "wiki": "Darwin D. Martin House"
  },
@@ -863,6 +1487,230 @@
    [
     "9/9a/Historic_American_Buildings_Survey_Photocopy_c._1923_from_J._J._Glessner%2C_The_Story_of_a_House_INTERIOR_COURT_-_John_J._Glessner_House%2C_1800_South_Prairie_Avenue%2C_Chicago%2C_Cook_HABS_ILL%2C16-CHIG%2C17-5.tif",
     "남향 중정 (1923년경 사진, HABS)"
+   ],
+   [
+    "8/83/Historic_American_Buildings_Survey_Photocopy_c._1923_from_J._J._Glessner_The_Story_of_a_House_FIRST_FLOOR_STAIRHALL-_SOUTH_-_John_J._Glessner_House%2C_1800_South_Prairie_Avenue%2C_HABS_ILL%2C16-CHIG%2C17-7.tif",
+    "중앙 홀과 계단"
+   ],
+   [
+    "9/9d/Main_Hall%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL_-_54202581176.jpg",
+    "중앙 홀과 계단"
+   ],
+   [
+    "8/84/Main_Staircase%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL_-_54202829519.jpg",
+    "중앙 홀과 계단"
+   ],
+   [
+    "5/5d/Fireplace%2C_Parlor%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL_-_54202815129.jpg",
+    "응접실(파러)"
+   ]
+  ],
+  "rooms": [
+   {
+    "id": "hall",
+    "n": "중앙 홀·계단",
+    "en": "Main hall",
+    "t": "L자 평면의 꺾이는 지점에 놓인 홀로, 오크 벽판과 넓은 계단이 각 방으로 갈라지는 중심이다.",
+    "img": [
+     [
+      "0/0e/Main_Hall%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL_-_54202570736.jpg",
+      "중앙 홀",
+      ""
+     ],
+     [
+      "8/83/Historic_American_Buildings_Survey_Photocopy_c._1923_from_J._J._Glessner_The_Story_of_a_House_FIRST_FLOOR_STAIRHALL-_SOUTH_-_John_J._Glessner_House%2C_1800_South_Prairie_Avenue%2C_HABS_ILL%2C16-CHIG%2C17-7.tif",
+      "중앙 홀과 계단",
+      ""
+     ],
+     [
+      "9/9d/Main_Hall%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL_-_54202581176.jpg",
+      "중앙 홀과 계단",
+      ""
+     ],
+     [
+      "8/84/Main_Staircase%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL_-_54202829519.jpg",
+      "중앙 홀과 계단",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "parlor",
+    "n": "응접실",
+    "en": "Parlor",
+    "t": "손님을 맞는 방으로, 남쪽 중정을 향한 창과 벽난로가 있다.",
+    "img": [
+     [
+      "8/89/Fireplace%2C_Parlor%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL_-_54202987920.jpg",
+      "응접실(파러) 벽난로",
+      ""
+     ],
+     [
+      "5/5d/Fireplace%2C_Parlor%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL_-_54202815129.jpg",
+      "응접실(파러)",
+      ""
+     ],
+     [
+      "b/b5/Fireplace%2C_Parlor%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL.jpg",
+      "응접실(파러)",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "dining",
+    "n": "식당",
+    "en": "Dining room",
+    "t": "중정 쪽으로 열린 식당. 벽난로와 오크 가구가 아츠 앤 크래프츠 분위기를 만든다.",
+    "img": [
+     [
+      "d/d3/Dining_Room%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL.jpg",
+      "식당",
+      ""
+     ],
+     [
+      "3/31/Historic_American_Buildings_Survey_Photocopy_c._1923_from_J._J._Glessner_The_Story_of_a_House_DINING_ROOM-_WEST_AND_NORTH_SIDES_-_John_J._Glessner_House%2C_1800_South_Prairie_HABS_ILL%2C16-CHIG%2C17-10.tif",
+      "식당",
+      ""
+     ],
+     [
+      "2/21/Dining_Room%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL_-_54202804688.jpg",
+      "식당",
+      ""
+     ],
+     [
+      "9/9d/Fireplace%2C_Dining_Room%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL.jpg",
+      "식당",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "library",
+    "n": "서재",
+    "en": "Library",
+    "t": "글레스너 부부가 함께 쓴 서재로, 큰 벽난로와 붙박이 책장이 있다. 1923년경 사진과 현재 모습을 비교해 볼 수 있다.",
+    "img": [
+     [
+      "9/9b/Historic_American_Buildings_Survey_Photocopy_c._1923_from_J._J._Glessner_The_Story_of_a_House_LIBRARY-_WEST_AND_NORTH_SIDES_-_John_J._Glessner_House%2C_1800_South_Prairie_Avenue%2C_HABS_ILL%2C16-CHIG%2C17-8.tif",
+      "서재 (1923년경 사진, HABS)",
+      ""
+     ],
+     [
+      "2/2a/Historic_American_Buildings_Survey_PHOTOCOPY_OF_PRELIMINARY_DESIGN_Courtesy_Houghton_Library%2C_Harvard_University_-_John_J._Glessner_House%2C_1800_South_Prairie_Avenue%2C_Chicago%2C_HABS_ILL%2C16-CHIG%2C17-12.tif",
+      "서재",
+      ""
+     ],
+     [
+      "6/6c/Library%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL_-_54202826733.jpg",
+      "서재",
+      ""
+     ],
+     [
+      "6/65/Library%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL_-_54202565716.jpg",
+      "서재",
+      ""
+     ]
+    ],
+    "items": [
+     {
+      "n": "Library furniture",
+      "ko": "서재 가구",
+      "d": "Isaac E. Scott",
+      "y": "1875년경",
+      "m": "오크·월넛",
+      "note": "글레스너 가족이 이 집 이전부터 쓰던 아이작 스콧의 가구 — 박물관이 소장품으로 전시"
+     }
+    ]
+   },
+   {
+    "id": "kitchen",
+    "n": "주방",
+    "en": "Kitchen",
+    "t": "서비스 동에 있는 주방으로, 하인 공간과 함께 가족 공간과 분리되어 있다.",
+    "img": [
+     [
+      "2/22/Kitchen%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL_-_54202976295.jpg",
+      "주방",
+      ""
+     ],
+     [
+      "e/ea/Kitchen%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL_-_54202974210.jpg",
+      "주방",
+      ""
+     ],
+     [
+      "1/11/Kitchen%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL.jpg",
+      "주방",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "bed",
+    "n": "침실",
+    "en": "Bedrooms",
+    "t": "2층의 주인 침실과 중정 쪽 손님 침실. 방마다 벽난로가 있다.",
+    "img": [
+     [
+      "a/ac/Courtyard_Guest_Bedroom%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL.jpg",
+      "중정 쪽 손님 침실",
+      ""
+     ],
+     [
+      "f/fb/Courtyard_Guest_Bedroom%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL_-_54201637767.jpg",
+      "침실",
+      ""
+     ],
+     [
+      "8/8e/Fireplace%2C_Primary_Bedroom%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL.jpg",
+      "침실",
+      ""
+     ],
+     [
+      "4/47/Fireplace%2C_Corner_Guest_Bedroom%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL_-_54202775294.jpg",
+      "침실",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "school",
+    "n": "공부방",
+    "en": "Schoolroom",
+    "t": "아이들이 가정교사에게 배우던 방.",
+    "img": [
+     [
+      "9/9b/Historic_American_Buildings_Survey_Photocopy_c._1923_from_J._J._Glessner_The_Story_of_a_House_SCHOOL_ROOM_-_John_J._Glessner_House%2C_1800_South_Prairie_Avenue%2C_Chicago%2C_Cook_HABS_ILL%2C16-CHIG%2C17-9.tif",
+      "공부방(스쿨룸)",
+      ""
+     ],
+     [
+      "3/3c/Schoolroom_Fireplace%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL_-_54202737994.jpg",
+      "공부방(스쿨룸)",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "court",
+    "n": "중정",
+    "en": "Courtyard",
+    "t": "거리 소음을 막고 햇빛을 받는 남향 중정 — 이 집의 '진짜 정면'.",
+    "img": [
+     [
+      "9/9a/Historic_American_Buildings_Survey_Photocopy_c._1923_from_J._J._Glessner%2C_The_Story_of_a_House_INTERIOR_COURT_-_John_J._Glessner_House%2C_1800_South_Prairie_Avenue%2C_Chicago%2C_Cook_HABS_ILL%2C16-CHIG%2C17-5.tif",
+      "남향 중정 (1923년경 사진, HABS)",
+      ""
+     ]
+    ]
+   }
+  ],
+  "det": [
+   [
+    "a/aa/Fireplace%2C_Library%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL.jpg",
+    "서재 벽난로",
+    "타일과 목재 맨틀의 조합"
    ]
   ],
   "visit": "글레스너 하우스 박물관으로 운영, 가이드 투어",
@@ -931,6 +1779,195 @@
    [
     "1/19/Oculus_in_the_Octagon_Room%2C_Monticello.jpg",
     "팔각실 천장의 원형 창"
+   ],
+   [
+    "6/62/INTERIOR%2C_ENTRANCE_HALL%2C_BALCONY%2C_DETAIL_OF_CORNICE_IN_CORNER_-_Monticello%2C_State_Route_53_vicinity%2C_Charlottesville%2C_Charlottesville%2C_VA_HABS_VA%2C2-CHAR.V%2C1-31.tif",
+    "현관 홀"
+   ],
+   [
+    "7/79/INTERIOR%2C_ENTRANCE_HALL%2C_BALCONY%2C_DETAIL_OF_CORNICE_-_Monticello%2C_State_Route_53_vicinity%2C_Charlottesville%2C_Charlottesville%2C_VA_HABS_VA%2C2-CHAR.V%2C1-30.tif",
+    "현관 홀"
+   ],
+   [
+    "6/6f/INTERIOR%2C_ENTRANCE_HALL%2C_LOOKING_NORTHEAST_FROM_BALCONY_-_Monticello%2C_State_Route_53_vicinity%2C_Charlottesville%2C_Charlottesville%2C_VA_HABS_VA%2C2-CHAR.V%2C1-29.tif",
+    "현관 홀"
+   ],
+   [
+    "5/5f/Monticello_parlor_7333.jpg",
+    "응접실(파러)"
+   ],
+   [
+    "d/d0/Monticello_parlor_7334.jpg",
+    "응접실(파러)"
+   ]
+  ],
+  "rooms": [
+   {
+    "id": "entry",
+    "n": "현관 홀",
+    "en": "Entrance hall",
+    "t": "2층 높이의 홀로, 제퍼슨은 이곳을 자연사·인류학 수집품을 전시하는 '박물관'으로 썼다. 위층 발코니가 홀을 내려다본다.",
+    "img": [
+     [
+      "6/60/INTERIOR%2C_ENTRANCE_HALL%2C_LOOKING_EAST_-_Monticello%2C_State_Route_53_vicinity%2C_Charlottesville%2C_Charlottesville%2C_VA_HABS_VA%2C2-CHAR.V%2C1-28.tif",
+      "현관 홀 (HABS)",
+      ""
+     ],
+     [
+      "6/62/INTERIOR%2C_ENTRANCE_HALL%2C_BALCONY%2C_DETAIL_OF_CORNICE_IN_CORNER_-_Monticello%2C_State_Route_53_vicinity%2C_Charlottesville%2C_Charlottesville%2C_VA_HABS_VA%2C2-CHAR.V%2C1-31.tif",
+      "현관 홀",
+      ""
+     ],
+     [
+      "7/79/INTERIOR%2C_ENTRANCE_HALL%2C_BALCONY%2C_DETAIL_OF_CORNICE_-_Monticello%2C_State_Route_53_vicinity%2C_Charlottesville%2C_Charlottesville%2C_VA_HABS_VA%2C2-CHAR.V%2C1-30.tif",
+      "현관 홀",
+      ""
+     ],
+     [
+      "6/6f/INTERIOR%2C_ENTRANCE_HALL%2C_LOOKING_NORTHEAST_FROM_BALCONY_-_Monticello%2C_State_Route_53_vicinity%2C_Charlottesville%2C_Charlottesville%2C_VA_HABS_VA%2C2-CHAR.V%2C1-29.tif",
+      "현관 홀",
+      ""
+     ]
+    ],
+    "items": [
+     {
+      "n": "Great Clock",
+      "ko": "그레이트 클록(7일 시계)",
+      "d": "Thomas Jefferson 설계",
+      "y": "1790년대",
+      "m": "추·도르래 장치",
+      "note": "현관 위 벽에 걸린 시계로, 요일을 표시하는 추가 벽을 따라 내려간다 — 제퍼슨의 실용 발명품"
+     }
+    ]
+   },
+   {
+    "id": "parlor",
+    "n": "응접실",
+    "en": "Parlor",
+    "t": "팔각형으로 돌출된 응접실로, 서쪽 정원을 향한다. 현관 홀과 축으로 이어진다.",
+    "img": [
+     [
+      "5/5f/Monticello_parlor_7333.jpg",
+      "응접실(파러)",
+      ""
+     ],
+     [
+      "d/d0/Monticello_parlor_7334.jpg",
+      "응접실(파러)",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "dining",
+    "n": "식당",
+    "en": "Dining room",
+    "t": "노란 벽의 식당으로, 벽난로 양옆에 와인을 지하에서 끌어올리는 덤웨이터가 숨어 있다.",
+    "img": [
+     [
+      "3/39/Charlottesville_-_The_dining_room_at_Monticello.jpg",
+      "식당",
+      ""
+     ],
+     [
+      "3/3b/INTERIOR%2C_DINING_ROOM%2C_DETAIL_OF_NORTH_WALL_-_Monticello%2C_State_Route_53_vicinity%2C_Charlottesville%2C_Charlottesville%2C_VA_HABS_VA%2C2-CHAR.V%2C1-34.tif",
+      "식당",
+      ""
+     ],
+     [
+      "8/8a/Monticello_dining_room_7335.jpg",
+      "식당",
+      ""
+     ]
+    ],
+    "items": [
+     {
+      "n": "Wine dumbwaiters",
+      "ko": "벽난로 옆 와인 덤웨이터",
+      "d": "Thomas Jefferson 설계",
+      "m": "목재",
+      "note": "벽난로 측면에 숨겨진 작은 승강기로, 지하 저장고의 와인을 식당으로 올린다"
+     }
+    ]
+   },
+   {
+    "id": "study",
+    "n": "서재",
+    "en": "Cabinet (study)",
+    "t": "제퍼슨의 개인 영역으로, 책상과 과학 기구, 침실과 이어지는 동선이 있다.",
+    "img": [
+     [
+      "8/8e/Monticello_-_Jefferson%27s_study.jpg",
+      "제퍼슨의 서재",
+      ""
+     ],
+     [
+      "9/93/Study_at_Thomas_Jefferson%27s_Monticello_home%2C_Charlottesville%2C_Virginia_LCCN2011635145.tif",
+      "제퍼슨의 서재",
+      ""
+     ],
+     [
+      "8/8c/20240624-130159-013_-_Thomas_Jefferson%27s_Study.jpg",
+      "제퍼슨의 서재",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "bed",
+    "n": "침실",
+    "en": "Bedrooms",
+    "t": "제퍼슨의 침대는 침실과 서재 사이 벽감에 놓여 양쪽에서 드나들 수 있었다.",
+    "img": [
+     [
+      "d/db/INTERIOR%2C_MASTER_BEDROOM%2C_LOOKING_SOUTHWEST_-_Monticello%2C_State_Route_53_vicinity%2C_Charlottesville%2C_Charlottesville%2C_VA_HABS_VA%2C2-CHAR.V%2C1-35.tif",
+      "주인 침실: 벽감 침대 (HABS)",
+      ""
+     ],
+     [
+      "1/12/INTERIOR%2C_NORTHEAST_BEDROOM_-_Monticello%2C_State_Route_53_vicinity%2C_Charlottesville%2C_Charlottesville%2C_VA_HABS_VA%2C2-CHAR.V%2C1-36.tif",
+      "침실",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "dome",
+    "n": "돔 룸",
+    "en": "Dome Room",
+    "t": "돔 아래 팔각형 방으로, 원형 천창(오큘러스)으로 빛이 든다. 좁은 계단으로만 올라갈 수 있다.",
+    "img": [
+     [
+      "3/3e/INTERIOR%2C_DOME_ROOM_-_Monticello%2C_State_Route_53_vicinity%2C_Charlottesville%2C_Charlottesville%2C_VA_HABS_VA%2C2-CHAR.V%2C1-38.tif",
+      "돔 룸 (HABS)",
+      ""
+     ],
+     [
+      "1/19/Oculus_in_the_Octagon_Room%2C_Monticello.jpg",
+      "팔각실 천장의 원형 창",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "stair",
+    "n": "계단",
+    "en": "Stairs",
+    "t": "폭이 60 cm 남짓한 좁은 계단을 벽 속에 숨겨 방 면적을 확보했다.",
+    "img": [
+     [
+      "c/cd/INTERIOR%2C_SOUTH_STAIRCASE_-_Monticello%2C_State_Route_53_vicinity%2C_Charlottesville%2C_Charlottesville%2C_VA_HABS_VA%2C2-CHAR.V%2C1-37.tif",
+      "남쪽 계단: 폭이 좁은 숨은 계단 (HABS)",
+      ""
+     ]
+    ]
+   }
+  ],
+  "det": [
+   [
+    "6/62/INTERIOR%2C_ENTRANCE_HALL%2C_BALCONY%2C_DETAIL_OF_CORNICE_IN_CORNER_-_Monticello%2C_State_Route_53_vicinity%2C_Charlottesville%2C_Charlottesville%2C_VA_HABS_VA%2C2-CHAR.V%2C1-31.tif",
+    "현관 홀 발코니 코니스 모서리",
+    "고전 건축 몰딩을 실내 모서리에서 어떻게 돌리는지"
    ]
   ],
   "visit": "토머스 제퍼슨 재단이 박물관으로 운영, 가이드 투어",
@@ -1005,6 +2042,255 @@
    [
     "9/9f/INTERIOR%2C_FIRST_FLOOR%2C_MAHOGANY_GUEST_ROOM%2C_GENERAL_VIEW_TO_THE_NORTH_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_Farmington_Avenue%29%2C_HABS_CONN%2C2-HARF%2C16-69.tif",
     "1층 마호가니 손님방 (HABS)"
+   ],
+   [
+    "b/bd/INTERIOR%2C_FIRST_FLOOR%2C_ENTRANCE_HALL%2C_VIEW_OF_STAIRCASE_IN_SOUTHWEST_CORNER_FROM_THE_NORTH_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_HABS_CONN%2C2-HARF%2C16-46.tif",
+    "현관 홀"
+   ],
+   [
+    "5/53/INTERIOR%2C_FIRST_FLOOR%2C_LIBRARY%2C_VIEW_TO_NORTHEAST_-_Mark_Twain_House%2C_Carriage_House%2C_351_Farmington_Avenue%2C_Hartford%2C_Hartford_County%2C_CT_HABS_CONN%2C2-HARF%2C16A-13.tif",
+    "서재"
+   ],
+   [
+    "1/19/INTERIOR%2C_FIRST_FLOOR%2C_LIBRARY%2C_VIEW_OF_ALCOVE_ON_WEST_WALL_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_Farmington_Avenue%29%2C_Hartford%2C_HABS_CONN%2C2-HARF%2C16-61.tif",
+    "서재"
+   ],
+   [
+    "f/f7/Twain_House_Observatory_HABS_CONN%2C2-HARF%2C16-67.jpg",
+    "서재 끝의 온실"
+   ],
+   [
+    "c/c8/INTERIOR%2C_FIRST_FLOOR%2C_DINING_ROOM%2C_EAST_WALL%2C_POCKET_DOORS_TO_DRAWING_ROOM_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_Farmington_Avenue%29%2C_HABS_CONN%2C2-HARF%2C16-60.tif",
+    "식당"
+   ]
+  ],
+  "rooms": [
+   {
+    "id": "entry",
+    "n": "현관 홀",
+    "en": "Entrance hall",
+    "t": "1881년 티파니의 Associated Artists가 벽과 천장을 은빛 스텐실 문양으로 덮은 홀. 계단과 벽난로가 함께 있다.",
+    "img": [
+     [
+      "c/c8/INTERIOR%2C_FIRST_FLOOR%2C_ENTRANCE_HALL%2C_FIREPLACE_ON_NORTH_WALL_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_Farmington_Avenue%29%2C_Hartford%2C_HABS_CONN%2C2-HARF%2C16-45.tif",
+      "현관 홀 벽난로 (HABS)",
+      ""
+     ],
+     [
+      "b/bd/INTERIOR%2C_FIRST_FLOOR%2C_ENTRANCE_HALL%2C_VIEW_OF_STAIRCASE_IN_SOUTHWEST_CORNER_FROM_THE_NORTH_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_HABS_CONN%2C2-HARF%2C16-46.tif",
+      "현관 홀",
+      ""
+     ]
+    ],
+    "items": [
+     {
+      "n": "Stenciled decoration",
+      "ko": "현관 홀 스텐실 장식",
+      "d": "Louis C. Tiffany & Associated Artists",
+      "y": 1881,
+      "m": "채색·금속박 스텐실",
+      "note": "벽·천장 전체를 덮는 반복 문양 — 빅토리아 시대 '토털 인테리어'의 예"
+     }
+    ]
+   },
+   {
+    "id": "library",
+    "n": "서재",
+    "en": "Library",
+    "t": "가족이 모여 책을 읽던 방으로, 조각된 큰 벽난로 맨틀이 있고 끝에 유리 온실이 붙어 있다.",
+    "img": [
+     [
+      "9/97/INTERIOR%2C_FIRST_FLOOR%2C_LIBRARY%2C_EAST_WALL_WITH_FIREPLACE_AND_MANTLE%2C_WITH_SCALE_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_Farmington_HABS_CONN%2C2-HARF%2C16-62.tif",
+      "1층 서재 벽난로 (HABS)",
+      ""
+     ],
+     [
+      "0/00/INTERIOR%2C_FIRST_FLOOR%2C_OBSERVATORY%2C_VIEW_FROM_THE_LIBRARY_TO_THE_SOUTH_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_Farmington_Avenue%29%2C_HABS_CONN%2C2-HARF%2C16-67.tif",
+      "서재에서 본 온실 (HABS)",
+      ""
+     ],
+     [
+      "5/53/INTERIOR%2C_FIRST_FLOOR%2C_LIBRARY%2C_VIEW_TO_NORTHEAST_-_Mark_Twain_House%2C_Carriage_House%2C_351_Farmington_Avenue%2C_Hartford%2C_Hartford_County%2C_CT_HABS_CONN%2C2-HARF%2C16A-13.tif",
+      "서재",
+      ""
+     ],
+     [
+      "1/19/INTERIOR%2C_FIRST_FLOOR%2C_LIBRARY%2C_VIEW_OF_ALCOVE_ON_WEST_WALL_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_Farmington_Avenue%29%2C_Hartford%2C_HABS_CONN%2C2-HARF%2C16-61.tif",
+      "서재",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "conservatory",
+    "n": "온실",
+    "en": "Conservatory",
+    "t": "서재 끝에 반원형으로 붙은 유리 온실로, 실내 정원과 분수가 있었다.",
+    "img": [
+     [
+      "f/f7/Twain_House_Observatory_HABS_CONN%2C2-HARF%2C16-67.jpg",
+      "서재 끝의 온실",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "dining",
+    "n": "식당",
+    "en": "Dining room",
+    "t": "벽난로와 창의 배치, 짙은 벽지가 특징인 식당. 서재와 이어진다.",
+    "img": [
+     [
+      "e/eb/INTERIOR%2C_FIRST_FLOOR%2C_DINING_ROOM%2C_GENERAL_VIEW_FROM_THE_SOUTH_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_Farmington_Avenue%29%2C_Hartford%2C_HABS_CONN%2C2-HARF%2C16-55.tif",
+      "1층 식당 (HABS)",
+      ""
+     ],
+     [
+      "c/c8/INTERIOR%2C_FIRST_FLOOR%2C_DINING_ROOM%2C_EAST_WALL%2C_POCKET_DOORS_TO_DRAWING_ROOM_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_Farmington_Avenue%29%2C_HABS_CONN%2C2-HARF%2C16-60.tif",
+      "식당",
+      ""
+     ],
+     [
+      "4/41/INTERIOR%2C_FIRST_FLOOR%2C_DINING_ROOM%2C_VIEW_OF_WEST_WALL_FROM_EAST%2C_DUPLICATING_HISTORIC_VIEW_%28SEE_CT-359-51%29_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_HABS_CONN%2C2-HARF%2C16-58.tif",
+      "식당",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "guest",
+    "n": "마호가니 손님방",
+    "en": "Mahogany guest room",
+    "t": "1층의 손님방으로, 마호가니 가구와 벽난로가 있다.",
+    "img": [
+     [
+      "9/9f/INTERIOR%2C_FIRST_FLOOR%2C_MAHOGANY_GUEST_ROOM%2C_GENERAL_VIEW_TO_THE_NORTH_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_Farmington_Avenue%29%2C_HABS_CONN%2C2-HARF%2C16-69.tif",
+      "1층 마호가니 손님방 (HABS)",
+      ""
+     ],
+     [
+      "4/4f/INTERIOR%2C_FIRST_FLOOR%2C_MAHOGANY_GUEST_ROOM%2C_EAST_WALL%2C_DETAIL_OF_SPEAKING_TUBE_MOUTHPIECE_%28TUBE_TO_KITCHEN%29_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_HABS_CONN%2C2-HARF%2C16-70.tif",
+      "1층 마호가니 손님방",
+      ""
+     ],
+     [
+      "1/15/INTERIOR%2C_FIRST_FLOOR%2C_MAHOGANY_GUEST_ROOM%2C_DETAIL_OF_FIREPLACE_AND_MANTLE_IN_NORTHWEST_CORNER_FROM_THE_EAST_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_HABS_CONN%2C2-HARF%2C16-71.tif",
+      "1층 마호가니 손님방",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "stair",
+    "n": "계단홀",
+    "en": "Stair hall",
+    "t": "3개 층을 잇는 계단홀.",
+    "img": [
+     [
+      "8/88/INTERIOR%2C_SECOND_FLOOR%2C_STAIR_HALL%2C_GENERAL_VIEW_FROM_THE_NORTH_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_Farmington_Avenue%29%2C_Hartford%2C_HABS_CONN%2C2-HARF%2C16-75.tif",
+      "2층 계단홀 (HABS)",
+      ""
+     ],
+     [
+      "2/22/INTERIOR%2C_SECOND_FLOOR_STAIR_HALL%2C_DETAIL_OF_STAIRCASE_FROM_THE_NORTH_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_Farmington_Avenue%29%2C_HABS_CONN%2C2-HARF%2C16-76.tif",
+      "계단홀",
+      ""
+     ],
+     [
+      "d/d6/INTERIOR%2C_THIRD_FLOOR%2C_STAIR_HALL%2C_GENERAL_VIEW_FROM_THE_NORTH_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_Farmington_Avenue%29%2C_Hartford%2C_HABS_CONN%2C2-HARF%2C16-88.tif",
+      "계단홀",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "bed",
+    "n": "가족 침실",
+    "en": "Bedrooms",
+    "t": "트웨인 부부와 딸들(수지, 클라라·진)의 침실이 2층에 있다.",
+    "img": [
+     [
+      "9/96/INTERIOR%2C_SECOND_FLOOR%2C_SUSY%27S_BEDROOM%2C_GENERAL_VIEW_FROM_THE_SOUTH_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_Farmington_Avenue%29%2C_HABS_CONN%2C2-HARF%2C16-87.tif",
+      "2층 침실",
+      ""
+     ],
+     [
+      "b/bf/INTERIOR%2C_SECOND_FLOOR%2C_CLARA_AND_JEAN%27S_BEDROOM%2C_DETAIL_VIEW_OF_FIREPLACE%2C_MANTLE_AND_DOOR_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_HABS_CONN%2C2-HARF%2C16-86.tif",
+      "2층 침실",
+      ""
+     ],
+     [
+      "0/09/INTERIOR%2C_SECOND_FLOOR%2C_MR._AND_MRS._CLEMENS%27_BEDROOM%2C_ROOM%2C_DETAIL_VIEW_OF_FIREPLACE_ON_SOUTH_WALL_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_HABS_CONN%2C2-HARF%2C16-79.tif",
+      "2층 침실",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "bath",
+    "n": "욕실",
+    "en": "Bathrooms",
+    "t": "19세기 말의 설비가 남은 욕실 — 당시로서는 최신 설비였다.",
+    "img": [
+     [
+      "2/24/INTERIOR%2C_SECOND_FLOOR%2C_SOUTHEAST_CORNER_BATH%2C_VIEW_FROM_THE_WEST_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_Farmington_Avenue%29%2C_Hartford%2C_HABS_CONN%2C2-HARF%2C16-85.tif",
+      "욕실",
+      ""
+     ],
+     [
+      "f/f4/INTERIOR%2C_FIRST_FLOOR%2C_BATH%2C_VIEW_TO_EAST_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_Farmington_Avenue%29%2C_Hartford%2C_Hartford_County%2C_CT_HABS_CONN%2C2-HARF%2C16-74.tif",
+      "욕실",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "billiard",
+    "n": "당구실(집필실)",
+    "en": "Billiard room",
+    "t": "3층의 당구실로, 트웨인이 원고를 쓰던 작업실이기도 했다. 천장에 당구 큐와 공 모양 장식이 있다.",
+    "img": [
+     [
+      "f/fb/INTERIOR%2C_THIRD_FLOOR%2C_BILLIARD_ROOM%2C_GENERAL_VIEW_TO_THE_SOUTH_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_Farmington_Avenue%29%2C_Hartford%2C_HABS_CONN%2C2-HARF%2C16-89.tif",
+      "3층 당구실: 트웨인의 집필실 (HABS)",
+      ""
+     ],
+     [
+      "a/a3/Billiard_Room_-_Mark_Twain_House.tiff",
+      "3층 당구실(집필실)",
+      ""
+     ],
+     [
+      "b/bf/INTERIOR%2C_THIRD_FLOOR%2C_BILLIARD_ROOM%2C_SOUTH_WALL%2C_DETAIL_OF_TRANSLUCENT_CARVED_MARBLE_WINDOW_ON_THE_WEST_SIDE_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_HABS_CONN%2C2-HARF%2C16-91.tif",
+      "3층 당구실(집필실)",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "kitchen",
+    "n": "주방",
+    "en": "Kitchen",
+    "t": "서비스 동의 주방.",
+    "img": [
+     [
+      "e/e6/INTERIOR%2C_FIRST_FLOOR%2C_KITCHEN%2C_VIEW_TO_THE_SOUTHEAST_-_Mark_Twain_House%2C_Carriage_House%2C_351_Farmington_Avenue%2C_Hartford%2C_Hartford_County%2C_CT_HABS_CONN%2C2-HARF%2C16A-14.tif",
+      "주방",
+      ""
+     ]
+    ]
+   }
+  ],
+  "det": [
+   [
+    "b/bf/INTERIOR%2C_THIRD_FLOOR%2C_BILLIARD_ROOM%2C_SOUTH_WALL%2C_DETAIL_OF_TRANSLUCENT_CARVED_MARBLE_WINDOW_ON_THE_WEST_SIDE_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_HABS_CONN%2C2-HARF%2C16-91.tif",
+    "당구실 남쪽 벽의 반투명 창 디테일",
+    ""
+   ],
+   [
+    "5/55/INTERIOR%2C_FIRST_FLOOR%2C_LIBRARY%2C_EAST_WALL%2C_DETAIL_VIEW_OF_FIREPLACE_AND_MANTLE%2C_WITH_SCALE_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_HABS_CONN%2C2-HARF%2C16-64.tif",
+    "서재 벽난로 맨틀 디테일",
+    "조각된 목재 맨틀"
    ]
   ],
   "visit": "마크 트웨인 하우스 & 뮤지엄으로 운영, 가이드 투어",
@@ -1066,6 +2352,70 @@
     "8/86/INTERIOR%2C_EAST_ELEVATION%2C_BEDROOM%2C_FIRST_FLOOR_-_Jonathan_Fairbanks_House%2C_511_East_Street%2C_Dedham%2C_Norfolk_County%2C_MA_HABS_MASS%2C11-DED%2C1-13.tif",
     "1층 침실 (HABS)"
    ]
+  ],
+  "rooms": [
+   {
+    "id": "parlor",
+    "n": "1층 응접실",
+    "en": "Parlor",
+    "t": "낮은 천장과 노출된 목구조 보가 그대로 보이는 방으로, 굴뚝 쪽 벽에 벽난로가 있다.",
+    "img": [
+     [
+      "f/f3/First_floor_parlor_west_elevation_Fairbanks.jpg",
+      "1층 응접실(파러)",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "kitchen",
+    "n": "주방",
+    "en": "Kitchen",
+    "t": "집 가운데 굴뚝에 붙은 큰 벽난로가 요리와 난방을 함께 맡았다.",
+    "img": [
+     [
+      "2/27/Kitchen_west_wall_Fairbanks.jpg",
+      "주방 서쪽 벽 — 큰 벽난로",
+      "집 전체를 데우는 큰 벽난로"
+     ]
+    ]
+   },
+   {
+    "id": "bed1",
+    "n": "1층 침실",
+    "en": "First-floor bedroom",
+    "t": "증축으로 붙은 1층 방 가운데 하나로, 판재 벽과 작은 창이 남아 있다.",
+    "img": [
+     [
+      "8/86/INTERIOR%2C_EAST_ELEVATION%2C_BEDROOM%2C_FIRST_FLOOR_-_Jonathan_Fairbanks_House%2C_511_East_Street%2C_Dedham%2C_Norfolk_County%2C_MA_HABS_MASS%2C11-DED%2C1-13.tif",
+      "1층 침실 (HABS)",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "upper",
+    "n": "2층 침실·작업실",
+    "en": "Upper rooms",
+    "t": "지붕 아래 2층은 침실과 작업 공간으로 쓰였다. 나무 판재로 짠 벽장이 남아 있다.",
+    "img": [
+     [
+      "7/7f/Second_floor_bedroom_Fairbanks.jpg",
+      "2층 침실",
+      ""
+     ],
+     [
+      "e/e4/Second_floor_workroom_Fairbanks.jpg",
+      "2층 작업실",
+      ""
+     ],
+     [
+      "6/64/INTERIOR%2C_BEDROOM_WITH_WOOD_CLOSET%2C_SECOND_FLOOR_-_Jonathan_Fairbanks_House%2C_511_East_Street%2C_Dedham%2C_Norfolk_County%2C_MA_HABS_MASS%2C11-DED%2C1-28.tif",
+      "나무 벽장이 있는 2층 침실 (HABS)",
+      ""
+     ]
+    ]
+   }
   ],
   "visit": "Fairbanks House 재단이 박물관으로 운영 (5–10월 가이드 투어)",
   "wiki": "Fairbanks House (Dedham, Massachusetts)"
@@ -1135,6 +2485,75 @@
     "건축가 업존의 1839년경 수채 투시도"
    ]
   ],
+  "rooms": [
+   {
+    "id": "dining",
+    "n": "식당 (1881)",
+    "en": "Dining room",
+    "t": "맥킴, 미드 앤 화이트가 증축한 방으로, 코르크 타일 천장과 마호가니 벽판, 티파니 유리 벽돌 띠가 어우러진다.",
+    "img": [
+     [
+      "3/30/DINING_ROOM%2C_LOOKING_NORTHEAST_-_Kingscote%2C_Bellevue_Avenue_and_Bowery_Street%2C_Newport%2C_Newport_County%2C_RI_HABS_RI%2C3-NEWP%2C61-11.tif",
+      "1881년 증축된 식당 (HABS)",
+      "코르크 천장과 티파니 유리 벽돌"
+     ],
+     [
+      "3/35/DINING_ROOM%2C_LOOKING_WEST_TOWARD_FIREPLACE_-_Kingscote%2C_Bellevue_Avenue_and_Bowery_Street%2C_Newport%2C_Newport_County%2C_RI_HABS_RI%2C3-NEWP%2C61-12.tif",
+      "식당 벽난로 쪽 (HABS)",
+      ""
+     ]
+    ],
+    "items": [
+     {
+      "n": "Tiffany glass tiles",
+      "ko": "티파니 유리 벽돌",
+      "d": "Louis Comfort Tiffany",
+      "y": 1881,
+      "m": "유백색 유리",
+      "note": "벽면 띠를 이룬 반투명 유리 벽돌 — 빛이 은은하게 번지는 장식"
+     }
+    ]
+   },
+   {
+    "id": "parlor",
+    "n": "응접실",
+    "en": "Double parlors",
+    "t": "두 개의 응접실을 문으로 이어 크게 쓸 수 있게 했다.",
+    "img": [
+     [
+      "b/b9/DOUBLE_PARLORS%2C_LOOKING_NORTHWEST_-_Kingscote%2C_Bellevue_Avenue_and_Bowery_Street%2C_Newport%2C_Newport_County%2C_RI_HABS_RI%2C3-NEWP%2C61-10.tif",
+      "이어진 두 응접실 (HABS)",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "stair",
+    "n": "현관 계단",
+    "en": "Front stairs",
+    "t": "현관에서 바로 보이는 계단으로, 고딕 리바이벌 디테일이 남아 있다.",
+    "img": [
+     [
+      "7/7e/FRONT_STAIRS%2C_LOOKING_NORTH_FROM_FRONT_ENTRANCE_-_Kingscote%2C_Bellevue_Avenue_and_Bowery_Street%2C_Newport%2C_Newport_County%2C_RI_HABS_RI%2C3-NEWP%2C61-9.tif",
+      "현관 계단 (HABS)",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "bed",
+    "n": "2층 침실",
+    "en": "Bedroom",
+    "t": "2층 남동쪽 침실.",
+    "img": [
+     [
+      "6/64/VIEW_IN_SOUTHEAST_SECOND-FLOOR_BEDROOM_-_Kingscote%2C_Bellevue_Avenue_and_Bowery_Street%2C_Newport%2C_Newport_County%2C_RI_HABS_RI%2C3-NEWP%2C61-14.tif",
+      "2층 남동쪽 침실 (HABS)",
+      ""
+     ]
+    ]
+   }
+  ],
   "visit": "뉴포트 보존협회(Preservation Society of Newport County)가 박물관으로 운영",
   "wiki": "Kingscote (Newport, Rhode Island)"
  },
@@ -1193,6 +2612,85 @@
    [
     "1/11/Bedchamber_closet.jpg",
     "침실 옆 작은 방(클로짓)"
+   ]
+  ],
+  "rooms": [
+   {
+    "id": "tribune",
+    "n": "돔 홀(트리뷴)",
+    "en": "Domed Saloon",
+    "t": "팔각형 평면 위에 격자 천장의 돔을 올린 중앙 홀로, 모든 방이 이곳을 중심으로 배열된다.",
+    "img": [
+     [
+      "5/53/The_coffered_ceiling_in_the_Domed_Hall.jpg",
+      "중앙 팔각 돔 홀의 격자 천장",
+      ""
+     ],
+     [
+      "1/1c/View_of_Upper_Tribune_from_Portico.JPG",
+      "포르티코에서 본 위층 트리뷴(돔 홀)",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "lower",
+    "n": "아래층 트리뷴",
+    "en": "Lower Tribunal",
+    "t": "돔 홀 바로 아래층의 팔각형 공간으로, 토스카나식 기둥이 위층을 받친다.",
+    "img": [
+     [
+      "6/66/Tuscan_columns_in_Lower_Tribunal.jpg",
+      "아래층 트리뷴의 토스카나식 기둥",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "gallery",
+    "n": "갤러리",
+    "en": "Gallery",
+    "t": "원형·팔각형·직사각형 방이 정원 쪽으로 이어지는 연속 공간.",
+    "img": [
+     [
+      "a/a7/View_of_Gallery_at_Chiswick_House.JPG",
+      "갤러리: 원형·팔각형 방이 이어지는 연속 공간",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "velvet",
+    "n": "붉은 벨벳 방",
+    "en": "Red Velvet Room",
+    "t": "벽을 붉은 벨벳으로 덮은 방으로, 벽난로 장식이 특징이다.",
+    "img": [
+     [
+      "a/ad/Possible_Jacobite_symbols_in_the_fireplaces_in_the_Red_Velvet_room_at_Chiswick_house.jpg",
+      "붉은 벨벳 방의 벽난로",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "closet",
+    "n": "클로짓",
+    "en": "Bedchamber closet",
+    "t": "침실 옆에 붙은 작은 개인 방으로, 천장 장식이 정교하다.",
+    "img": [
+     [
+      "1/11/Bedchamber_closet.jpg",
+      "침실 옆 작은 방(클로짓)",
+      ""
+     ]
+    ]
+   }
+  ],
+  "det": [
+   [
+    "e/e5/Ceiling_of_the_Bedchamber_closet.jpg",
+    "클로짓 천장 장식",
+    "작은 방일수록 천장 장식에 집중"
    ]
   ],
   "visit": "Chiswick House & Gardens Trust가 운영, 하우스는 시즌별 개방(정원은 연중 무료)",
@@ -1264,6 +2762,62 @@
     "올림포스의 방 천장화"
    ]
   ],
+  "rooms": [
+   {
+    "id": "crociera",
+    "n": "십자형 홀",
+    "en": "Sala a crociera",
+    "t": "주층 중앙의 십자형 홀로, 베로네세가 그린 문과 창, 그 안에서 내다보는 인물들이 실제 건축과 겹쳐진다.",
+    "img": [
+     [
+      "6/66/Sala_a_crociera_Kind.jpg",
+      "십자형 홀(Sala a crociera): 베로네세의 눈속임 프레스코",
+      "그려진 문에서 아이가 내다보는 눈속임"
+     ],
+     [
+      "2/22/Sala_a_crociera_Hund.jpg",
+      "십자형 홀의 프레스코 디테일",
+      ""
+     ],
+     [
+      "a/a4/Paolo_Veronese_-_Illusory_Door_-_WGA24887.jpg",
+      "그려진 문: 실제 문처럼 보이는 눈속임 벽화",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "olimpo",
+    "n": "올림포스의 방",
+    "en": "Sala dell'Olimpo",
+    "t": "천장에 신들의 회의를, 난간 너머로 집주인 가족을 그려 넣은 방. 그림 속 난간이 실제 방의 높이를 연장한다.",
+    "img": [
+     [
+      "d/de/Sala_dell%27Olimpo_Madame.jpg",
+      "올림포스의 방(Sala dell'Olimpo)",
+      ""
+     ],
+     [
+      "6/68/Paolo_Veronese_-_Sala_dell%27Olimpo_-_WGA24894.jpg",
+      "올림포스의 방 천장화",
+      ""
+     ]
+    ]
+   },
+   {
+    "id": "cane",
+    "n": "개의 방",
+    "en": "Sala del Cane",
+    "t": "벽화 속 개 그림에서 이름이 붙은 방으로, 그려진 풍경 창이 실제 창과 나란히 놓인다.",
+    "img": [
+     [
+      "6/69/Sala_del_Cane_Hund.jpg",
+      "개의 방(Sala del Cane)",
+      ""
+     ]
+    ]
+   }
+  ],
   "visit": "현재도 개인 소유이나 일반 관람 운영 (방문 전 개방일 확인)",
   "wiki": "Villa Barbaro"
  },
@@ -1331,6 +2885,64 @@
    [
     "d/d9/Nakagin_Capsule_Tower_03.jpg",
     "캡슐 내부: 붙박이 침상, 가전·수납 벽, 원형 창 (견본 캡슐)"
+   ]
+  ],
+  "rooms": [
+   {
+    "id": "capsule",
+    "n": "캡슐 1실",
+    "en": "Capsule",
+    "area": 10,
+    "t": "2.5 × 4.0 m 바닥에 침상, 붙박이 가전·수납 벽, 일체형 욕실을 모두 넣은 한 칸짜리 주거다. 침상 머리맡의 원형 창 하나가 유일한 창이다.",
+    "img": [
+     [
+      "6/65/Capsule_from_Nakagin_Capsule_Tower_Building_DSCN0161.jpg",
+      "원형 창으로 들여다본 전시 캡슐 내부",
+      ""
+     ],
+     [
+      "b/b8/Capsule_from_Nakagin_Capsule_Tower_Building_DSCN0159.jpg",
+      "보존·전시된 캡슐: 왼쪽 욕실 유닛, 오른쪽 붙박이 가전·수납 벽",
+      ""
+     ],
+     [
+      "9/93/Nakagin_Capsule_Tower_%2851474240608%29.jpg",
+      "붙박이 수납·가전 벽과 원형 창 (2021년)",
+      ""
+     ],
+     [
+      "1/1b/Nakagin_Capsule_Tower_%2851474207983%29.jpg",
+      "원형 창 밖 긴자 풍경",
+      ""
+     ],
+     [
+      "7/7d/Nakagin_Capsule_Tower_%2851474190998%29.jpg",
+      "비워진 캡슐 내부: 원형 창과 붙박이 벽 (2021년)",
+      ""
+     ],
+     [
+      "d/d9/Nakagin_Capsule_Tower_03.jpg",
+      "캡슐 내부: 붙박이 침상, 가전·수납 벽, 원형 창 (견본 캡슐)",
+      ""
+     ]
+    ],
+    "items": [
+     {
+      "n": "Built-in appliance wall",
+      "ko": "붙박이 가전·수납 벽",
+      "d": "Kisho Kurokawa",
+      "y": 1972,
+      "m": "FRP·스틸 패널",
+      "note": "스토브·냉장고·TV·릴 테이프 데크를 한 벽에 집약한 모듈 — 사진에서 접이식 책상판과 함께 볼 수 있다"
+     }
+    ]
+   }
+  ],
+  "det": [
+   [
+    "8/80/Nakagin_Capsule_Tower_%2851473145737%29.jpg",
+    "원형 창의 경첩 디테일",
+    "창이 열리는 방식"
    ]
   ],
   "visit": "건물은 2022년 해체. 캡슐 일부가 박물관(예: 일본 각지·해외 미술관)에 보존·전시",

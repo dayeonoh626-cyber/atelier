@@ -10,7 +10,7 @@ function parse() {
   for (const l of fs.readFileSync(path.join(__dirname, "projects-picks.txt"), "utf8").split(/\r?\n/)) {
     if (l.startsWith("# ")) continue;
     if (l.startsWith("#")) { cur = l.slice(1).trim(); out[cur] = []; }
-    else if (/^[PI]\|/.test(l) && cur) { const [k, f, c] = l.split("|"); out[cur].push({ k, f: f.trim(), c: (c || "").trim() }); }
+    else if (/^[PIRD]\|/.test(l) && cur) { const [k, f, c, r, x] = l.split("|"); out[cur].push({ k, f: f.trim(), c: (c || "").trim(), r: (r || "").trim(), x: (x || "").trim() }); }
   }
   return out;
 }

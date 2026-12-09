@@ -61,7 +61,10 @@ I|Bedroom, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park,
 I|Bedroom Windows, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL - 54213664781.jpg|침실|bed|
 I|Bathroom, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL.jpg|욕실|bath|
 I|Bathroom, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL - 54213659921.jpg|욕실|bath|
+D|Dining Room Ceiling, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL.jpg|식당 천장의 목재 띠와 조명|천장 목재 띠가 공간의 축을 그린다
+D|Living Room Cabinet, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL.jpg|거실 붙박이장|가구가 벽과 한 몸이 된 디테일
 #hill-house
+D|Hill House drawing room detail 1 (37360016646).jpg|응접실 벽의 스테인드글라스 패널: 분홍 격자와 줄기 모티프|매킨토시 특유의 장미·줄기 추상 문양
 P|Helensburgh - Hill House Plan - Das englische Haus I.jpeg|1층 평면도 1:400 (무테지우스 『Das englische Haus』, 1904): 홀·응접실·식당·서재와 주방 동
 I|Hill House drawing room 1 (37407785511).jpg|응접실(드로잉 룸)|drawing|흰 벽, 장미 스텐실, 은은한 조명
 I|Hill House drawing room 3 (37407794361).jpg|응접실의 피아노 알코브와 스텐실 장식 벽|drawing|
@@ -132,10 +135,10 @@ I|Sala da pranzo estiva Villa Müller.jpg|?
 I|Villa Muller 054.jpg|?
 #villa-mairea
 P|Esquemas espacios Interiores.jpg|1층 평면 조닝 다이어그램: 거실(파랑)·식당/주방(분홍), 위쪽이 수영장 있는 중정
-I|Villa Mairea living room.jpg|거실: 라탄 라운지 체어와 종이 펜던트
-I|Villa Mairea interior.jpg|거실 벽난로 코너
-I|Mairea bookshelves.jpg|서재 공간의 책장
-I|Villa Mairea bookshelves.jpg|서재 공간의 책장과 창
+I|Villa Mairea living room.jpg|거실: 라탄 라운지 체어와 종이 펜던트|living|등나무 라운지 체어와 종이 펜던트
+I|Villa Mairea interior.jpg|거실 벽난로 코너|living|흰 벽난로 매스와 붉은 타일 바닥
+I|Mairea bookshelves.jpg|서재 공간의 책장|library|
+I|Villa Mairea bookshelves.jpg|서재 공간의 책장과 창|library|
 #darwin-martin
 P|D. D. Martin House EG.png|1층 평면도 (HABS 실측 기반)
 P|D. D. Martin House OG.png|2층 평면도: 침실층
@@ -174,6 +177,7 @@ I|Fireplace, Primary Bedroom, Glessner House, Prairie Avenue and 18th Street, Ne
 I|Fireplace, Corner Guest Bedroom, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL - 54202775294.jpg|침실|bed|
 I|Historic American Buildings Survey Photocopy c. 1923 from J. J. Glessner The Story of a House SCHOOL ROOM - John J. Glessner House, 1800 South Prairie Avenue, Chicago, Cook HABS ILL,16-CHIG,17-9.tif|공부방(스쿨룸)|school|
 I|Schoolroom Fireplace, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL - 54202737994.jpg|공부방(스쿨룸)|school|
+D|Fireplace, Library, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL.jpg|서재 벽난로|타일과 목재 맨틀의 조합
 #monticello
 P|Monticello, State Route 53 vicinity, Charlottesville, Charlottesville, VA HABS VA,2-CHAR.V,1- (sheet 4 of 32).tif|평면도 (HABS 실측)
 P|Monticello, State Route 53 vicinity, Charlottesville, Charlottesville, VA HABS VA,2-CHAR.V,1- (sheet 5 of 32).tif|상층 평면도 (HABS 실측)
@@ -194,6 +198,7 @@ I|Monticello dining room 7335.jpg|식당|dining|
 I|Study at Thomas Jefferson's Monticello home, Charlottesville, Virginia LCCN2011635145.tif|제퍼슨의 서재|study|
 I|20240624-130159-013 - Thomas Jefferson's Study.jpg|제퍼슨의 서재|study|
 I|INTERIOR, NORTHEAST BEDROOM - Monticello, State Route 53 vicinity, Charlottesville, Charlottesville, VA HABS VA,2-CHAR.V,1-36.tif|침실|bed|
+D|INTERIOR, ENTRANCE HALL, BALCONY, DETAIL OF CORNICE IN CORNER - Monticello, State Route 53 vicinity, Charlottesville, Charlottesville, VA HABS VA,2-CHAR.V,1-31.tif|현관 홀 발코니 코니스 모서리|고전 건축 몰딩을 실내 모서리에서 어떻게 돌리는지
 #mark-twain
 P|Mark Twain House - HABS drawing 00003a.jpg|1층 평면도 (HABS 실측)
 P|Mark Twain House - HABS drawing 00004a.jpg|2층 평면도
@@ -223,6 +228,8 @@ I|INTERIOR, FIRST FLOOR, BATH, VIEW TO EAST - Mark Twain House, 351 Farmington A
 I|Billiard Room - Mark Twain House.tiff|3층 당구실(집필실)|billiard|
 I|INTERIOR, THIRD FLOOR, BILLIARD ROOM, SOUTH WALL, DETAIL OF TRANSLUCENT CARVED MARBLE WINDOW ON THE WEST SIDE - Mark Twain House, 351 Farmington Avenue (corrected from original HABS CONN,2-HARF,16-91.tif|3층 당구실(집필실)|billiard|
 I|INTERIOR, FIRST FLOOR, KITCHEN, VIEW TO THE SOUTHEAST - Mark Twain House, Carriage House, 351 Farmington Avenue, Hartford, Hartford County, CT HABS CONN,2-HARF,16A-14.tif|주방|kitchen|
+D|INTERIOR, THIRD FLOOR, BILLIARD ROOM, SOUTH WALL, DETAIL OF TRANSLUCENT CARVED MARBLE WINDOW ON THE WEST SIDE - Mark Twain House, 351 Farmington Avenue (corrected from original HABS CONN,2-HARF,16-91.tif|당구실 남쪽 벽의 반투명 창 디테일|
+D|INTERIOR, FIRST FLOOR, LIBRARY, EAST WALL, DETAIL VIEW OF FIREPLACE AND MANTLE, WITH SCALE - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 HABS CONN,2-HARF,16-64.tif|서재 벽난로 맨틀 디테일|조각된 목재 맨틀
 #fairbanks
 P|Fairbanks House, Dedham - Floor plan.png|1층 평면도 (19세기 말 스케치): 중앙 굴뚝 양옆의 방이 가장 오래된 부분
 I|First floor parlor west elevation Fairbanks.jpg|1층 응접실(파러)|parlor|
@@ -257,6 +264,7 @@ I|View_of_Upper_Tribune_from_Portico.JPG|포르티코에서 본 위층 트리뷴
 I|Possible_Jacobite_symbols_in_the_fireplaces_in_the_Red_Velvet_room_at_Chiswick_house.jpg|붉은 벨벳 방의 벽난로|velvet|
 I|Tuscan_columns_in_Lower_Tribunal.jpg|아래층 트리뷴의 토스카나식 기둥|lower|
 I|Bedchamber_closet.jpg|침실 옆 작은 방(클로짓)|closet|
+D|Ceiling of the Bedchamber closet.jpg|클로짓 천장 장식|작은 방일수록 천장 장식에 집중
 #villa-barbaro
 P|Villa_Barbaro_Maser_pianta_Bertotti_Scamozzi_1781.jpg|평면도 (베르토티 스카모치, 1781): 중앙 본채와 양옆 농장 날개
 P|PiantaVillaBarbaro.png|팔라디오 『건축 4서』(1570)의 평면도
@@ -268,6 +276,7 @@ I|Sala_del_Cane_Hund.jpg|개의 방(Sala del Cane)|cane|
 I|Paolo_Veronese_-_Illusory_Door_-_WGA24887.jpg|그려진 문: 실제 문처럼 보이는 눈속임 벽화|crociera|
 I|Paolo_Veronese_-_Sala_dell'Olimpo_-_WGA24894.jpg|올림포스의 방 천장화|olimpo|
 #nakagin
+D|Nakagin_Capsule_Tower_(51473145737).jpg|원형 창의 경첩 디테일|창이 열리는 방식
 P|Nakagin_capsule_arrangement_(typ2).svg|기준층 캡슐 배치도: 두 코어(계단·엘리베이터) 둘레에 캡슐이 매달린다
 I|Capsule_from_Nakagin_Capsule_Tower_Building_DSCN0161.jpg|원형 창으로 들여다본 전시 캡슐 내부|capsule|
 I|Capsule_from_Nakagin_Capsule_Tower_Building_DSCN0159.jpg|보존·전시된 캡슐: 왼쪽 욕실 유닛, 오른쪽 붙박이 가전·수납 벽|capsule|

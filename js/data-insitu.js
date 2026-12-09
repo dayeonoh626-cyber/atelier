@@ -1,0 +1,21 @@
+// 실제 공간 속 제품 사진 (Wikimedia Commons, 눈으로 하나씩 확인한 것만). { productId: [[path, caption, 원본 파일명]] }
+// 후보 찾기: node tools/find-insitu.js → 컨택트 시트로 검토 → 여기 추가
+window.INSITU = {"artek-stool60":[["3/38/Vyborg_Library_Interior_3.JPG","스툴 60 · 실제 공간","Vyborg Library Interior 3"],["5/5b/Vyborg_Library_Interior2.jpg","스툴 60 · 실제 공간","Vyborg Library Interior2"]],
+"knoll-brno":[["2/2e/FarnsworthHouse-Mies-6.jpg","브르노 체어 · 실제 공간","FarnsworthHouse Mies 6"],["6/63/Farnsworth_House_by_Mies_Van_Der_Rohe_-_interior-3.jpg","브르노 체어 · 실제 공간","Farnsworth House by Mies Van Der Rohe interior 3"],["6/6c/Farnsworth_House_(5923841072).jpg","브르노 체어 · 실제 공간","Farnsworth House"]],
+"kartell-louis-ghost":[["5/5e/Table_&_Chairs_by_Philippe_Starck.jpg","루이 고스트 체어 · 실제 공간","Table & Chairs by Philippe Starck"]],
+"vitra-eames-lounge":[["c/ce/Eames_Lounge_Chair_-_side.jpg","임스 라운지 체어 & 오토만 · 실제 공간","Eames Lounge Chair side"]],
+"knoll-barcelona":[["6/63/Interior_Barcelona_Chair_Detail_-_Modulightor_Building_Paul_Ruldolph.jpg","바르셀로나 체어 · 실제 공간","Interior Barcelona Chair Detail Modulightor Building Paul Ruldolph"],["7/74/Barcelona_Chair_Barcelona_Pavilion.jpg","바르셀로나 체어 · 실제 공간","Barcelona Chair Barcelona Pavilion"],["7/73/Barcelona_Ottoman_Barcelona_Pavilion.jpg","바르셀로나 체어 · 실제 공간","Barcelona Ottoman Barcelona Pavilion"]],
+"artek-paimio":[["2/29/Image_du_Sanatorium_de_Paimio.jpg","암체어 41 파이미오 · 실제 공간","Image du Sanatorium de Paimio"]],
+"knoll-wassily":[["a/a6/Bauhaus_3_Chair.jpg","바실리 체어 · 실제 공간","Bauhaus 3 Chair"],["7/7f/6308_Dessau.JPG","바실리 체어 · 실제 공간","6308 Dessau"],["2/28/Marcel_Breuer_-_Wassily_Chair_-_Eileen_Gray_-_Adjustable_table_E-1027_.jpg","바실리 체어 · 실제 공간","Marcel Breuer Wassily Chair Eileen Gray Adjustable table E 1027"]],
+"vitra-noguchi-table":[["8/83/Inside_the_Oceanic_Tower_(251080439).jpg","노구치 커피 테이블 · 실제 공간","Inside the Oceanic Tower"],["c/cb/Noguchi_Coffee_Table_(2599969608).jpg","노구치 커피 테이블 · 실제 공간","Noguchi Coffee Table"],["4/4c/Living_Room_@_Horizon_Reach_(8733780516).jpg","노구치 커피 테이블 · 실제 공간","Living Room @ Horizon Reach"]],
+"string-shelf":[["b/bd/Nisse_string-system-designer.jpg","스트링 선반 시스템 · 실제 공간","Nisse string system designer"]],
+"vitsoe-606":[["b/be/Vitsoe_Tokyo.jpg","606 유니버설 선반 시스템 · 실제 공간","Vitsoe Tokyo"]],
+"kartell-bookworm":[["3/37/Bookworm_and_Bofinger_chairs,_V&A_London.jpg","북웜 책선반 · 실제 공간","Bookworm and Bofinger chairs, V&A London"]],
+"kartell-bourgie":[["d/d3/Lamp_on_a_bedside_table.JPG","부르지 테이블 램프 · 실제 공간","Lamp on a bedside table"]],
+"bulthaup-b3":[["4/43/Bulthaup_b3.png","불탑 b3 · 실제 공간","Bulthaup b3"]],
+"bulthaup-b2":[["7/7a/Bulthaup_b2.png","불탑 b2 키친 워크숍 · 실제 공간","Bulthaup b2"]],
+"quooker-flex":[["c/ce/Quooker_Fusion_Square_-_matte_black_-_Jiri_Evenhuis.jpg","쿠커 플렉스 끓는 물 수전 · 실제 공간","Quooker Fusion Square matte black Jiri Evenhuis"],["3/32/Quooker_Fusion_Square_-_matte_finish_-_Jiri_Evenhuis.jpg","쿠커 플렉스 끓는 물 수전 · 실제 공간","Quooker Fusion Square matte finish Jiri Evenhuis"]],
+"quooker-fusion":[["c/ce/Quooker_Fusion_Square_-_matte_black_-_Jiri_Evenhuis.jpg","쿠커 퓨전 · 실제 공간","Quooker Fusion Square matte black Jiri Evenhuis"],["3/32/Quooker_Fusion_Square_-_matte_finish_-_Jiri_Evenhuis.jpg","쿠커 퓨전 · 실제 공간","Quooker Fusion Square matte finish Jiri Evenhuis"]],
+"gubi-multi-lite":[["5/51/20_Strada_Icoanei,_Bucharest_(09).jpg","멀티라이트 펜던트 · 실제 공간","20 Strada Icoanei, Bucharest"]],
+"flos-parentesi":[["4/46/Flos_Parentesi.jpg","파렌테시 · 실제 공간","Flos Parentesi"]],
+"vitra-wooden-dolls":[["3/33/Vitra_Wooden_dolls._Designer_Alexander_Girard.jpg","우든 돌 · 실제 공간","Vitra Wooden dolls. Designer Alexander Girard"],["7/70/Vitra_wooden_dolls._n.º_3_and_n.º1._Designer_Alexander_Girard.jpg","우든 돌 · 실제 공간","Vitra wooden dolls. n.º 3 and n.º1. Designer Alexander Girard"]]};

@@ -74,7 +74,21 @@ function buyBlock(p) {
     ? `<a class="buy-row" href="${esc(u)}" target="_blank" rel="noopener"><span class="flag ${c}">${c}</span><b>${esc(shopName(u))}</b><span class="muted">${b[c.toLowerCase()] ? "제품 페이지" : "브랜드 판매 페이지"}</span>${ico("out", 15)}</a>`
     : `<div class="buy-row"><span class="flag ${c}">${c}</span><span class="muted">${esc(note)}</span></div>`).join("")}</div>`;
 }
-P.p =id => {
+// "이 제품을 쓴 인테리어": rooms in our references that hold it, real photos of it in interiors, then homes in the same style
+function inUse(p) {
+  const sight = prodSightings(p), ins = (window.INSITU || {})[p.id] || [];
+  const seen = new Set(sight.map(x => x.j.id));
+  const same = PROJECTS_.filter(j => !seen.has(j.id) && (j.st || []).some(s => (p.s || []).includes(s))).slice(0, 4);
+  if (!sight.length && !ins.length && !same.length) return "";
+  const room = ({ j, r, it }) => { const pic = r?.img?.[0]?.[0] || projCover(j);
+    return `<a class="scard" href="#/project/${j.id}">${fr(pic, j.n)}<span class="in">${kicker("ref", r ? r.n : j.type)}<b>${esc(j.n)}</b><small>${esc([j.d, String(j.y || "").slice(0, 4)].filter(Boolean).join(" · "))}</small>${it?.note ? `<span class="small">${esc(it.note)}</span>` : ""}</span></a>`; };
+  return `<section class="section">${sh("이 제품을 쓴 인테리어", "#/ref", "레퍼런스", DOM.ref[1])}
+    ${sight.length ? `<div class="sgrid">${sight.map(room).join("")}</div>` : ""}
+    ${ins.length ? `<h3 class="room-sub" style="margin-top:${sight.length ? 30 : 0}px">실제 공간 속 모습</h3>${gallery(ins.map(([pth, c, d]) => [pth, c || p.n, d || ""]), "", 9)}` : ""}
+    ${same.length ? `<h3 class="room-sub" style="margin-top:30px">같은 스타일의 집</h3><div class="jgrid">${same.map(jcard).join("")}</div>` : ""}
+  </section>`;
+}
+P.p = id => {
   const p = prodById[id]; if (!p) return P.shop();
   const imgHost = u => { try { return new URL(u).hostname.replace(/^(www|cdn|media\d?|assets|dam)\./, ""); } catch { return p.b; } };
   const cat = catById[p.c] || {}, bi = brandInfo(p.b), br = brandRow(p.b), av = brandAvail(p.b);
@@ -82,7 +96,6 @@ P.p =id => {
   const commons = p.img && cpath(p.img);
   const sameD = des.length ? prodsOfDes(des[0]).filter(x => x.id !== p.id) : PRODUCTS_.filter(x => x.d && x.d === p.d && x.id !== p.id);
   const sameC = PRODUCTS_.filter(x => x.c === p.c && x.id !== p.id && !sameD.includes(x)).slice(0, 8);
-  const projs = projsWithProd(p);
   S.last = { h: location.hash, t: p.ko || p.n }; save();
   const big = p.img ? `<button class="fr contain" style="aspect-ratio:1;border-radius:var(--r-lg);width:100%;cursor:zoom-in" data-full="${esc(src(p.img, 960))}" data-file="${esc(commons ? fileOf(p.img) : "")}" data-desc="${esc(p.n + " — " + p.b)}" data-cap="${esc(cat.n || "")}" aria-label="이미지 크게 보기"><img class="ld" src="${esc(commons ? src(p.img, 960) : p.img)}" alt="${esc(p.n)}" referrerpolicy="no-referrer" onload="imgOk(this)" onerror="imgRetry(this)"></button>` : `<span class="fr ok" style="aspect-ratio:1;border-radius:var(--r-lg)">${typo(p.n, p.b)}</span>`;
   return `<nav class="crumb" aria-label="위치"><a href="#/shop">제품</a>${ico("chev", 14)}<a href="#/shop/${enc(cat.g || "")}">${esc(cat.g || "")}</a>${ico("chev", 14)}<a href="#/shop/${p.c}">${esc(cat.n || "")}</a></nav>
@@ -106,7 +119,7 @@ P.p =id => {
   </div></section>
   ${bi || br ? `<section class="section">${sh("브랜드", `#/brand/${enc(p.b)}`, "브랜드 페이지")}<div class="bcard"><span class="eyebrow">${esc([bi?.o || br?.[3], bi?.f && `since ${bi.f}`].filter(Boolean).join(" · "))}</span><h3>${esc(p.b)}</h3><p>${esc(bi?.t || br?.[6] || "")}</p>
     ${bi?.kr ? `<p class="small"><span class="flag KR">KR</span> ${esc(bi.kr)}</p>` : ""}${bi?.de ? `<p class="small"><span class="flag DE">DE</span><span class="flag AT">AT</span> ${esc(bi.de)}</p>` : ""}</div></section>` : ""}
-  ${projs.length ? `<section class="section">${sh("이 제품이 놓인 집", "#/ref", "레퍼런스", DOM.ref[1])}<div class="jgrid">${projs.map(jcard).join("")}</div></section>` : ""}
+  ${inUse(p)}
   ${sameD.length ? `<section class="section">${sh(`${esc(des[0]?.n || p.d)}의 다른 제품`, des[0] ? `#/designer/${des[0].id}` : "", "디자이너 보기")}<div class="hscroll">${sameD.map(pcard).join("")}</div></section>` : ""}
   ${sameC.length ? `<section class="section">${sh(`같은 분류 · ${esc(cat.n || "")}`, `#/shop/${p.c}`)}<div class="hscroll">${sameC.map(pcard).join("")}</div></section>` : ""}`;
 };
