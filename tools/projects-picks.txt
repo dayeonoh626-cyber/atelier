@@ -48,7 +48,7 @@ I|Dining Room Ceiling, Frederick C. Robie House, Woodlawn Avenue and 58th Street
 I|Living Room Cabinet, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL.jpg|거실 붙박이장
 I|Robie House Interior HABS ILL,16-CHIG,33-7.jpg|실내 (HABS)
 #hill-house
-P|Helensburgh - Hill House Plan - Das englische Haus I.jpeg|1층·2층 평면도 (무테지우스 『Das englische Haus』, 1904)
+P|Helensburgh - Hill House Plan - Das englische Haus I.jpeg|1층 평면도 1:400 (무테지우스 『Das englische Haus』, 1904): 홀·응접실·식당·서재와 주방 동
 I|Hill House drawing room 1 (37407785511).jpg|응접실(드로잉 룸)
 I|Hill House drawing room 3 (37407794361).jpg|응접실의 피아노 알코브와 스텐실 장식 벽
 I|Hill House drawing room 6 (23555144098).jpg|응접실
@@ -217,37 +217,31 @@ I|Nakagin_Capsule_Tower_(51474190998).jpg|비워진 캡슐 내부: 원형 창과
 I|Nakagin_Capsule_Tower_(51473997551).jpg|복도에서 본 캡슐 출입문
 I|Nakagin_Capsule_Tower_03.jpg|캡슐 내부: 붙박이 침상, 가전·수납 벽, 원형 창 (견본 캡슐)
 #marmalade-lane
-I|Marmalade Lane 01.jpg|?
-I|Marmalade Lane 02.jpg|?
-I|Marmalade Lane 03.jpg|?
-I|Marmalade Lane 04.jpg|?
-I|Marmalade Lane 05.jpg|?
-I|Marmalade Lane 06.jpg|?
-I|Marmalade Lane 07.jpg|?
+I|Marmalade Lane 01.jpg|공동 정원과 테라스 하우스들
+I|Marmalade Lane 02.jpg|공동 정원 쪽에서 본 주택 뒷면
+I|Marmalade Lane 03.jpg|세대 앞 작은 마당과 보행 골목
+I|Marmalade Lane 05.jpg|차 없는 중앙 골목: 화분·자전거가 놓인 '공유 거실'
 #goldsmith-street
-I|Goldsmith Street, Norwich - geograph.org.uk - 6357512.jpg|?
-I|Goldsmith Street, Norwich - geograph.org.uk - 6357537.jpg|?
-I|Housing off Goldsmiths Street - geograph.org.uk - 6715501.jpg|?
-I|Goldsmiths Street - Greyhound Opening - geograph.org.uk - 6715490.jpg|?
-I|Goldsmiths Street - Haslips Close - geograph.org.uk - 6715504.jpg|?
+I|Goldsmith Street, Norwich - geograph.org.uk - 6357512.jpg|연한 벽돌 테라스와 기울어진 지붕선, 장식 벽돌 쌓기
+I|Goldsmith Street, Norwich - geograph.org.uk - 6357537.jpg|좁은 거리 폭(14 m)으로 되살린 테라스 거리
+I|Goldsmiths Street - Greyhound Opening - geograph.org.uk - 6715490.jpg|단지 모서리: 현관 포치와 창 비례
+I|Goldsmiths Street - Haslips Close - geograph.org.uk - 6715504.jpg|현관 포치: 깊게 들인 현관과 색이 다른 현관문
 #gasholders
-I|King's Cross Central development Coal Drops Yard and Gasholders, London England 01.jpg|?
-I|King's Cross Central development Coal Drops Yard and Gasholders, London England 02.jpg|?
-I|Gasholders, King's Cross, London - 2023-06-25.jpg|?
-I|King's Cross , Gasholder apartments - geograph.org.uk - 7361077.jpg|?
-I|Gasholders London, Kings Cross (47936373452).jpg|?
-I|Gasholder Park, King's Cross, Gasholders from Gasholder No 8 park.jpg|?
+I|King's Cross Central development Coal Drops Yard and Gasholders, London England 01.jpg|콜 드롭스 야드 너머로 보이는 세 개의 원통형 주거동
+I|Gasholders, King's Cross, London - 2023-06-25.jpg|빅토리아 시대 철골 프레임 안의 원통형 동: 접이식 금속 스크린 외피
+I|King's Cross , Gasholder apartments - geograph.org.uk - 7361077.jpg|남겨진 주철 기둥 프레임과 새 주거동의 겹침
+I|Gasholders London, Kings Cross (47936373452).jpg|운하 쪽 정원과 맞닿은 저층부
+I|Gasholder Park, King's Cross, Gasholders from Gasholder No 8 park.jpg|개스홀더 공원 쪽에서 본 주거동과 발코니
 #the-silo
-I|The Silo (Copenhagen) 01.jpg|?
-I|The Silo (Copenhagen) 02.jpg|?
-I|The Silo (Copenhagen).jpg|?
-I|PHOTO THE SILO Copenhagen 2017 COBE 4.jpg|?
-I|TheSilo 20161025 750A0389 (31354361572).jpg|?
-I|The Silo construction.jpg|?
+I|The Silo (Copenhagen) 01.jpg|항구 쪽 외관: 각진 금속 외피의 옛 곡물 사일로
+I|The Silo (Copenhagen) 02.jpg|돌출된 각진 창·발코니 모듈 클로즈업
+I|The Silo (Copenhagen).jpg|정면 전경
+I|PHOTO THE SILO Copenhagen 2017 COBE 4.jpg|모서리: 아래층 상업 공간과 위층 주거
+I|TheSilo 20161025 750A0389 (31354361572).jpg|공사 막바지의 외피 디테일 (2016)
+I|The Silo construction.jpg|공사 중 (리노베이션 과정)
 #via57
-I|VIA 57 West - exterior.jpg|?
-I|Via 57 West 003.jpg|?
-I|Via 57 West 004.jpg|?
-I|Via 57 West 005.jpg|?
-I|Via 57 West 008.jpg|?
-I|Via 57 West 012.jpg|?
+I|VIA 57 West - exterior.jpg|웨스트사이드 하이웨이 쪽에서 본 피라미드형 외관과 중정을 향한 틈
+I|Via 57 West 003.jpg|경사 지붕면에 생긴 계단식 발코니
+I|Via 57 West 005.jpg|사선 틈 사이로 보이는 중정 쪽 세대 발코니
+I|Via 57 West 008.jpg|아래에서 올려다본 경사 외피와 발코니
+I|Via 57 West 012.jpg|저층 상업부 위로 솟은 사면체 매스

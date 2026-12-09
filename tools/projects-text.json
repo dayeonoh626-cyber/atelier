@@ -546,5 +546,132 @@
   ],
   "visit": "건물은 2022년 해체. 캡슐 일부가 박물관(예: 일본 각지·해외 미술관)에 보존·전시",
   "wiki": "Nakagin Capsule Tower"
+ },
+ "marmalade-lane": {
+  "era": "recent",
+  "n": "마멀레이드 레인 코하우징",
+  "en": "Marmalade Lane Cohousing",
+  "d": "Mole Architects",
+  "y": "2018",
+  "loc": "Cambridge, 영국",
+  "cc": "GB",
+  "type": "코하우징(공동체 주택 단지)",
+  "st": [
+   "scandi",
+   "contemporary"
+  ],
+  "ar": "sustain",
+  "t": "케임브리지 최초의 코하우징 단지로, 입주자 모임 K1 Cohousing이 시 의회와 함께 기획하고 몰 아키텍츠가 설계했다. 2–5침실 테라스 하우스와 1–2침실 아파트 42세대가 차 없는 골목을 사이에 두고 마주 보며, 공동 주방·식당이 있는 커먼 하우스와 공동 정원을 함께 쓴다. 스웨덴 목조 주택 회사 Trivselhus의 프리패브 시스템으로 지어졌다.",
+  "pts": [
+   "개인 주택은 작게, 공동 공간(커먼 하우스·정원·작업실)은 크게 나누는 코하우징의 면적 배분",
+   "차를 단지 바깥에 두고 가운데 골목을 '공유 거실'처럼 쓰는 배치",
+   "현관 앞 작은 앞마당·벤치가 이웃과의 완충 공간 역할",
+   "표준화된 프리패브 목조 유닛 안에서 세대별로 평면 선택지를 제공",
+   "도면은 공식 발표 페이지(ArchDaily)에서 확인"
+  ],
+  "prod": [],
+  "visit": "입주민이 사는 주거 단지 — 골목은 외부에서 볼 수 있으나 내부 비공개",
+  "planUrl": "https://www.archdaily.com/918201/marmalade-lane-cohousing-development-mole-architects"
+ },
+ "goldsmith-street": {
+  "era": "recent",
+  "n": "골드스미스 스트리트",
+  "en": "Goldsmith Street",
+  "d": "Mikhail Riches, Cathy Hawley",
+  "y": "2019",
+  "loc": "Norwich, 영국",
+  "cc": "GB",
+  "type": "공공임대 주택 단지",
+  "st": [
+   "contemporary",
+   "minimal"
+  ],
+  "ar": "sustain",
+  "t": "노리치 시가 발주한 공공임대 주택 105세대로, 2019년 영국 최고 건축상인 스털링상을 받은 유일한 사회주택이다. 모든 집이 패시브하우스 기준으로 지어져 에너지 비용이 크게 줄었고, 길 폭을 일반 기준보다 좁은 14 m로 승인받아 빅토리아 시대 테라스 하우스 거리 같은 친밀한 골목을 되살렸다.",
+  "pts": [
+   "2층 주택과 3층 아파트를 연속된 테라스로 배열 — 저층 고밀 주거",
+   "좁은 길(14 m)과 집 뒤의 공동 녹지 골목으로 이웃 관계를 설계",
+   "패시브하우스: 남향 배치, 두꺼운 단열, 창 면적·위치를 에너지 계산에 맞춤",
+   "우편함을 현관문이 아닌 바깥 벽에 넣어 외풍을 줄이는 패시브하우스 디테일",
+   "도면은 공식 발표 페이지(Dezeen 기사)에서 확인"
+  ],
+  "prod": [],
+  "visit": "주거 단지 — 거리는 외부에서 관람 가능, 내부 비공개",
+  "planUrl": "https://www.dezeen.com/2019/10/10/goldsmith-street-stirling-prize-housing/"
+ },
+ "gasholders": {
+  "era": "recent",
+  "n": "개스홀더스 런던",
+  "en": "Gasholders London",
+  "d": "WilkinsonEyre; 실내: Jonathan Tuckey Design",
+  "y": "2018",
+  "loc": "King's Cross, London, 영국",
+  "cc": "GB",
+  "type": "아파트(산업유산 리노베이션)",
+  "st": [
+   "industrial",
+   "contemporary"
+  ],
+  "t": "킹스크로스의 빅토리아 시대 가스 저장탱크 철골 프레임 세 개를 남기고, 그 안에 원통형 아파트 동 세 개를 높이를 달리해 끼워 넣은 산업유산 재생 프로젝트다. 약 145세대의 실내는 조너선 터키 디자인이 맡아, 원형 평면의 곡선과 방사형 기하를 따라 가구와 마감을 맞췄다.",
+  "pts": [
+   "원통형 동이라 모든 세대가 부채꼴 평면 — 바깥 곡면은 창, 안쪽은 설비·수납",
+   "곡면 벽에 맞춘 맞춤 가구로 원형 평면의 '버려지는 모서리'를 해결",
+   "산업유산 철골 프레임을 외피 앞에 그대로 노출",
+   "도면은 공식 발표 페이지(ArchDaily)에서 확인"
+  ],
+  "prod": [],
+  "visit": "주거 건물 — 내부 비공개, 옆 개스홀더 공원에서 외관 관람",
+  "planUrl": "https://www.archdaily.com/773975/jonathan-tuckey-design-create-residential-interiors-for-post-industrial-gasholders"
+ },
+ "the-silo": {
+  "era": "recent",
+  "n": "더 사일로",
+  "en": "The Silo",
+  "d": "COBE",
+  "y": "2017",
+  "loc": "Nordhavn, Copenhagen, 덴마크",
+  "cc": "DK",
+  "type": "아파트(곡물 사일로 리노베이션)",
+  "st": [
+   "industrial",
+   "minimal"
+  ],
+  "t": "코펜하겐 북항의 옛 곡물 사일로를 아파트와 공공 공간으로 바꾼 리노베이션이다. 거친 콘크리트 내부는 최대한 그대로 두고, 바깥은 각진 아연도금 강판 외피를 새로 둘러 기후 차단막으로 삼았다. 초기 발표에 따르면 세대 면적은 80㎡에서 800㎡까지 다양하며, 꼭대기 층에는 레스토랑이 있다.",
+  "pts": [
+   "원래 사일로 구조의 높은 층고와 노출 콘크리트를 실내 마감으로 그대로 사용",
+   "세대마다 단층·복층이 섞여 같은 건물 안에서도 평면이 제각각",
+   "새 외피를 구조체 바깥에 덧대 창과 발코니를 자유롭게 배치",
+   "공공 기능(레스토랑·이벤트 공간)을 최상층에 두어 주민 외 시민도 이용",
+   "도면은 공식 발표 페이지(ArchDaily)에서 확인"
+  ],
+  "prod": [],
+  "visit": "주거 건물 — 최상층 레스토랑 이용 시 내부 일부 관람 가능",
+  "planUrl": "https://www.archdaily.com/874698/the-silo-cobe",
+  "wiki": "The Silo (Copenhagen)"
+ },
+ "via57": {
+  "era": "recent",
+  "n": "비아 57 웨스트",
+  "en": "VIA 57 West",
+  "d": "Bjarke Ingels Group (BIG)",
+  "y": "2016",
+  "loc": "Manhattan, New York, 미국",
+  "cc": "US",
+  "type": "아파트(고층 주거)",
+  "st": [
+   "contemporary"
+  ],
+  "t": "유럽식 중정형 블록과 미국식 고층 건물을 합친 '코트스크레이퍼'로, 사면체처럼 한쪽 모서리를 끌어올린 형태 안에 709세대가 들어 있다. 건물 가운데 큰 정원을 두고 세대 대부분이 그 중정과 허드슨강을 향하도록 했으며, 2016년 인터내셔널 하이라이즈 어워드를 받았다.",
+  "pts": [
+   "가운데 중정(약 2,000㎡)을 둘러싼 블록 — 고층이지만 '안마당'이 있는 주거",
+   "경사진 지붕면에 계단식 발코니가 생겨 위층 세대도 외부 공간을 얻는다",
+   "보는 방향에 따라 피라미드·첨탑처럼 바뀌는 형태",
+   "중정 쪽으로 향한 세대 배치로 소음 많은 도로를 등진다",
+   "도면은 공식 발표 페이지(ArchDaily)에서 확인"
+  ],
+  "prod": [],
+  "visit": "임대 주거 건물 — 외부에서 관람",
+  "planUrl": "https://www.archdaily.com/794950/via-57-west-big",
+  "wiki": "Via 57 West"
  }
 }

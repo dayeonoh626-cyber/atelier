@@ -13,7 +13,8 @@ window.SITES = [
     ["Wallpaper*", "https://www.wallpaper.com/", "디자인·인테리어·라이프스타일 매거진."],
     ["Dwell", "https://www.dwell.com/", "현대 주거 디자인 사례와 평면."],
     ["Ignant", "https://www.ignant.com/", "건축·인테리어·사진을 감각적으로 큐레이션하는 베를린 매거진."],
-    ["Pinterest", "https://www.pinterest.com/", "무드보드 만들기. 이미지 출처를 꼭 따라가 원본 프로젝트를 확인하세요."],
+    ["Savee", "https://savee.com/", "디자이너들이 큐레이션하는 비주얼 레퍼런스 보드. 핀터레스트보다 정제된 이미지가 많아요."],
+    ["Pinterest", "https://www.pinterest.com/","무드보드 만들기. 이미지 출처를 꼭 따라가 원본 프로젝트를 확인하세요."],
     ["Houzz", "https://www.houzz.com/", "실제 집 사진과 전문가·제품 정보."],
   ]],
   ["한국 매거진 · 플랫폼", "국내 사례와 시공·자재 정보", [
@@ -21,7 +22,15 @@ window.SITES = [
     ["월간 디자인", "https://design.co.kr/", "국내 디자인·인테리어 매거진. 공간·브랜드 사례가 풍부해요.", "KR"],
     ["오늘의집", "https://ohou.se/", "실제 집들이 사진과 제품 태그, 시공 업체 정보까지 연결돼요.", "KR"],
   ]],
-  ["제품 · 자재 데이터베이스", "제품 사양과 브랜드를 찾는 곳", [
+  ["컬렉터블 디자인 · 갤러리", "한정판·빈티지·작가 가구를 보고 사는 곳", [
+    ["1stDibs", "https://www.1stdibs.com/", "빈티지·앤티크·컨템퍼러리 디자인 가구와 아트 마켓. 디자이너·시대별로 찾아보기 좋아요."],
+    ["Monde Singulier", "https://www.monde-singulier.com/", "컬렉터블 디자인과 럭셔리 가구 큐레이션."],
+    ["KOOKU", "https://www.kookudesign.com/", "컬렉터블 디자인 갤러리. 작가 가구·조명·오브제."],
+  ]],
+  ["설계 · 3D 도구", "평면을 그리고 가구를 배치해 보는 도구", [
+    ["Archisketch", "https://www.archisketch.com/", "브라우저에서 평면도를 그리고 3D로 가구 배치·렌더링까지 하는 한국 서비스.", "KR"],
+  ]],
+  ["제품 · 자재 데이터베이스","제품 사양과 브랜드를 찾는 곳", [
     ["Archiproducts", "https://www.archiproducts.com/", "가구·조명·욕실·마감재 브랜드 제품 DB. 사양서와 CAD/BIM 파일 제공."],
     ["Architonic", "https://www.architonic.com/", "하이엔드 브랜드 제품 DB. 디자이너·브랜드·소재별로 찾기 좋아요."],
     ["MaterialDistrict", "https://materialdistrict.com/", "새로운 소재·마감재 라이브러리."],
@@ -30,7 +39,9 @@ window.SITES = [
     ["인노바드 Innovad", "https://innovad.co.kr/", "Vitra·Louis Poulsen 등 북유럽·유럽 디자이너 가구·조명 수입.", "KR"],
     ["LX Z:IN", "https://www.lxzin.com/", "바닥재·벽지·창호 등 국내 대표 인테리어 자재.", "KR"],
     ["노루페인트", "https://www.noroopaint.com/", "국내 페인트. 컬러 칩과 시공 가이드 제공.", "KR"],
-    ["Connox", "https://www.connox.de/", "독일 디자인 가구·조명 온라인 숍. 오스트리아 배송.", "DE"],
+    ["마크라이팅 Mark Lighting", "https://marklighting.co.kr/", "국내 조명 쇼핑몰. 펜던트·벽등·매입등까지 실내 조명을 한곳에서.", "KR"],
+    ["코지인빌 cozy in vill", "https://cozyinvill.com/", "도어 핸들·손잡이·후크 등 인테리어 하드웨어 전문.", "KR"],
+    ["Connox","https://www.connox.de/", "독일 디자인 가구·조명 온라인 숍. 오스트리아 배송.", "DE"],
     ["AMBIENTEDIRECT", "https://www.ambientedirect.com/", "독일 하이엔드 가구·조명 숍. 브랜드 공식 판매처가 많아요.", "DE"],
     ["Manufactum", "https://www.manufactum.de/", "오래 쓰는 좋은 물건만 파는 독일 숍. 철물·도어 핸들·조명까지.", "DE"],
     ["stilwerk", "https://www.stilwerk.de/", "독일 디자인 백화점(베를린·함부르크·뒤셀도르프).", "DE"],

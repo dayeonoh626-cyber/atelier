@@ -626,3 +626,23 @@ label.f { display: block; margin: 12px 0 6px; font-size: 12.5px; font-weight: 60
 .buy-row b { font-weight: 650; }
 a.buy-row:hover b { color: var(--accent); }
 a.buy-row .ico { margin-left: auto; opacity: .55; }
+/* project: room by room */
+.rooms .chips { margin-bottom: 18px; }
+.rooms .chip .n { margin-left: 6px; font-size: 11px; opacity: .6; }
+.room-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-top: 1px solid var(--ink); padding-top: 14px; }
+.room-head h3 { font-family: var(--serif); font-size: 24px; margin: 0; display: flex; align-items: baseline; gap: 10px; }
+.room-head .latin { font-family: var(--latin); font-style: italic; font-weight: 400; font-size: 18px; color: var(--muted); }
+.room-media { display: grid; gap: 12px; margin: 16px 0 6px; }
+.room-plan { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-sm); background: #FBFAF6; cursor: zoom-in; }
+.room-plan .tag { position: absolute; top: 10px; left: 10px; margin: 0; background: var(--bg); }
+@media (min-width: 900px) { .room-media:has(.room-plan) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; } .room-media .gallery { columns: 2 180px; } }
+.room-sub { font-size: 12.5px; letter-spacing: .08em; color: var(--muted); font-weight: 650; margin: 22px 0 10px; }
+.igrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.icard { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: start; padding: 10px; border-radius: var(--r-md); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+a.icard:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+.icard .fr { aspect-ratio: 1; border-radius: var(--r-sm); background: #F2F0EB; }
+.icard .in { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.icard .eyebrow { font-size: 10.5px; }
+.icard b { font-weight: 650; font-size: 14.5px; line-height: 1.35; }
+.icard .note-line { color: var(--ink-2, var(--muted)); line-height: 1.5; margin-top: 2px; }
+.icard .go { margin-top: 4px; color: var(--accent); display: inline-flex; align-items: center; gap: 3px; font-weight: 600; }

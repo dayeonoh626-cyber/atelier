@@ -22,6 +22,26 @@ const sitesBlock = () => (window.SITES || []).length ? `<section class="sites" i
   <p class="muted">프로젝트를 찾고, 제품 사양을 확인하고, 실제로 사는 곳까지. 현업에서 자주 쓰는 사이트를 모았어요.</p>
   ${SITES.map(([g, d, xs]) => `<div class="site-group"><h3>${esc(g)}<span>${esc(d)}</span></h3><ul>${xs.map(([n, u, t, c]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}${c ? ` ${flags([c])}` : ""}</b><span>${esc(t)}</span>${ico("out", 15)}</a></li>`).join("")}</ul></div>`).join("")}</section>` : "";
 
+// one room: what it is, its plan, its photos and the pieces in it (close-up + facts, linked to the product page)
+function itemCard(it) {
+  const p = it.pid && prodById[it.pid], img = it.img || p?.img, href = p ? `#/p/${p.id}` : "";
+  const face = img ? `<span class="fr contain"><img src="${esc(cpath(img) ? src(img, 330) : img)}" alt="${esc(it.n)}" loading="lazy" referrerpolicy="no-referrer" onload="imgOk(this)" onerror="imgRetry(this)"></span>` : `<span class="fr ok">${typo(it.n, it.b || "")}</span>`;
+  const body = `<span class="eyebrow">${esc(it.b || p?.b || "")}</span><b>${esc(it.ko || it.n)}</b>
+    <span class="muted small">${esc([it.d || p?.d, it.y || p?.y].filter(Boolean).join(", "))}</span>
+    ${it.m ? `<span class="small">${esc(it.m)}</span>` : ""}${it.note ? `<span class="small note-line">${esc(it.note)}</span>` : ""}`;
+  return href ? `<a class="icard" href="${href}">${face}<span class="in">${body}<span class="go small">제품 정보 ${ico("arrow", 13)}</span></span></a>` : `<div class="icard">${face}<span class="in">${body}</span></div>`;
+}
+function roomsBlock(j) {
+  const R = j.rooms;
+  return `<div class="rooms">${R.length > 1 ? `<div class="chips rail" role="tablist">${R.map((r, k) => `<button class="chip ${k ? "" : "on"}" role="tab" aria-selected="${!k}" data-roomtab="${k}">${esc(r.n)}${(r.items || []).length ? `<span class="n">${r.items.length}</span>` : ""}</button>`).join("")}</div>` : ""}
+  ${R.map((r, k) => `<div class="room" data-roompane="${k}" ${k ? "hidden" : ""}>
+    <div class="room-head"><h3>${esc(r.n)}<span class="latin">${esc(r.en || "")}</span></h3>${r.area ? `<span class="muted">${r.area}㎡ · ${pyeong(r.area)}평</span>` : ""}</div>
+    ${r.t ? `<p>${esc(r.t)}</p>` : ""}
+    <div class="room-media" data-lbset>${r.plan ? `<button class="room-plan fr contain plan" data-full="${esc(src(r.plan[0], 1280))}" data-file="${esc(fileOf(r.plan[0]))}" data-desc="${esc(r.plan[1] || "도면")}" data-cap="${esc(j.n + " · " + r.n)}" aria-label="${esc(r.n)} 도면 크게 보기"><img src="${esc(src(r.plan[0], 960))}" alt="${esc(r.n + " 도면")}" loading="lazy" onload="imgOk(this)" onerror="imgRetry(this)"><span class="tag">도면</span></button>` : ""}
+      ${(r.img || []).length ? gallery(r.img.map(([p, c, d]) => [p, c || r.n, d || ""]), "", 6) : ""}</div>
+    ${(r.items || []).length ? `<h4 class="room-sub">이 방의 가구 · 소품</h4><div class="igrid">${r.items.map(itemCard).join("")}</div>` : ""}
+  </div>`).join("")}</div>`;
+}
 P.project = id => {
   const i = PROJECTS_.findIndex(j => j.id === id), j = PROJECTS_[i]; if (!j) return P.ref();
   const prev = PROJECTS_[i - 1], next = PROJECTS_[i + 1];
@@ -38,7 +58,9 @@ P.project = id => {
     </div><p class="muted small" style="margin-top:10px">도면을 누르면 크게 볼 수 있어요.</p>`],
     !plans.length && j.planUrl && ["도면", `<p>이 집의 도면은 저작권 때문에 여기에 싣지 않고, 공식 발표 페이지로 연결해요.</p><a class="btn line" href="${esc(j.planUrl)}" target="_blank" rel="noopener">도면 보기 ${ico("out", 15)}</a>`],
     (j.pts || []).length && ["평면 읽기", `<ol class="points">${j.pts.map(x => `<li><span>${esc(x)}</span></li>`).join("")}</ol>`],
+    (j.rooms || []).length && ["방별로 보기", roomsBlock(j)],
     (j.img || []).length && ["실내 · 외관 사진", gallery(j.img.map(([p, c]) => [p, j.n, c]), "", 12)],
+    (j.det || []).length && ["디테일 클로즈업", gallery(j.det.map(([p, c, d]) => [p, c || j.n, d || ""]), "lg", 12)],
     (j.prod || []).length && ["이 집의 가구 · 제품", `${list(j.prod.map(esc))}${prods.length ? `<div class="hscroll" style="margin-top:18px">${prods.map(pcard).join("")}</div>` : ""}`],
     ["찾아가기", `<p>${esc(j.loc)}${j.visit ? ` — ${esc(j.visit)}` : ""}</p><a class="btn line sm" href="${mapUrl(j.en + " " + j.loc)}" target="_blank" rel="noopener">지도에서 보기 ${ico("out", 15)}</a>${j.wiki ? ` <a class="btn line sm" href="https://en.wikipedia.org/wiki/${enc(j.wiki.replace(/ /g, "_"))}" target="_blank" rel="noopener">Wikipedia ${ico("out", 15)}</a>` : ""}`],
   ].filter(Boolean);
@@ -64,7 +86,9 @@ P.project = id => {
   </aside></div>
   <nav class="pager" aria-label="이전·다음 집">${prev ? `<a href="#/project/${prev.id}">${ico("back", 18)}<span><small>이전</small>${esc(prev.n)}</span></a>` : "<span></span>"}${next ? `<a href="#/project/${next.id}" style="text-align:right;justify-content:flex-end"><span><small>다음</small>${esc(next.n)}</span>${ico("chev", 18)}</a>` : ""}</nav>`;
 };
-AFTER.project = () => $$("[data-plantab]").forEach(b => b.addEventListener("click", () => {
-  $$("[data-plantab]").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-selected", on); });
-  $$("[data-planpane]").forEach(p => p.hidden = p.dataset.planpane !== b.dataset.plantab);
+// tabs: plan sheets and rooms share one pattern (button[data-<k>tab] ↔ [data-<k>pane])
+const bindTabs = k => $$(`[data-${k}tab]`).forEach(b => b.addEventListener("click", () => {
+  $$(`[data-${k}tab]`).forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-selected", on); });
+  $$(`[data-${k}pane]`).forEach(p => p.hidden = p.dataset[k + "pane"] !== b.dataset[k + "tab"]);
 }));
+AFTER.project = () => { bindTabs("plan"); bindTabs("room"); };
