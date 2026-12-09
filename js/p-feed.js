@@ -68,7 +68,7 @@ P[""] = (f = "all") => {
   if (all && vids.length) html += `<section class="band dark">${sh("영상으로 보기", "#/watch", "영상 전체", DOM.vid[1])}<div class="vgrid">${vids.map(vcard).join("")}</div></section>`;
   if (all && dt) html += `<section class="section"><div class="grid" style="--min:300px">
     <a class="card pad hover" href="#/details/${enc(dt.c)}" data-open="${dt.id}"><span class="eyebrow">오늘의 시공 디테일 · ${esc(dt.c)}</span><h3 style="font-family:var(--serif);font-size:20px;margin:10px 0 6px">${esc(dt.n)}</h3><p class="muted small" style="margin:0">${esc(dt.s)}</p></a>
-    <a class="card pad hover" href="#/reel"><span class="eyebrow">Reel</span><h3 style="font-family:var(--serif);font-size:20px;margin:10px 0 6px">작품·도면·영상을 넘겨보기</h3><p class="muted small" style="margin:0">디자이너의 작품, 집의 평면, 영상을 한 장씩 넘기며 감을 익혀요.</p></a></div></section>`;
+    <a class="card pad hover" href="#/ref"><span class="eyebrow">Reference sites</span><h3 style="font-family:var(--serif);font-size:20px;margin:10px 0 6px">현업이 쓰는 레퍼런스 사이트</h3><p class="muted">프로젝트 아카이브, 제품 DB, 한국·독일·오스트리아 구매처까지 한곳에 모았어요.</p></a></div></section>`;
   if (rest.length) html += `<section class="section">${sh(all ? "계속 보기" : "더 보기", "")}<div class="feed-grid" id="feedMore">${rest.map((m, i) => fcard(m).replace('class="fcard', `class="fcard${i >= 12 ? " hidep" : ""}`)).join("")}</div>
     ${rest.length > 12 ? `<button class="btn line more-btn" data-morecards="feedMore">더 보기 <span class="muted">(${rest.length - 12})</span></button>` : ""}</section>`;
   return html;

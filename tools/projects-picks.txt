@@ -314,3 +314,58 @@ I|Via 57 West 003.jpg|경사 지붕면에 생긴 계단식 발코니
 I|Via 57 West 005.jpg|사선 틈 사이로 보이는 중정 쪽 세대 발코니
 I|Via 57 West 008.jpg|아래에서 올려다본 경사 외피와 발코니
 I|Via 57 West 012.jpg|저층 상업부 위로 솟은 사면체 매스
+#oodi
+I|Interior_of_Oodi.jpg|?
+I|Interior_of_second_floor_of_Oodi.jpg|?
+I|Interior_of_Oodi_empty_of_people_on_a_morning_in_March_2025.jpg|?
+I|Interior_of_Oodi_in_September_2023.jpg|?
+I|Interior_of_Oodi_on_an_evening_in_April_2025.jpg|?
+I|Interior_of_Oodi_on_a_morning_in_January_2025.jpg|?
+I|Interior_of_Oodi_on_an_afternoon_in_May_2025.jpg|?
+I|Interior_of_Oodi_in_November_2023.jpg|?
+I|Interior_of_Oodi_on_an_afternoon_in_February_2026.jpg|?
+I|Central Library Oodi in Helsinki 01.jpg|?
+I|Helsinki Central Library Oodi from north.jpg|?
+#deichman
+I|Deichman_Bjørvika_(interior).jpg|?
+I|Deichman_Bjørvika_(interior)_(2).jpg|?
+I|Deichman_Bjørvika_(interior)_(3).jpg|?
+I|Deichman_Bjørvika,_interior.jpg|?
+I|Deichman_Bjørvika,_interior_(2).jpg|?
+I|Deichman_Bjørvika,_interior_(3).jpg|?
+I|Deichman_Bjørvika,_Oslo_-_53131653091.jpg|?
+I|Deichman_Bjørvika,_Oslo_-_53131861349.jpg|?
+I|Deichman_Bjørvika,_Oslo_-_53132134008.jpg|?
+I|Deichman_Bjørvika,_Oslo_-_53131657081.jpg|?
+I|Deichman_Bjørvika,_Oslo_-_53131056002.jpg|?
+I|Deichman_Bjørvika,_Oslo.jpg|?
+#neue-nationalgalerie
+I|Berlin Neue Nationalgalerie asv2021-11 img1.jpg|?
+I|Berlin Neue Nationalgalerie asv2021-11 img2.jpg|?
+I|2021-09-02-Neue-Nationalgalerie-2021-a.jpg|?
+I|2021-09-01-Neue-Nationalgalerie-2021-b.jpg|?
+I|Neue Nationalgalerie (51702796811).jpg|?
+I|Berlin-Neue Nationalgalerie-60-2022-gje.jpg|?
+I|Neue_Nationalgalerie_Skulpturengarten_Berlin-Tiergarten_03.jpg|?
+I|2021-12-25 121520 Berlin Neue Nationalgalerie.jpg|?
+#elbphilharmonie
+I|Interior_of_the_Elbphilharmonie_05.jpg|?
+I|Hamburg_-_Hafencity_Elbphilharmonie_-_2019_05_13_-_Tube_2b.jpg|?
+I|Railing_in_Elbphilharmonie.jpg|?
+I|View over HafenCity and Speicherstadt from the Elbphilharmonie Plaza, Hamburg, Germany, June 2023.jpg|?
+I|Elbphilharmonie zur Humboldttour 38.jpg|?
+I|Elbphilharmonie - Hamburg 03.jpg|?
+#james-simon
+I|Berlin James-Simon-Galerie asv2019-07 img1.jpg|?
+I|Berlin James-Simon-Galerie asv2019-07 img2.jpg|?
+I|Berlin James-Simon-Galerie asv2019-07 img3.jpg|?
+I|James-Simon-Galerie Treppe.jpg|?
+I|James-Simon-Galerie Treppe-001.jpg|?
+I|Balkon der James-Simon-Galerie, Berlin.jpg|?
+I|James-Simon-Galerie Berlin 2021-03-13 02.jpg|?
+#wien-museum
+I|Wien Museum Karlsplatz (Umbau 2019-2023) 01.jpg|?
+I|Wien Museum Karlsplatz (Umbau 2019-2023) 03.jpg|?
+I|Wien Museum Karlsplatz (Umbau 2019-2023) 05.jpg|?
+I|Wien Museum Karlsplatz (Umbau 2019-2023) 07.jpg|?
+I|Wien Museum Karlsplatz (Umbau 2019-2023) 09.jpg|?

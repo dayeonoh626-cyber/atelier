@@ -26,13 +26,6 @@ jobs:
           node-version: 22
       - name: Refresh video feed
         run: node tools/fetch-videos.js || echo "::warning::video feed refresh failed, keeping committed data/videos.json"
-      - name: Refresh reel feeds (news, shorts, TikTok)
-        run: |
-          for s in news shorts tiktok; do
-            if [ -f "tools/fetch-$s.js" ]; then
-              node "tools/fetch-$s.js" || echo "::warning::$s refresh failed, keeping committed data/$s.json"
-            fi
-          done
       - name: Prepare site
         run: |
           mkdir _site

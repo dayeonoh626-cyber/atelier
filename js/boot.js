@@ -23,11 +23,6 @@ document.addEventListener("click", e => {
   const a = t.closest("[data-bm]"); if (a) { e.preventDefault(); e.stopPropagation(); toggleBm(a.dataset.bm, a); return; }
   const v = t.closest("[data-video]"); if (v) { e.preventDefault(); openVideo(v.dataset.video, v); return; }
   if (t.closest("[data-close]")) { closeSheet(); return; }
-  if (t.closest("[data-rsound]")) { reelSound(); return; }
-  const rv = t.closest(".reel-item.is-video");
-  if (rv && (t.closest("[data-rplay]") || !t.closest("a, button, .reel-info"))) { clearTimeout(reel.tap); reel.tap = setTimeout(() => reelToggle(rv), 230); return; }
-  const rs = t.closest("[data-rshare]"); if (rs) { reelShare(+rs.dataset.rshare); return; }
-  if (t.closest("[data-rrestart]")) { reel.seed = Math.floor(Math.random() * 1e9); rerender(); $("#reel")?.scrollTo(0, 0); return; }
   const toc = t.closest("[data-toc]"); if (toc) { e.preventDefault(); document.getElementById("ch-" + toc.dataset.toc)?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   const cp = t.closest("[data-copy]"); if (cp) { navigator.clipboard?.writeText(cp.dataset.copy); toast(cp.dataset.copy + " 복사됨"); return; }
   const ck = t.closest("[data-chk]"); if (ck) { S.chk[ck.dataset.chk] = ck.checked; save(); return; }
@@ -52,24 +47,10 @@ document.addEventListener("click", e => {
   }
 });
 
-// double-tap / double-click on a reel item saves it
-document.addEventListener("dblclick", e => {
-  const it = e.target.closest(".reel-item"); if (!it || e.target.closest("button, a")) return;
-  clearTimeout(reel.tap);
-  const x = reel.q[+it.dataset.ri]; if (!x) return;
-  if (!isBm(bmKey(x))) toggleBm(bmKey(x), $(`[data-bm="${CSS.escape(bmKey(x))}"]`, it));
-  const b = $(".reel-burst", it); b.classList.remove("go"); void b.offsetWidth; b.classList.add("go");
-});
-
 document.addEventListener("keydown", e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); location.hash = "#/search"; return; }
   if (e.key === "Escape") { if (!lb.hidden) lbClose(); else closeSheet(); return; }
   if (!lb.hidden) { if (e.key === "ArrowLeft") $(".lb-p", lb).click(); else if (e.key === "ArrowRight") $(".lb-n", lb).click(); return; }
-  const box = $("#reel");
-  if (box && !e.target.closest("input, textarea, select") && ["ArrowDown", "ArrowUp", "j", "k", "PageDown", "PageUp"].includes(e.key)) {
-    e.preventDefault(); const dir = ["ArrowDown", "j", "PageDown"].includes(e.key) ? 1 : -1;
-    box.scrollBy({ top: dir * box.clientHeight, behavior: "smooth" });
-  }
   if (e.key === "/" && !e.target.closest("input, textarea, select")) { e.preventDefault(); location.hash = "#/search"; }
 });
 

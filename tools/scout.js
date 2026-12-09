@@ -7,7 +7,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function api(params) {
   const url = "https://commons.wikimedia.org/w/api.php?" + new URLSearchParams({ format: "json", formatversion: "2", ...params });
   for (let t = 0; t < 8; t++) {
-    await sleep(1500);
+    await sleep(1000);
     try {
       const r = await fetch(url, { headers: UA }); const txt = await r.text();
       if (r.status === 200 && txt.startsWith("{")) return JSON.parse(txt);

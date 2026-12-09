@@ -177,8 +177,8 @@ function lbOpen(el) {
 const lbClose = () => { lb.hidden = true; $("img", lb).removeAttribute("src"); document.body.style.overflow = ""; lbFrom?.focus({ preventScroll: true }); };
 
 // ── navigation
-const TABS = [["", "feed", "피드"], ["shop", "shop", "제품"], ["ref", "plan", "레퍼런스"], ["reel", "reel", "릴"], ["library", "library", "라이브러리"]];
-const TAB_OF = { "": "", feed: "", style: "", m: "", shop: "shop", p: "shop", brand: "shop", col: "shop", ref: "ref", project: "ref", reel: "reel" };
+const TABS = [["", "feed", "피드"], ["shop", "shop", "제품"], ["ref", "plan", "레퍼런스"], ["library", "library", "라이브러리"]];
+const TAB_OF = { "": "", feed: "", style: "", m: "", shop: "shop", p: "shop", brand: "shop", col: "shop", ref: "ref", project: "ref" };
 $("#topnav").innerHTML = TABS.map(([r, , n]) => `<a href="#/${r}" data-tab="${r}">${n}</a>`).join("");
 $("#tabbar").innerHTML = TABS.map(([r, i, n]) => `<a href="#/${r}" data-tab="${r}">${ico(i, 23)}<span>${n}</span></a>`).join("");
 
@@ -191,8 +191,7 @@ function route() {
   const same = curRoute === raw;
   curRoute = raw;
   closeSheet();
-  document.body.classList.toggle("immersive", key === "reel");
-  view.className = key === "reel" ? "view full" : "view";
+  view.className = "view";
   view.innerHTML = fn(...args);
   const tab = key in TAB_OF ? TAB_OF[key] : "library";
   $$("[data-tab]").forEach(a => { const on = a.dataset.tab === tab; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });

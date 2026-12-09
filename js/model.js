@@ -59,20 +59,10 @@ const VIDS = DES_.flatMap(d => (d.vid || []).map(([id, t, ch, ko]) => ({ id, t, 
 // construction how-to videos, each tied to a 시공 디테일 category
 const BUILDVIDS = (window.BUILDVID || []).map(([id, t, ch, ko, cat]) => ({ id, t, ch, ko, cat, kind: "video" }));
 let VFEED = [];
-const vidFind = id => VIDS.find(v => v.id === id) || BUILDVIDS.find(v => v.id === id) || VFEED.find(v => v.id === id) || SHORTS.find(v => v.id === id);
+const vidFind = id => VIDS.find(v => v.id === id) || BUILDVIDS.find(v => v.id === id) || VFEED.find(v => v.id === id);
 const vthumb = v => `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
 const getJSON = f => fetch(f, { cache: "no-cache" }).then(r => r.ok ? r.json() : { items: [] }).catch(() => ({ items: [] }));
 const feedReady = getJSON("data/videos.json").then(j => { VFEED = (j.items || []).map(v => ({ ...v, kind: v.kind || "video" })); });
-// short-form feeds for the Reel, rebuilt at deploy time (tools/fetch-shorts.js, fetch-tiktok.js, fetch-news.js)
-const TOPIC_DOM = { int: "int", a: "a", g: "g", build: "build", interior: "int", design: "int", architecture: "a", art: "g" };
-let SHORTS = [], TIKS = [], NEWS = [];
-const reelReady = Promise.all([getJSON("data/shorts.json"), getJSON("data/tiktok.json"), getJSON("data/news.json"), feedReady]).then(([s, t, n]) => {
-  SHORTS = (s.items || []).map(v => ({ ...v, kind: "short", dom: TOPIC_DOM[v.topic] || "int" }));
-  VFEED.filter(v => v.kind === "short" && !SHORTS.some(x => x.id === v.id)).forEach(v => SHORTS.push({ ...v, dom: TOPIC_DOM[v.topic] || "int" }));
-  TIKS = (t.items || []).map(v => ({ ...v, kind: "tiktok", dom: TOPIC_DOM[v.topic] || "int" }));
-  NEWS = (n.items || []).map(v => ({ ...v, kind: "news", dom: TOPIC_DOM[v.topic] || "int" }));
-});
-const shortFind = id => SHORTS.find(v => v.id === id), tikFind = id => TIKS.find(v => v.id === id), newsFind = id => NEWS.find(v => v.id === id);
 
 // counts for the masthead
 const COUNT = { moves: MOVES.length, products: PRODUCTS_.length, projects: PROJECTS_.length, designers: DES_.length };
