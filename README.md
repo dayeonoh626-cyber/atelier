@@ -22,3 +22,13 @@
 - 형제 앱 데이터: `node tools/bundle-siblings.js` → `js/x-moves.js`(../Bauwerk 건축, ../Galerie 미술), `js/x-refs-a.js` · `js/x-refs-g.js`(지연 로딩)
 - 영상 피드: `tools/channels.json` → `node tools/fetch-videos.js` → `data/videos.json`
 - 이미지 수집: `node tools/fetch-images.js <refs.txt> <out.js> --nopeople`, 썸네일 미리 생성: `node tools/warm-thumbs.js <refs.js…>`
+
+## 무드보드 → 인테리어 이미지 (로컬 오픈소스 모델)
+
+`#/mood`에서 제품·마감재·컬러·실제 공간 사진으로 보드를 만들고, `#/render`에서 도면과 함께 이미지를 만듭니다. 생성은 이 노트북의 GPU에서만 돌아가요(무료, 이미지가 외부로 나가지 않음).
+
+- 모델: Stable Diffusion XL base 1.0 · ControlNet canny SDXL small(도면 선 따라가기) · IP-Adapter Plus SDXL(무드보드 분위기) · SDXL VAE fp16 fix. 모두 오픈소스.
+- 처음 한 번: `tools/render-server/start.bat` 실행 → 가상환경 만들고 패키지 설치(시스템의 CUDA PyTorch 재사용). 모델(약 11 GB)은 `python tools/render-server/fetch_models.py`로 미리 받거나 첫 생성 때 자동으로 받아요.
+- 이후: `start.bat`만 켜 두면 사이트(GitHub Pages든 로컬 파일이든)가 `http://127.0.0.1:7861`에 붙어요.
+- 평면 렌더: 도면에서 글자·치수선·도면 테두리를 지우고 벽·개구부 선만 남겨(ControlNet) 위에서 본 3D 이미지로. 방 이미지: 도면은 방 종류·비율 참고, 무드보드 분위기로 눈높이 사진.
+- RTX 4070 Laptop(8 GB) 기준: 첫 장 약 40초(모델 로딩 포함), 이후 15–40초.

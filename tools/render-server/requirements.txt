@@ -1,0 +1,11 @@
+# torch with CUDA is taken from the system Python (venv created with --system-site-packages)
+diffusers>=0.31
+transformers>=4.44
+accelerate>=0.33
+safetensors
+huggingface_hub
+fastapi
+uvicorn
+opencv-python-headless
+pillow
+numpy

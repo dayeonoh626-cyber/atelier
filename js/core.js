@@ -113,7 +113,7 @@ const coverOfStyle = s => { const im = window.IMG && IMG[s.img]; return im ? im.
 // gallery: items [path|url, caption, desc, href?, sub?]
 const STEP = 24;
 const gallery = (arr, cls = "", step = STEP) => !arr.length ? "" :
-  `<div class="gallery ${cls}">${arr.map((r, i) => `<button class="gal${i >= step ? " hide" : ""}" data-full="${esc(src(r[0], 960))}" data-file="${esc(fileOf(r[0]))}" data-cap="${esc(r[1] || "")}" data-desc="${esc(r[2] || "")}"${r[3] ? ` data-href="${esc(r[3])}" data-sub="${esc(r[4] || "")}"` : ""}><img loading="lazy" decoding="async" src="${esc(src(r[0], 500))}" alt="${esc((r[2] || r[1] || "").slice(0, 120))}" onerror="imgRetry(this)"><span class="cap">${esc(r[2] || r[1] || "")}<small>${r[4] ? esc(r[4]) + " · " : ""}${esc(r[1] || "")}</small></span></button>`).join("")}</div>${arr.length > step ? `<button class="btn line more-btn" data-more>이미지 더 보기 <span class="muted">(${arr.length - step}장 남음)</span></button>` : ""}`;
+  `<div class="gallery ${cls}">${arr.map((r, i) => `<button class="gal${i >= step ? " hide" : ""}" data-full="${esc(src(r[0], 960))}" data-file="${esc(fileOf(r[0]))}" data-cap="${esc(r[1] || "")}" data-desc="${esc(r[2] || "")}"${r[5] ? ` data-credit="${esc(r[5])}" data-srcurl="${esc(r[6] || "")}"` : ""}${r[3] ? ` data-href="${esc(r[3])}" data-sub="${esc(r[4] || "")}"` : ""}><img loading="lazy" decoding="async" src="${esc(src(r[0], 500))}" alt="${esc((r[2] || r[1] || "").slice(0, 120))}" onerror="imgRetry(this)"><span class="cap">${esc(r[2] || r[1] || "")}<small>${r[4] ? esc(r[4]) + " · " : ""}${esc(r[1] || "")}</small></span></button>`).join("")}</div>${arr.length > step ? `<button class="btn line more-btn" data-more>이미지 더 보기 <span class="muted">(${arr.length - step}장 남음)</span></button>` : ""}`;
 
 // ── small builders
 const head = (eb, t, p) => `<header class="page-head fade"><div class="eyebrow">${eb}</div><h1>${t}</h1>${p ? `<p>${p}</p>` : ""}</header>`;
@@ -167,7 +167,7 @@ function lbShow() {
   lb.classList.toggle("plan", "plan" in g);
   im.removeAttribute("src"); im.dataset.r = 0; im.onerror = () => imgRetry(im); im.src = g.full; im.alt = g.desc || g.cap || "";
   $(".lb-p", lb).hidden = $(".lb-n", lb).hidden = LB.length < 2;
-  $(".lb-cap", lb).innerHTML = `<b>${esc(g.desc || g.cap)}</b>${g.cap && g.desc ? `<small>${g.sub ? esc(g.sub) + " · " : ""}${esc(g.cap)}</small>` : ""}<small>${LB.length > 1 ? `${LI + 1} / ${LB.length} · ` : ""}${g.file ? `<a href="https://commons.wikimedia.org/wiki/File:${enc(g.file)}" target="_blank" rel="noopener">출처 · 라이선스 (Wikimedia Commons)</a>` : ""}${g.href ? ` · <a href="${esc(g.href)}" data-lbgo>설명 보기 →</a>` : ""}</small>`;
+  $(".lb-cap", lb).innerHTML = `<b>${esc(g.desc || g.cap)}</b>${g.cap && g.desc ? `<small>${g.sub ? esc(g.sub) + " · " : ""}${esc(g.cap)}</small>` : ""}<small>${LB.length > 1 ? `${LI + 1} / ${LB.length} · ` : ""}${g.file ? `<a href="https://commons.wikimedia.org/wiki/File:${enc(g.file)}" target="_blank" rel="noopener">출처 · 라이선스 (Wikimedia Commons)</a>` : g.credit ? `${esc(g.credit)}${g.srcurl ? ` · <a href="${esc(g.srcurl)}" target="_blank" rel="noopener">원본 보기</a>` : ""}` : ""}${g.href ? ` · <a href="${esc(g.href)}" data-lbgo>설명 보기 →</a>` : ""}</small>`;
 }
 function lbOpen(el) {
   lbFrom = el; const set = el.closest(".gallery, [data-lbset]");

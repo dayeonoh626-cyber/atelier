@@ -170,8 +170,7 @@ const loadImg = u => new Promise(res => {
   const tryOne = (url, next) => { const im = new Image(); im.crossOrigin = "anonymous"; im.referrerPolicy = "no-referrer"; im.onload = () => res(im); im.onerror = next; im.src = url; };
   tryOne(u, () => tryOne("https://images.weserv.nl/?url=" + encodeURIComponent(u.replace(/^https?:\/\//, "")), () => res(null)));
 });
-async function exportPNG(b) {
-  toast("이미지를 만드는 중…");
+async function boardCanvas(b) {
   const W = 1600, H = 1200, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
   const g = cv.getContext("2d"); g.fillStyle = "#F7F5F0"; g.fillRect(0, 0, W, H);
   for (const it of [...b.items].sort((x, y) => x.z - y.z)) {
@@ -185,11 +184,109 @@ async function exportPNG(b) {
     else { g.fillStyle = "#17140F"; g.font = "600 22px Pretendard, sans-serif"; g.fillText((prodById[it.r] || {}).n || "이미지", x + 12, y + 34, w - 24); }
   }
   g.fillStyle = "rgba(23,20,15,.55)"; g.font = "italic 24px 'Instrument Serif', serif"; g.fillText("Atelier · " + b.n, 28, H - 24);
+  return cv;
+}
+async function exportPNG(b) {
+  toast("이미지를 만드는 중…");
+  const cv = await boardCanvas(b);
   try { const a = document.createElement("a"); a.download = (b.n || "moodboard") + ".png"; a.href = cv.toDataURL("image/png"); a.click(); toast("PNG로 저장했어요"); }
   catch { toast("일부 이미지가 내보내기를 막아서 저장하지 못했어요"); }
 }
 
-// ── 인테리어 이미지 만들기 (도면 + 무드보드 → 이미지). Runs on a local open-source model server; see tools/render-server/.
-P.render = () => head("Render", "인테리어 이미지 만들기", "도면을 읽고, 무드보드의 가구·마감재·컬러를 반영한 실내 이미지를 만들어요. 이 노트북의 오픈소스 모델로 돌아가서 무료이고, 이미지가 밖으로 나가지 않아요.") +
-  empty("board", "준비 중이에요", "로컬 생성 서버(Stable Diffusion XL + ControlNet + IP-Adapter)를 연결하는 중이에요. 먼저 무드보드를 만들어 두세요.") +
-  `<p style="text-align:center"><a class="btn" href="#/mood">무드보드로</a></p>`;
+// ── 인테리어 이미지 만들기: 도면 + 무드보드 → 이미지. A local open-source model server does the work (tools/render-server/).
+const RS = "http://127.0.0.1:7861";
+const RN = { mode: "topdown", room: "거실", plan: null, planName: "", busy: false, out: [], st: null };
+const ROOMS_EN = { 거실: "living room", 침실: "bedroom", 주방: "kitchen", 다이닝: "dining room", 욕실: "bathroom", 서재: "study", 현관: "entrance hall" };
+const rsFetch = (p, o = {}, ms = 2500) => fetch(RS + p, { ...o, signal: AbortSignal.timeout(ms) }).then(r => r.json());
+const planChoices = () => PROJECTS_.flatMap(j => (j.plan || []).slice(0, 1).map(p => [p[0], j.n]));
+
+P.render = () => {
+  const b = curBoard();
+  return head("Render", "인테리어 이미지 만들기", "도면을 읽고, 무드보드의 가구·마감재·컬러를 반영한 실내 이미지를 만들어요. 이 노트북의 오픈소스 모델(Stable Diffusion XL + ControlNet + IP-Adapter)로 돌아가서 무료이고, 이미지가 밖으로 나가지 않아요.") +
+  `<div class="rn-status" id="rnStatus">${ico("settings", 16)} 로컬 생성 서버 확인 중…</div>
+  <div class="rn-grid">
+    <section class="rn-form">
+      <label>무드보드<select data-rnboard>${S.mood.boards.map(x => `<option value="${x.id}"${x.id === b.id ? " selected" : ""}>${esc(x.n)} (${x.items.length})</option>`).join("")}</select></label>
+      <div class="rn-board">${b.items.length ? boardHTML(b) : `<p class="muted small">이 보드가 비어 있어요. <a class="ext" href="#/mood">무드보드</a>에서 먼저 담아 주세요.</p>`}</div>
+      <fieldset><legend>만들 이미지</legend>
+        <label class="rn-opt"><input type="radio" name="rnmode" value="topdown"${RN.mode === "topdown" ? " checked" : ""}> <b>평면 렌더</b><span>도면의 벽·문·가구 배치를 그대로 따라가는 위에서 본 3D 이미지</span></label>
+        <label class="rn-opt"><input type="radio" name="rnmode" value="room"${RN.mode === "room" ? " checked" : ""}> <b>방 이미지</b><span>눈높이에서 본 한 방의 사진. 도면은 방 종류·비율 참고용이에요</span></label>
+      </fieldset>
+      <label>방<select data-rnroom>${Object.keys(ROOMS_EN).map(r => `<option${r === RN.room ? " selected" : ""}>${r}</option>`).join("")}</select></label>
+      <label>도면 이미지<input type="file" accept="image/*" data-rnfile></label>
+      <label>또는 레퍼런스 도면<select data-rnref><option value="">고르기</option>${planChoices().map(([p, n]) => `<option value="${esc(p)}">${esc(n)}</option>`).join("")}</select></label>
+      <div class="rn-plan" id="rnPlan">${RN.plan ? `<img src="${RN.plan}" alt="선택한 도면"><small>${esc(RN.planName)}</small>` : `<small class="muted">도면을 고르면 여기 보여요. 평면 렌더는 도면이 꼭 필요해요.</small>`}</div>
+      <label>스타일 메모 (선택)<input type="text" data-rnstyle placeholder="예: warm minimalism, oak, linen, travertine"></label>
+      <label class="rn-row">품질<select data-rnsteps><option value="20">빠르게 (20단계)</option><option value="30" selected>보통 (30단계)</option><option value="40">공들여 (40단계)</option></select></label>
+      <button class="btn accent" data-rngo>${ico("board", 16)} 이미지 만들기</button>
+    </section>
+    <section class="rn-out" id="rnOut">${rnOut()}</section>
+  </div>`;
+};
+const rnOut = () => RN.out.length ? RN.out.map((o, i) => `<figure class="rn-res"><img src="${o.image}" alt="생성한 인테리어 이미지 ${i + 1}">
+    <figcaption><small>${esc(o.mode === "topdown" ? "평면 렌더" : o.room + " 이미지")} · seed ${o.seed}</small>
+    <div class="row"><a class="btn sm" download="atelier-render-${o.seed}.png" href="${o.image}">${ico("out", 14)} 저장</a><button class="btn line sm" data-rnadd="${i}">무드보드에 담기</button>${o.control ? `<button class="btn line sm" data-rnctl="${i}">인식한 도면 선</button>` : ""}</div>
+    <details><summary class="small muted">프롬프트</summary><p class="small">${esc(o.prompt)}</p></details></figcaption></figure>`).join("")
+  : `<div class="rn-empty">${ico("board", 34)}<p>만든 이미지가 여기 쌓여요.<br>한 장에 보통 30초–1분 걸려요 (RTX 4070 노트북 기준).</p></div>`;
+
+async function rnHealth() {
+  const el = $("#rnStatus"); if (!el) return;
+  try {
+    const h = await rsFetch("/health");
+    RN.st = h.status;
+    el.className = "rn-status ok";
+    el.innerHTML = `${ico("check", 16)} 로컬 서버 연결됨 · ${esc(h.gpu || "GPU")} · ${h.status === "ready" ? "모델 준비됨" : h.status === "loading" ? "모델 불러오는 중 (첫 실행은 1–2분)" : h.status === "error" ? "오류: " + esc(h.err || "") : "첫 생성 때 모델을 불러와요"}`;
+    if (h.status === "idle") rsFetch("/load", { method: "POST" }).catch(() => {});
+    if (h.status === "loading") setTimeout(rnHealth, 4000);
+  } catch {
+    RN.st = null; el.className = "rn-status off";
+    el.innerHTML = `${ico("x", 16)} 로컬 생성 서버가 꺼져 있어요. 이 노트북에서 <code>tools\\render-server\\start.bat</code>를 실행한 뒤 이 페이지를 새로고침하세요. <button class="btn line sm" data-rnretry>다시 확인</button>`;
+  }
+}
+const fileToURL = f => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(f); });
+async function urlToData(u) {
+  const im = await loadImg(u); if (!im) return null;
+  const c = document.createElement("canvas"), s = Math.min(1, 1600 / Math.max(im.width, im.height));
+  c.width = im.width * s; c.height = im.height * s; const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+  try { return c.toDataURL("image/png"); } catch { return null; }
+}
+async function rnGo() {
+  if (RN.busy) return;
+  const b = curBoard();
+  if (RN.mode === "topdown" && !RN.plan) { toast("평면 렌더에는 도면이 필요해요"); return; }
+  if (!b.items.length && !$("[data-rnstyle]").value.trim()) { toast("무드보드를 채우거나 스타일 메모를 적어 주세요"); return; }
+  RN.busy = true; const btn = $("[data-rngo]"); btn.disabled = true; btn.innerHTML = `<span class="spin"></span> 만드는 중…`;
+  try {
+    const board = b.items.length ? (await boardCanvas(b)).toDataURL("image/png") : null;
+    const items = [...new Set(b.items.filter(i => i.k === "p").map(i => i.r))].map(id => prodById[id]).filter(Boolean).map(p => ({ n: p.n, b: p.b, m: p.m }));
+    const body = { mode: RN.mode, room: ROOMS_EN[RN.room], plan: RN.plan, moodboard: board, items, palette: b.items.filter(i => i.k === "c").map(i => i.r),
+      style: [b.n, $("[data-rnstyle]").value].filter(Boolean).join(", "), steps: +$("[data-rnsteps]").value };
+    const r = await rsFetch("/render", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }, 600000);
+    RN.out.unshift({ ...r, mode: RN.mode, room: RN.room }); $("#rnOut").innerHTML = rnOut();
+  } catch (e) { toast(board_err(e)); }
+  finally { RN.busy = false; btn.disabled = false; btn.innerHTML = `${ico("board", 16)} 이미지 만들기`; }
+}
+const board_err = e => /board|taint|SecurityError/i.test(String(e)) ? "무드보드 이미지 일부를 읽지 못했어요" : "생성 서버에 연결하지 못했어요. start.bat가 켜져 있는지 확인해 주세요";
+
+AFTER.render = () => {
+  rnHealth();
+  const root = $("#view"), on = () => !!$("#rnOut");
+  root.onclick = e => {
+    if (!on()) return; const t = e.target;
+    if (t.closest("[data-rngo]")) rnGo();
+    if (t.closest("[data-rnretry]")) rnHealth();
+    const a = t.closest("[data-rnadd]"); if (a) { addToBoard("i", RN.out[+a.dataset.rnadd].image); }
+    const c = t.closest("[data-rnctl]"); if (c) { const w = window.open(); w && (w.document.body.innerHTML = `<img src="${RN.out[+c.dataset.rnctl].control}" style="max-width:100%">`); }
+  };
+  root.onchange = async e => {
+    if (!on()) return; const t = e.target;
+    if (t.matches("[data-rnboard]")) { S.mood.cur = t.value; save(); rerender(); }
+    if (t.name === "rnmode") RN.mode = t.value;
+    if (t.matches("[data-rnroom]")) RN.room = t.value;
+    if (t.matches("[data-rnfile]") && t.files[0]) { RN.plan = await fileToURL(t.files[0]); RN.planName = t.files[0].name; $("#rnPlan").innerHTML = `<img src="${RN.plan}" alt="선택한 도면"><small>${esc(RN.planName)}</small>`; }
+    if (t.matches("[data-rnref]") && t.value) { const n = t.selectedOptions[0].textContent; $("#rnPlan").innerHTML = `<small class="muted">도면 불러오는 중…</small>`;
+      RN.plan = await urlToData(src(t.value, 1280)); RN.planName = n;
+      $("#rnPlan").innerHTML = RN.plan ? `<img src="${RN.plan}" alt="${esc(n)} 도면"><small>${esc(n)}</small>` : `<small class="muted">이 도면을 불러오지 못했어요. 다른 도면을 골라 주세요.</small>`; }
+  };
+  root.oninput = root.onpointerdown = null;
+};

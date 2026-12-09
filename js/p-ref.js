@@ -38,7 +38,7 @@ function roomsBlock(j) {
     <div class="room-head"><h3>${esc(r.n)}<span class="latin">${esc(r.en || "")}</span></h3>${r.area ? `<span class="muted">${r.area}㎡ · ${pyeong(r.area)}평</span>` : ""}</div>
     ${r.t ? `<p>${esc(r.t)}</p>` : ""}
     <div class="room-media" data-lbset>${r.plan ? `<button class="room-plan fr contain plan" data-full="${esc(src(r.plan[0], 1280))}" data-file="${esc(fileOf(r.plan[0]))}" data-desc="${esc(r.plan[1] || "도면")}" data-cap="${esc(j.n + " · " + r.n)}" aria-label="${esc(r.n)} 도면 크게 보기"><img src="${esc(src(r.plan[0], 960))}" alt="${esc(r.n + " 도면")}" loading="lazy" onload="imgOk(this)" onerror="imgRetry(this)"><span class="tag">도면</span></button>` : ""}
-      ${(r.img || []).length ? gallery(r.img.map(([p, c, d]) => [p, c || r.n, d || ""]), "", 6) : ""}</div>
+      ${(r.img || []).length ? gallery(r.img.map(([p, c, d, cr]) => [p, c || r.n, d || "", "", "", cr, j.src]), "", 6) : ""}</div>
     ${(r.items || []).length ? `<h4 class="room-sub">이 방의 가구 · 소품</h4><div class="igrid">${r.items.map(itemCard).join("")}</div>` : ""}
   </div>`).join("")}</div>`;
 }
@@ -54,15 +54,15 @@ P.project = id => {
     plans.length && ["도면", `<div class="plan-viewer" data-lbset>
       ${plans.length > 1 ? `<div class="tabs" role="tablist">${plans.map((p, k) => `<button role="tab" data-plantab="${k}" class="${k ? "" : "on"}" aria-selected="${!k}">${esc(p[1] || `도면 ${k + 1}`)}</button>`).join("")}</div>` : ""}
       ${plans.map((p, k) => `<div class="stage" data-planpane="${k}" ${k ? "hidden" : ""}><button data-plan data-full="${esc(src(p[0], 1280))}" data-file="${esc(fileOf(p[0]))}" data-desc="${esc(p[1] || "평면도")}" data-cap="${esc(j.n)}" aria-label="도면 크게 보기"><img src="${esc(src(p[0], 960))}" alt="${esc(j.n + " " + (p[1] || "도면"))}" loading="lazy" onerror="imgRetry(this)"></button>
-        <div class="pcap" style="width:100%"><span>${esc(p[1] || "")}</span><a href="https://commons.wikimedia.org/wiki/File:${enc(fileOf(p[0]))}" target="_blank" rel="noopener">출처 · Wikimedia Commons</a></div></div>`).join("")}
+        <div class="pcap" style="width:100%"><span>${esc(p[1] || "")}</span>${cpath(p[0]) ? `<a href="https://commons.wikimedia.org/wiki/File:${enc(fileOf(p[0]))}" target="_blank" rel="noopener">출처 · Wikimedia Commons</a>` : `<a href="${esc(j.src || p[0])}" target="_blank" rel="noopener">${esc(p[3] || "출처")} · 원본</a>`}</div></div>`).join("")}
     </div><p class="muted small" style="margin-top:10px">도면을 누르면 크게 볼 수 있어요.</p>`],
     !plans.length && j.planUrl && ["도면", `<p>이 집의 도면은 저작권 때문에 여기에 싣지 않고, 공식 발표 페이지로 연결해요.</p><a class="btn line" href="${esc(j.planUrl)}" target="_blank" rel="noopener">도면 보기 ${ico("out", 15)}</a>`],
     (j.pts || []).length && ["평면 읽기", `<ol class="points">${j.pts.map(x => `<li><span>${esc(x)}</span></li>`).join("")}</ol>`],
     (j.rooms || []).length && ["방별로 보기", roomsBlock(j)],
-    (j.img || []).length && ["실내 · 외관 사진", gallery(j.img.map(([p, c]) => [p, j.n, c]), "", 12)],
-    (j.det || []).length && ["디테일 클로즈업", gallery(j.det.map(([p, c, d]) => [p, c || j.n, d || ""]), "lg", 12)],
+    (j.img || []).length && ["실내 · 외관 사진", gallery(j.img.map(([p, c, , cr]) => [p, j.n, c, "", "", cr, j.src]), "", 12)],
+    (j.det || []).length && ["디테일 클로즈업", gallery(j.det.map(([p, c, d, cr]) => [p, c || j.n, d || "", "", "", cr, j.src]), "lg", 12)],
     (j.prod || []).length && ["이 집의 가구 · 제품", `${list(j.prod.map(esc))}${prods.length ? `<div class="hscroll" style="margin-top:18px">${prods.map(pcard).join("")}</div>` : ""}`],
-    ["찾아가기", `<p>${esc(j.loc)}${j.visit ? ` — ${esc(j.visit)}` : ""}</p><a class="btn line sm" href="${mapUrl(j.en + " " + j.loc)}" target="_blank" rel="noopener">지도에서 보기 ${ico("out", 15)}</a>${j.wiki ? ` <a class="btn line sm" href="https://en.wikipedia.org/wiki/${enc(j.wiki.replace(/ /g, "_"))}" target="_blank" rel="noopener">Wikipedia ${ico("out", 15)}</a>` : ""}`],
+    ["찾아가기", `<p>${esc(j.loc)}${j.visit ? ` — ${esc(j.visit)}` : ""}</p><a class="btn line sm" href="${mapUrl(j.en + " " + j.loc)}" target="_blank" rel="noopener">지도에서 보기 ${ico("out", 15)}</a>${j.src ? ` <a class="btn line sm" href="${esc(j.src)}" target="_blank" rel="noopener">공식 프로젝트 페이지 ${ico("out", 15)}</a>` : ""}${j.wiki ? ` <a class="btn line sm" href="https://en.wikipedia.org/wiki/${enc(j.wiki.replace(/ /g, "_"))}" target="_blank" rel="noopener">Wikipedia ${ico("out", 15)}</a>` : ""}`],
   ].filter(Boolean);
   return `<nav class="crumb" aria-label="위치"><a href="#/ref">레퍼런스</a>${ico("chev", 14)}<span>${esc(j.type || "")}</span>${ico("chev", 14)}<b>${esc(j.n)}</b></nav>
   <section class="detail-hero fade">${hero ? `<img src="${esc(src(hero, 960))}" alt="${esc(j.n)}" onerror="imgRetry(this)">` : `<div class="gen" style="background:#6B5A44"></div>`}

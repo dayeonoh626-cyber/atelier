@@ -2,7 +2,7 @@
 
 Free, open-source models only, running on this machine's GPU:
   - Stable Diffusion XL base 1.0 (CreativeML Open RAIL++-M)
-  - ControlNet canny SDXL (diffusers): keeps the walls, openings and furniture layout of the plan
+  - ControlNet canny SDXL small (diffusers): keeps the walls, openings and furniture layout of the plan
   - IP-Adapter Plus SDXL ViT-H (h94, Apache-2.0): carries the look of the moodboard (materials, colours, mood)
   - SDXL VAE fp16 fix (madebyollin)
 
@@ -57,7 +57,7 @@ def load():
     dt = torch.float16
     vae = AutoencoderKL.from_pretrained("madebyollin/sdxl-vae-fp16-fix", torch_dtype=dt)
     enc = CLIPVisionModelWithProjection.from_pretrained("h94/IP-Adapter", subfolder="models/image_encoder", torch_dtype=dt)
-    cn = ControlNetModel.from_pretrained("diffusers/controlnet-canny-sdxl-1.0", torch_dtype=dt, variant="fp16")
+    cn = ControlNetModel.from_pretrained("diffusers/controlnet-canny-sdxl-1.0-small", torch_dtype=dt)  # small variant fits next to SDXL in 8 GB
     base = "stabilityai/stable-diffusion-xl-base-1.0"
     p_cn = StableDiffusionXLControlNetPipeline.from_pretrained(base, controlnet=cn, vae=vae, image_encoder=enc,
                                                                 torch_dtype=dt, variant="fp16", use_safetensors=True)
@@ -82,29 +82,40 @@ def to_b64(im):
     return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
-def fit(im, long=1024):
+def fit(im, long=896):
     """Resize to SDXL-friendly dims (multiples of 64, ~1 MP)."""
     w, h = im.size; s = long / max(w, h)
     return im.resize((max(512, round(w * s / 64) * 64), max(512, round(h * s / 64) * 64)), Image.LANCZOS)
 
 
 def plan_edges(plan):
-    """Plan recognition: keep walls/openings/furniture outlines, drop thin text, hatching and dimension lines."""
+    """Plan recognition: keep walls/openings/furniture outlines; drop text, dimension ticks and the sheet frame/title block,
+    then crop to the building itself. Returns (edge image, cropped plan)."""
     import cv2
     g = np.array(ImageOps.grayscale(plan))
+    H, W = g.shape
     g = cv2.GaussianBlur(g, (3, 3), 0)
     bw = cv2.adaptiveThreshold(g, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY_INV, 25, 10)
-    # remove small connected blobs (letters, numbers, dots)
     n, lab, stats, _ = cv2.connectedComponentsWithStats(bw, 8)
     keep = np.zeros_like(bw)
     min_area = max(40, bw.size // 20000)
+    boxes = []
     for i in range(1, n):
         x, y, w, h, a = stats[i]
-        if a >= min_area and max(w, h) >= 18:
-            keep[lab == i] = 255
+        frame = w > .85 * W or h > .85 * H                      # sheet border
+        thin = (w < 6 or h < 6) and max(w, h) > .25 * max(W, H)  # long rules / dimension lines
+        if a >= min_area and max(w, h) >= 18 and not frame and not thin:
+            keep[lab == i] = 255; boxes.append((x, y, x + w, y + h, a))
+    if boxes:
+        # crop to the biggest structures (the building), ignoring the title block in a corner
+        boxes.sort(key=lambda b: -b[4]); big = [b for b in boxes if b[4] >= boxes[0][4] * .04]
+        x0, y0 = min(b[0] for b in big), min(b[1] for b in big); x1, y1 = max(b[2] for b in big), max(b[3] for b in big)
+        m = int(.04 * max(x1 - x0, y1 - y0)); x0, y0, x1, y1 = max(0, x0 - m), max(0, y0 - m), min(W, x1 + m), min(H, y1 + m)
+        keep, plan = keep[y0:y1, x0:x1], plan.crop((x0, y0, x1, y1))
     walls = cv2.morphologyEx(keep, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
     edges = cv2.Canny(walls, 50, 150)
-    return Image.fromarray(np.stack([edges] * 3, -1))
+    ctrl = fit(Image.fromarray(np.stack([edges] * 3, -1)))
+    return ctrl, plan
 
 
 def hexname(h):
@@ -149,12 +160,12 @@ async def render(req: Request):
     furn = ", ".join(f"{i.get('n')} by {i.get('b')}" for i in items[:8] if i.get("n"))
     colours = ", ".join(dict.fromkeys(hexname(c) for c in pal[:6]))
     if mode == "topdown":
-        head = "photorealistic 3D floor plan render, top-down view, cutaway walls, furnished apartment"
+        head = "top-down 3D floor plan render of a furnished home seen from above, white walls cut at waist height, realistic furniture: sofa, armchairs, rug, dining table, bed, wooden floor"
     else:
         head = f"photorealistic interior photograph of a {room}, eye level, wide angle, architectural digest"
     prompt = ", ".join(x for x in [head, style, f"furniture: {furn}" if furn else "", f"colour palette: {colours}" if colours else "",
-                                   "natural daylight, soft shadows, high detail, 8k"] if x)
-    neg = "lowres, blurry, distorted perspective, text, watermark, people, cartoon, oversaturated, deformed furniture"
+                                   "natural daylight, soft shadows"] if x)
+    neg = "lowres, blurry, distorted perspective, text, watermark, logo, signature, people, cartoon, oversaturated, deformed furniture, abstract pattern, colour swatches, empty rooms"
     with LOCK:
         if PIPE["cn"] is None:
             load()
@@ -162,15 +173,15 @@ async def render(req: Request):
         g = torch.Generator("cpu").manual_seed(seed)
         ip = board or Image.new("RGB", (512, 512), "#F2F0EB")
         if mode == "topdown" and plan is not None:
-            ctrl = plan_edges(fit(plan))
-            pipe = PIPE["cn"]; pipe.set_ip_adapter_scale(.55 if board else 0.0)
-            out = pipe(prompt, negative_prompt=neg, image=ctrl, ip_adapter_image=ip, controlnet_conditioning_scale=.75,
-                       num_inference_steps=steps, guidance_scale=6.0, generator=g, width=ctrl.width, height=ctrl.height).images[0]
+            ctrl, _ = plan_edges(fit(plan, 1600))
+            pipe = PIPE["cn"]; pipe.set_ip_adapter_scale(.3 if board else 0.0)  # light touch: mood, not a copy of the board
+            out = pipe(prompt, negative_prompt=neg, image=ctrl, ip_adapter_image=ip, controlnet_conditioning_scale=.6,
+                       num_inference_steps=steps, guidance_scale=7.0, generator=g, width=ctrl.width, height=ctrl.height).images[0]
             extra = {"control": to_b64(ctrl)}
         else:
-            pipe = PIPE["t2i"]; pipe.set_ip_adapter_scale(.6 if board else 0.0)
+            pipe = PIPE["t2i"]; pipe.set_ip_adapter_scale(.45 if board else 0.0)
             out = pipe(prompt, negative_prompt=neg, ip_adapter_image=ip, num_inference_steps=steps, guidance_scale=6.0,
-                       generator=g, width=1216, height=832).images[0]
+                       generator=g, width=1152, height=768).images[0]
             extra = {}
     return JSONResponse({"image": to_b64(out), "prompt": prompt, "seed": seed, **extra})
 
