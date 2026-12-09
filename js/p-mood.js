@@ -1,189 +1,321 @@
-/* Atelier — 무드보드: 제품·마감재·컬러·레퍼런스 사진을 한 장에 조합하고, 쓴 제품 목록과 함께 저장/내보내기.
-   State lives in S.mood = { boards: [{ id, n, t, items: [{ id, k, r, x, y, w, h, z }] }], cur }.
-   k: "p" product id · "i" image (Commons path or URL) · "c" colour hex · "t" text. x/y/w/h are % of the board (4:3). */
+/* Atelier — 무드보드
+   #/mood            내 무드보드: 저장한 보드 갤러리 (새로 만들기 · 스타일로 시작 · 복제 · 삭제 · 백업/불러오기)
+   #/mood/<id>       편집기: 왼쪽 재료함 · 가운데 보드 · 오른쪽 선택 항목/보드 정보, 위 도구 막대
+   State: S.mood = { boards: [{ id, n, t, ar, bg, items: [{ id, k, r, x, y, w, h, z }] }], cur }
+   k: "p" product id · "i" image (Commons path or URL) · "c" colour hex · "t" text. x/y/w/h are % of the board. */
 S.mood = S.mood || { boards: [], cur: null };
-const MB = { tab: "p", q: "", cat: "all", sel: null };
+const MB = { tab: "p", q: "", cat: "all", sel: null, undo: [], redo: [], saved: 0 };
 const uid = () => Math.random().toString(36).slice(2, 9);
+const ARS = { "4:3": [4, 3], "1:1": [1, 1], "3:4": [3, 4] };
+const BGS = [["#F7F5F0", "종이"], ["#FFFFFF", "흰색"], ["#E9E4DA", "웜그레이"], ["#D8D2C6", "리넨"], ["#26231F", "차콜"]];
+const boardById = id => S.mood.boards.find(x => x.id === id);
 const curBoard = () => {
-  let b = S.mood.boards.find(x => x.id === S.mood.cur);
+  let b = boardById(S.mood.cur);
   if (!b) { b = S.mood.boards[0] || newBoard("첫 무드보드"); S.mood.cur = b.id; }
   return b;
 };
-function newBoard(n) { const b = { id: uid(), n, t: Date.now(), items: [] }; S.mood.boards.unshift(b); S.mood.cur = b.id; save(); return b; }
+function newBoard(n, items = []) {
+  const b = { id: uid(), n, t: Date.now(), ar: "4:3", bg: "#F7F5F0", items };
+  S.mood.boards.unshift(b); S.mood.cur = b.id; save(); return b;
+}
 const FINISH_CATS = () => PCATS_.filter(c => c.g === "마감재").map(c => c.id);
 const imgOf = it => it.k === "p" ? prodImg(prodById[it.r] || {}) : it.r;
 const shown = u => !u ? "" : cpath(u) ? src(u, 640) : u;
+const dark = hex => { const h = hex.replace("#", ""); const [r, g, b] = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); return (r * 299 + g * 587 + b * 114) / 1000 < 110; };
+
+// ── history + saving. Every change is kept in localStorage at once; the status shows when.
+const snap = b => JSON.stringify({ items: b.items, bg: b.bg, ar: b.ar });
+function change(b, fn) {
+  MB.undo.push(snap(b)); if (MB.undo.length > 60) MB.undo.shift(); MB.redo = [];
+  fn(); b.t = Date.now(); save(); MB.saved = Date.now(); mbStatus();
+}
+function restore(b, from, to) {
+  if (!from.length) return; to.push(snap(b)); Object.assign(b, JSON.parse(from.pop())); b.t = Date.now(); save(); MB.saved = Date.now(); MB.sel = null; mbRender();
+}
+const when = t => { const s = (Date.now() - t) / 1000; return s < 45 ? "방금" : s < 3600 ? `${Math.round(s / 60)}분 전` : s < 86400 ? `${Math.round(s / 3600)}시간 전` : new Date(t).toLocaleDateString("ko-KR"); };
+function mbStatus() { const el = $("#mbSaved"); if (el) { el.innerHTML = `${ico("check", 14)} 저장됨 · ${when(MB.saved || curBoard().t)}`; el.classList.remove("pulse"); void el.offsetWidth; el.classList.add("pulse"); } }
 
 // default size per kind; new items cascade so they never land exactly on top of each other
-function addItem(k, r) {
-  const b = curBoard(), n = b.items.length;
-  const size = { p: [24, 32], i: [34, 34], c: [11, 14.6], t: [26, 10] }[k];
-  const it = { id: uid(), k, r, x: 4 + (n * 7) % 60, y: 5 + (n * 9) % 52, w: size[0], h: size[1], z: n + 1 };
-  b.items.push(it); b.t = Date.now(); save(); return it;
+function addItem(k, r, at) {
+  const b = curBoard(), n = b.items.length, [aw, ah] = ARS[b.ar || "4:3"];
+  const base = { p: [22, 22 * aw / ah], i: [32, 24 * aw / ah], c: [10, 10 * aw / ah], t: [28, 9] }[k];
+  const it = { id: uid(), k, r, w: base[0], h: Math.min(60, base[1]), z: Math.max(0, ...b.items.map(i => i.z)) + 1 };
+  it.x = at ? Math.max(0, Math.min(100 - it.w, at[0] - it.w / 2)) : 5 + (n * 8) % 58;
+  it.y = at ? Math.max(0, Math.min(100 - it.h, at[1] - it.h / 2)) : 6 + (n * 11) % 50;
+  change(b, () => b.items.push(it)); MB.sel = it.id; return it;
 }
-function addToBoard(k, r, label) { addItem(k, r); toast(`무드보드 “${curBoard().n}”에 담았어요`); if (label) $$(`[data-mbadd="${CSS.escape(label)}"]`).forEach(x => x.classList.add("on")); }
+function addToBoard(k, r, label) {
+  addItem(k, r); const b = curBoard();
+  toast(`“${b.n}”에 담았어요`);
+  if (label) $$(`[data-mbadd="${CSS.escape(label)}"]`).forEach(x => x.classList.add("on"));
+}
 
-// ── the board
-const itemHTML = it => {
+// ── a board, rendered. `live` adds ids/handles for the editor; previews are plain.
+const itemHTML = (it, live) => {
   const p = it.k === "p" && prodById[it.r];
   const body = it.k === "c" ? `<span class="sw" style="background:${esc(it.r)}"></span><small>${esc(it.r)}</small>`
-    : it.k === "t" ? `<span class="note" contenteditable="true" spellcheck="false" data-mbtext>${esc(it.r)}</span>`
-    : `<img src="${esc(shown(imgOf(it)))}" alt="${esc(p ? p.n : "")}" draggable="false" referrerpolicy="no-referrer" onerror="imgRetry(this)">${p ? `<small>${esc(p.b)} · ${esc(p.n)}</small>` : ""}`;
-  return `<div class="mb-it k-${it.k}${MB.sel === it.id ? " sel" : ""}" data-it="${it.id}" style="left:${it.x}%;top:${it.y}%;width:${it.w}%;height:${it.h}%;z-index:${it.z}" tabindex="0">${body}<span class="mb-rs" data-rs aria-hidden="true"></span></div>`;
+    : it.k === "t" ? `<span class="mb-note"${live ? ` contenteditable="true" spellcheck="false" data-mbtext` : ""}>${esc(it.r)}</span>`
+    : `<img src="${esc(shown(imgOf(it)))}" alt="${esc(p ? p.n : "")}" draggable="false" loading="lazy" referrerpolicy="no-referrer" onerror="imgRetry(this)">${p && live ? `<small>${esc(p.b)} · ${esc(p.n)}</small>` : ""}`;
+  return `<div class="mb-it k-${it.k}${live && MB.sel === it.id ? " sel" : ""}" ${live ? `data-it="${it.id}" tabindex="0"` : ""} style="left:${it.x}%;top:${it.y}%;width:${it.w}%;height:${it.h}%;z-index:${it.z}">${body}${live ? `<span class="mb-rs" data-rs aria-hidden="true"></span>` : ""}</div>`;
 };
-const boardHTML = b => `<div class="mb-board" id="mbBoard">${b.items.length ? b.items.map(itemHTML).join("") : `<div class="mb-empty">${ico("board", 34)}<p>오른쪽 재료함에서 제품·마감재·컬러·사진을 눌러 담아 보세요.<br>끌어서 옮기고, 모서리로 크기를 바꿀 수 있어요.</p></div>`}</div>`;
+const boardHTML = (b, live) => `<div class="mb-board${dark(b.bg || "#F7F5F0") ? " on-dark" : ""}"${live ? ` id="mbBoard"` : ""} style="--arw:${ARS[b.ar || "4:3"][0]};--arh:${ARS[b.ar || "4:3"][1]};aspect-ratio:${(b.ar || "4:3").replace(":", " / ")};background:${esc(b.bg || "#F7F5F0")}">${b.items.length ? b.items.map(it => itemHTML(it, live)).join("") : live ? `<div class="mb-empty">${ico("board", 30)}<p><b>왼쪽 재료함에서 눌러 담거나 끌어다 놓으세요</b>옮기기: 끌기 · 크기: 모서리 · 지우기: Delete · 되돌리기: Ctrl+Z</p></div>` : ""}</div>`;
 
-// ── what's on the board, as a buying list
-function specList(b) {
-  const ps = [...new Set(b.items.filter(i => i.k === "p").map(i => i.r))].map(id => prodById[id]).filter(Boolean);
-  const cs = b.items.filter(i => i.k === "c").map(i => i.r);
-  if (!ps.length && !cs.length) return "";
-  return `<section class="section">${sh("이 보드의 제품 · 컬러")}
-    ${ps.length ? `<div class="mb-spec">${ps.map(p => `<a href="#/p/${p.id}">${fr(prodImg(p), p.n, { cls: "contain", empty: typo(p.n, p.b) })}<span><span class="eyebrow">${esc(p.b)}</span><b>${esc(p.ko || p.n)}</b><small>${esc([p.d, p.y].filter(Boolean).join(", "))}</small>${p.pr ? `<small>${tier(p.pr)}</small>` : ""}<small>${flags(brandAvail(p.b))}</small></span></a>`).join("")}</div>` : ""}
-    ${cs.length ? `<div class="mb-cols">${cs.map(c => `<button data-copy="${esc(c)}"><span style="background:${esc(c)}"></span>${esc(c)}</button>`).join("")}</div>` : ""}</section>`;
+// ── 내 무드보드 (gallery)
+const STARTERS = () => STYLES.filter(s => s.pal && PRODUCTS_.filter(p => (p.s || []).includes(s.id) && p.img).length >= 3).slice(0, 12);
+function fromStyle(id) {
+  const s = STYLES.find(x => x.id === id); if (!s) return;
+  const ps = shuffle(PRODUCTS_.filter(p => (p.s || []).includes(id) && p.img), Date.now() % 997).slice(0, 5);
+  const pic = PROJECTS_.find(j => (j.st || []).includes(id) && (j.img || []).length)?.img[0][0];
+  const b = newBoard(s.n + " 무드보드"), items = [];
+  if (pic) items.push({ k: "i", r: pic });
+  ps.forEach(p => items.push({ k: "p", r: p.id }));
+  s.pal.forEach(c => items.push({ k: "c", r: c }));
+  items.push({ k: "t", r: s.n + " · " + (s.en || "") });
+  b.items = items.map((x, n) => ({ id: uid(), ...x, x: 0, y: 0, w: 20, h: 20, z: n + 1 }));
+  autoLayout(b); save(); location.hash = "#/mood/" + b.id;
+}
+function moodGallery() {
+  const bs = S.mood.boards;
+  return `<header class="page-head fade mb-head"><div><div class="eyebrow">Moodboards</div><h1>무드보드</h1>
+    <p>제품·마감재·컬러·실제 공간 사진을 한 장에 조합해 저장해 두고, 언제든 다시 열어 고치거나 이미지로 만들어요.</p></div>
+    <div class="row"><button class="btn" data-mbnew>${ico("board", 16)} 새 무드보드</button><a class="btn line" href="#/render">인테리어 이미지 만들기</a></div></header>
+  <section class="section"><div class="section-head"><h2>내 무드보드 <span class="muted small">${bs.length}</span></h2>
+    <div class="row"><button class="btn line sm" data-mbexport>${ico("out", 14)} 백업 파일로 저장</button><label class="btn line sm">불러오기<input type="file" accept="application/json" data-mbimport hidden></label></div></div>
+    ${bs.length ? `<div class="mb-gal">${bs.map(b => `<article class="mb-card">
+      <a href="#/mood/${b.id}" class="mb-prev" aria-label="${esc(b.n)} 열기">${boardHTML(b)}</a>
+      <div class="mb-meta"><a href="#/mood/${b.id}"><b>${esc(b.n)}</b></a><small>${b.items.length}개 항목 · ${when(b.t)} 수정</small></div>
+      <div class="mb-acts"><button data-mbdupid="${b.id}" aria-label="${esc(b.n)} 복제">복제</button><button data-mbdelid="${b.id}" aria-label="${esc(b.n)} 삭제">삭제</button></div>
+    </article>`).join("")}</div>` : empty("board", "아직 저장한 무드보드가 없어요", "새 무드보드를 만들거나, 아래 스타일 중 하나로 시작해 보세요.")}</section>
+  <section class="section">${sh("스타일로 시작하기")}<p class="muted">스타일의 팔레트, 그 스타일의 제품, 실제 공간 사진 한 장을 담은 보드로 시작해요.</p>
+    <div class="mb-starters">${STARTERS().map(s => `<button data-mbstyle="${s.id}"><span class="pal">${s.pal.map(c => `<i style="background:${c}"></i>`).join("")}</span><b>${esc(s.n)}</b><small>${esc(s.en || "")}</small></button>`).join("")}</div></section>`;
 }
 
-// ── the material drawer
-const MB_TABS = [["p", "제품"], ["f", "마감재"], ["c", "컬러"], ["i", "레퍼런스 사진"], ["s", "저장함"]];
-function drawer() {
+// ── 편집기
+const MB_TABS = [["p", "제품", "furniture"], ["f", "마감재", "materials"], ["c", "컬러", "color"], ["i", "사진", "space"], ["s", "저장함", "bookmark"]];
+function library() {
   const q = fold(MB.q), match = p => !q || fold([p.n, p.ko, p.b, p.d].join(" ")).includes(q);
   let body = "";
   if (MB.tab === "p" || MB.tab === "f") {
     const fin = FINISH_CATS(), pool = PRODUCTS_.filter(p => (MB.tab === "f") === fin.includes(p.c));
     const cats = PCATS_.filter(c => pool.some(p => p.c === c.id));
-    const xs = pool.filter(p => (MB.cat === "all" || p.c === MB.cat) && match(p)).slice(0, 80);
-    body = `<input class="mb-q" type="search" placeholder="이름·브랜드·디자이너" value="${esc(MB.q)}" data-mbq aria-label="재료 검색">
-      <div class="chips mb-cats">${[["all", "전체"], ...cats.map(c => [c.id, c.n])].map(([v, n]) => `<button class="chip${MB.cat === v ? " on" : ""}" data-mbcat="${v}">${esc(n)}</button>`).join("")}</div>
-      <div class="mb-src">${xs.map(p => `<button data-mbp="${p.id}" title="${esc(p.b + " · " + p.n)}">${fr(prodImg(p), p.n, { cls: "contain", empty: typo(p.n, p.b) })}<small>${esc(p.ko || p.n)}</small></button>`).join("") || `<p class="muted small">맞는 제품이 없어요.</p>`}</div>`;
+    const xs = pool.filter(p => (MB.cat === "all" || p.c === MB.cat) && match(p)).slice(0, 90);
+    body = `<input class="mb-q" type="search" placeholder="이름 · 브랜드 · 디자이너" value="${esc(MB.q)}" data-mbq aria-label="재료 검색">
+      <div class="mb-cats">${[["all", "전체"], ...cats.map(c => [c.id, c.n])].map(([v, n]) => `<button class="${MB.cat === v ? "on" : ""}" data-mbcat="${v}">${esc(n)}</button>`).join("")}</div>
+      <div class="mb-src">${xs.map(p => `<button draggable="true" data-mbp="${p.id}" title="${esc(p.b + " · " + p.n)}">${fr(prodImg(p), p.n, { cls: "contain", empty: typo(p.n, p.b) })}<small>${esc(p.ko || p.n)}</small></button>`).join("") || `<p class="muted small">맞는 제품이 없어요.</p>`}</div>`;
   } else if (MB.tab === "c") {
     const pals = [...(window.PALETTES || []).map(p => [p.n, p.c]), ...STYLES.filter(s => s.pal).map(s => [s.n, s.pal])];
-    body = `<label class="mb-pick">직접 고르기 <input type="color" value="#C8B79E" data-mbcolor></label>
-      ${pals.map(([n, cs]) => `<div class="mb-pal"><small>${esc(n)}</small><div>${cs.map(c => `<button data-mbc="${esc(c)}" style="background:${esc(c)}" aria-label="${esc(c)}"></button>`).join("")}<button class="all" data-mbpal="${esc(cs.join(","))}">전부</button></div></div>`).join("")}`;
+    body = `<label class="mb-pick"><span>직접 고르기</span><input type="color" value="#C8B79E" data-mbcolor></label>
+      ${pals.map(([n, cs]) => `<div class="mb-pal"><div class="h"><small>${esc(n)}</small><button data-mbpal="${esc(cs.join(","))}">전부 담기</button></div><div class="sws">${cs.map(c => `<button draggable="true" data-mbc="${esc(c)}" style="background:${esc(c)}" aria-label="${esc(c)} 담기"></button>`).join("")}</div></div>`).join("")}`;
   } else if (MB.tab === "i") {
     const imgs = PROJECTS_.flatMap(j => [...(j.rooms || []).flatMap(r => (r.img || []).map(x => [x[0], `${j.n} · ${r.n}`])), ...(j.img || []).map(x => [x[0], j.n])]);
-    const seen = new Set(), xs = imgs.filter(([p, c]) => !seen.has(p) && seen.add(p) && (!q || fold(c).includes(q))).slice(0, 90);
-    body = `<input class="mb-q" type="search" placeholder="집 이름으로 찾기" value="${esc(MB.q)}" data-mbq aria-label="사진 검색">
-      <div class="mb-src pics">${xs.map(([p, c]) => `<button data-mbi="${esc(p)}" title="${esc(c)}">${fr(p, c, { w: 330 })}</button>`).join("")}</div>`;
+    const ins = Object.entries(window.INSITU || {}).flatMap(([id, xs]) => xs.map(x => [x[0], (prodById[id] || {}).n || ""]));
+    const seen = new Set(), xs = [...imgs, ...ins].filter(([p, c]) => !seen.has(p) && seen.add(p) && (!q || fold(c).includes(q))).slice(0, 120);
+    body = `<input class="mb-q" type="search" placeholder="집 · 방 · 제품 이름" value="${esc(MB.q)}" data-mbq aria-label="사진 검색">
+      <div class="mb-src pics">${xs.map(([p, c]) => `<button draggable="true" data-mbi="${esc(p)}" title="${esc(c)}">${fr(p, c, { w: 330 })}</button>`).join("")}</div>`;
   } else {
-    const ks = Object.keys(S.bm), ps = ks.filter(k => k.startsWith("p:")).map(k => prodById[k.slice(2)]).filter(Boolean);
-    body = ps.length ? `<div class="mb-src">${ps.map(p => `<button data-mbp="${p.id}">${fr(prodImg(p), p.n, { cls: "contain", empty: typo(p.n, p.b) })}<small>${esc(p.ko || p.n)}</small></button>`).join("")}</div>`
+    const ps = Object.keys(S.bm).filter(k => k.startsWith("p:")).map(k => prodById[k.slice(2)]).filter(Boolean);
+    body = ps.length ? `<div class="mb-src">${ps.map(p => `<button draggable="true" data-mbp="${p.id}">${fr(prodImg(p), p.n, { cls: "contain", empty: typo(p.n, p.b) })}<small>${esc(p.ko || p.n)}</small></button>`).join("")}</div>`
       : `<p class="muted small">제품 카드의 저장 버튼으로 담아둔 제품이 여기 모여요.</p>`;
   }
-  return `<div class="mb-tabs" role="tablist">${MB_TABS.map(([v, n]) => `<button role="tab" aria-selected="${MB.tab === v}" class="${MB.tab === v ? "on" : ""}" data-mbtab="${v}">${n}</button>`).join("")}</div>
-    <div class="mb-body">${body}</div>
-    <button class="btn line sm" data-mbnote style="margin-top:12px">${ico("details", 15)} 메모 추가</button>`;
+  return `<div class="mb-tabs" role="tablist">${MB_TABS.map(([v, n, i]) => `<button role="tab" aria-selected="${MB.tab === v}" class="${MB.tab === v ? "on" : ""}" data-mbtab="${v}">${ico(i, 18)}<span>${n}</span></button>`).join("")}</div>
+    <div class="mb-body">${body}</div>`;
 }
 
-P.mood = () => {
-  const b = curBoard();
-  return `<header class="page-head fade"><div class="eyebrow">Moodboard</div><h1>무드보드</h1><p>제품·마감재·컬러·실제 공간 사진을 한 장에 놓고 조합해 보세요. 보드에 쓴 제품은 아래에 구매처와 함께 정리돼요.</p></header>
-  <div class="mb-bar">
-    <select data-mbboard aria-label="보드 고르기">${S.mood.boards.map(x => `<option value="${x.id}"${x.id === b.id ? " selected" : ""}>${esc(x.n)}</option>`).join("")}</select>
+// right panel: the selected item, or the board's buying list
+function inspector(b) {
+  const it = b.items.find(i => i.id === MB.sel);
+  if (it) {
+    const p = it.k === "p" && prodById[it.r];
+    const title = p ? `<span class="eyebrow">${esc(p.b)}</span><h3>${esc(p.ko || p.n)}</h3><p class="muted small">${esc([p.d, p.y].filter(Boolean).join(", "))}</p><a class="ext small" href="#/p/${p.id}">제품 정보 · 구매처 →</a>`
+      : it.k === "c" ? `<span class="eyebrow">컬러</span><h3>${esc(it.r)}</h3><label class="mb-pick"><span>색 바꾸기</span><input type="color" value="${esc(it.r)}" data-mbrecolor></label>`
+      : it.k === "t" ? `<span class="eyebrow">메모</span><p class="muted small">보드 위 글자를 눌러 바로 고칠 수 있어요.</p>`
+      : `<span class="eyebrow">사진</span><p class="muted small">${esc(fileOf(it.r) || "이미지")}</p>`;
+    return `<div class="mb-insp"><div class="mb-insp-h">${title}</div>
+      <div class="mb-ctl"><span class="small muted">순서</span><div><button data-mbz="top" title="맨 앞">맨 앞</button><button data-mbz="up">앞으로</button><button data-mbz="down">뒤로</button><button data-mbz="bottom">맨 뒤</button></div></div>
+      <div class="mb-ctl"><span class="small muted">크기</span><div><button data-mbsize="0.85">작게</button><button data-mbsize="1.18">크게</button></div></div>
+      <div class="row"><button class="btn line sm" data-mbdupit>복제</button><button class="btn line sm danger" data-mbdel>삭제</button></div>
+      <button class="mb-desel small" data-mbdesel>선택 해제 · 보드 정보 보기</button></div>`;
+  }
+  const ps = [...new Set(b.items.filter(i => i.k === "p").map(i => i.r))].map(id => prodById[id]).filter(Boolean);
+  const cs = [...new Set(b.items.filter(i => i.k === "c").map(i => i.r))];
+  return `<div class="mb-insp"><span class="eyebrow">보드 정보</span>
+    <div class="mb-ctl"><span class="small muted">비율</span><div>${Object.keys(ARS).map(a => `<button class="${(b.ar || "4:3") === a ? "on" : ""}" data-mbar="${a}">${a}</button>`).join("")}</div></div>
+    <div class="mb-ctl"><span class="small muted">배경</span><div class="bgs">${BGS.map(([c, n]) => `<button class="${(b.bg || "#F7F5F0") === c ? "on" : ""}" data-mbbg="${c}" style="background:${c}" title="${n}" aria-label="배경 ${n}"></button>`).join("")}</div></div>
+    <h4>제품 <span class="muted">${ps.length}</span></h4>
+    ${ps.length ? `<ul class="mb-plist">${ps.map(p => `<li><a href="#/p/${p.id}">${fr(prodImg(p), p.n, { cls: "contain", empty: typo(p.n, p.b) })}<span><b>${esc(p.ko || p.n)}</b><small>${esc(p.b)}${p.pr ? " · " + "€".repeat(p.pr) : ""}</small><small>${flags(brandAvail(p.b))}</small></span></a></li>`).join("")}</ul>
+      <button class="btn line sm" data-mbcopylist>제품 목록 복사</button>` : `<p class="muted small">보드에 담은 제품이 브랜드·가격대·구매 가능 국가와 함께 여기 정리돼요.</p>`}
+    ${cs.length ? `<h4>컬러 <span class="muted">${cs.length}</span></h4><div class="mb-cols">${cs.map(c => `<button data-copy="${esc(c)}" title="복사"><span style="background:${esc(c)}"></span>${esc(c)}</button>`).join("")}</div>` : ""}
+  </div>`;
+}
+
+function moodEditor(b) {
+  return `<div class="mb-ed">
+  <div class="mb-top">
+    <a class="mb-back" href="#/mood" aria-label="내 무드보드로">${ico("back", 18)}<span>내 무드보드</span></a>
     <input class="mb-name" value="${esc(b.n)}" data-mbname aria-label="보드 이름">
-    <button class="btn line sm" data-mbnew>새 보드</button><button class="btn line sm" data-mbdup>복제</button>
+    <span class="mb-saved" id="mbSaved">${ico("check", 14)} 저장됨 · ${when(b.t)}</span>
     <span class="sp"></span>
-    <button class="btn line sm" data-mbauto>자동 배치</button><button class="btn line sm" data-mbclear>비우기</button>
-    <button class="btn sm" data-mbpng>${ico("out", 15)} PNG 저장</button>
-    <a class="btn accent sm" href="#/render">인테리어 이미지 만들기</a>
+    <button class="ib" data-mbundo title="되돌리기 (Ctrl+Z)" aria-label="되돌리기">${ico("back", 17)}</button>
+    <button class="ib flip" data-mbredo title="다시 하기 (Ctrl+Shift+Z)" aria-label="다시 하기">${ico("back", 17)}</button>
+    <button class="btn line sm" data-mbauto>자동 배치</button>
+    <button class="btn line sm" data-mbnote>메모</button>
+    <button class="btn line sm" data-mbsave>저장</button>
+    <button class="btn line sm" data-mbpng>${ico("out", 14)} PNG</button>
+    <a class="btn accent sm" href="#/render">이미지 만들기</a>
   </div>
-  <div class="mb-wrap"><div class="mb-stage">${boardHTML(b)}<p class="muted small">선택한 항목: Delete 키로 지우기 · [ ] 키로 앞뒤 순서</p></div><aside class="mb-drawer" id="mbDrawer">${drawer()}</aside></div>
-  <div id="mbSpec">${specList(b)}</div>`;
+  <div class="mb-panes">
+    <aside class="mb-lib" id="mbLib" aria-label="재료함">${library()}</aside>
+    <div class="mb-work" id="mbWork"><div class="mb-canvas" id="mbCanvas">${boardHTML(b, true)}</div></div>
+    <aside class="mb-side" id="mbSide" aria-label="선택 항목과 보드 정보">${inspector(b)}</aside>
+  </div></div>`;
+}
+
+P.mood = id => {
+  if (id && boardById(id)) { S.mood.cur = id; save(); return moodEditor(boardById(id)); }
+  if (id) return empty("board", "이 무드보드를 찾을 수 없어요", "") + `<p style="text-align:center"><a class="btn" href="#/mood">내 무드보드</a></p>`;
+  return moodGallery();
 };
 
-// ── interactions
-const mbRefresh = (what = "all") => {
+// ── editor plumbing
+function mbRender(what = "all") {
   const b = curBoard();
-  if (what !== "drawer") { const bd = $("#mbBoard"); if (bd) bd.outerHTML = boardHTML(b); $("#mbSpec") && ($("#mbSpec").innerHTML = specList(b)); }
-  if (what !== "board") { const d = $("#mbDrawer"); if (d) d.innerHTML = drawer(); }
-};
+  if (what === "all" || what === "board") { const c = $("#mbCanvas"); if (c) c.innerHTML = boardHTML(b, true); }
+  if (what === "all" || what === "side") { const s = $("#mbSide"); if (s) s.innerHTML = inspector(b); }
+  if (what === "lib") { const l = $("#mbLib"); if (l) l.innerHTML = library(); }
+}
+const select = id => { MB.sel = id; $$(".mb-it").forEach(x => x.classList.toggle("sel", x.dataset.it === id)); mbRender("side"); };
 function autoLayout(b) {
-  // products and photos in a loose grid, colours as a strip along the bottom, notes top-left
+  // photos and products in a loose grid, colours as a strip along the bottom, notes beside the strip
   const big = b.items.filter(i => i.k === "p" || i.k === "i"), cs = b.items.filter(i => i.k === "c"), ts = b.items.filter(i => i.k === "t");
-  const cols = Math.max(2, Math.ceil(Math.sqrt(big.length * 1.4))), rows = Math.max(1, Math.ceil(big.length / cols)), H = cs.length ? 78 : 94;
+  const cols = Math.max(2, Math.ceil(Math.sqrt(big.length * 1.4))), rows = Math.max(1, Math.ceil(big.length / cols)), H = cs.length || ts.length ? 78 : 94;
   big.forEach((it, n) => { const c = n % cols, r = Math.floor(n / cols), w = 96 / cols, h = (H - 3) / rows;
     Object.assign(it, { x: 2 + c * w + 0.6, y: 3 + r * h + 0.6, w: w - 1.2, h: h - 1.2, z: n + 1 }); });
-  cs.forEach((it, n) => Object.assign(it, { x: 2 + n * Math.min(12, 96 / cs.length), y: 82, w: Math.min(11, 96 / cs.length - 1), h: 15, z: 100 + n }));
-  const cx = 2 + cs.length * Math.min(12, 96 / Math.max(1, cs.length));
-  ts.forEach((it, n) => Object.assign(it, cs.length ? { x: Math.min(70, cx + 2), y: 82 + n * 8, w: 28, h: 8, z: 200 + n } : { x: 70, y: 3 + n * 9, w: 28, h: 8, z: 200 + n }));
+  const sw = Math.min(11, 66 / Math.max(1, cs.length));
+  cs.forEach((it, n) => Object.assign(it, { x: 2 + n * (sw + 1), y: 82, w: sw, h: 15, z: 100 + n }));
+  const tx = cs.length ? Math.min(70, 3 + cs.length * (sw + 1)) : 3;
+  ts.forEach((it, n) => Object.assign(it, { x: tx, y: 83 + n * 7, w: 96 - tx, h: 7, z: 200 + n }));
 }
+const boardPoint = e => { const R = $("#mbBoard").getBoundingClientRect(); return [(e.clientX - R.left) / R.width * 100, (e.clientY - R.top) / R.height * 100]; };
 
 AFTER.mood = () => {
-  const root = $("#view");
-  const on = () => !!$("#mbBoard"); // #view is shared by every route: only act on the moodboard screen
+  const root = $("#view"), ed = () => !!$("#mbBoard"), gal = () => !!$(".mb-head");
   root.onclick = e => {
-    if (!on()) return;
-    const t = e.target, b = curBoard();
-    const tab = t.closest("[data-mbtab]"); if (tab) { MB.tab = tab.dataset.mbtab; MB.cat = "all"; MB.q = ""; mbRefresh("drawer"); return; }
-    const cat = t.closest("[data-mbcat]"); if (cat) { MB.cat = cat.dataset.mbcat; mbRefresh("drawer"); return; }
-    const p = t.closest("[data-mbp]"); if (p) { addItem("p", p.dataset.mbp); mbRefresh("board"); return; }
-    const im = t.closest("[data-mbi]"); if (im) { e.preventDefault(); e.stopPropagation(); addItem("i", im.dataset.mbi); mbRefresh("board"); return; }
-    const c = t.closest("[data-mbc]"); if (c) { addItem("c", c.dataset.mbc); mbRefresh("board"); return; }
-    const pal = t.closest("[data-mbpal]"); if (pal) { pal.dataset.mbpal.split(",").forEach(x => addItem("c", x)); mbRefresh("board"); return; }
-    if (t.closest("[data-mbnote]")) { addItem("t", "메모를 입력하세요"); mbRefresh("board"); return; }
-    if (t.closest("[data-mbnew]")) { newBoard("새 무드보드 " + (S.mood.boards.length + 1)); rerender(); return; }
-    if (t.closest("[data-mbdup]")) { const nb = newBoard(b.n + " 복사본"); nb.items = b.items.map(i => ({ ...i, id: uid() })); save(); rerender(); return; }
-    if (t.closest("[data-mbauto]")) { autoLayout(b); save(); mbRefresh("board"); return; }
-    if (t.closest("[data-mbclear]")) { if (confirm("이 보드의 항목을 모두 지울까요?")) { b.items = []; save(); mbRefresh(); } return; }
+    const t = e.target;
+    if (gal()) {
+      if (t.closest("[data-mbnew]")) { const b = newBoard("새 무드보드 " + (S.mood.boards.length)); location.hash = "#/mood/" + b.id; return; }
+      const st = t.closest("[data-mbstyle]"); if (st) { fromStyle(st.dataset.mbstyle); return; }
+      const du = t.closest("[data-mbdupid]"); if (du) { const o = boardById(du.dataset.mbdupid); newBoard(o.n + " 복사본", o.items.map(i => ({ ...i, id: uid() }))); Object.assign(curBoard(), { ar: o.ar, bg: o.bg }); save(); rerender(); toast("복제했어요"); return; }
+      const de = t.closest("[data-mbdelid]"); if (de) { const o = boardById(de.dataset.mbdelid); if (confirm(`“${o.n}” 무드보드를 지울까요?`)) { S.mood.boards = S.mood.boards.filter(x => x !== o); if (S.mood.cur === o.id) S.mood.cur = null; save(); rerender(); } return; }
+      if (t.closest("[data-mbexport]")) { const a = document.createElement("a"); a.download = `atelier-moodboards-${new Date().toISOString().slice(0, 10)}.json`; a.href = URL.createObjectURL(new Blob([JSON.stringify(S.mood.boards, null, 1)], { type: "application/json" })); a.click(); toast("백업 파일을 저장했어요"); return; }
+      return;
+    }
+    if (!ed()) return;
+    const b = curBoard();
+    const tab = t.closest("[data-mbtab]"); if (tab) { MB.tab = tab.dataset.mbtab; MB.cat = "all"; MB.q = ""; mbRender("lib"); return; }
+    const cat = t.closest("[data-mbcat]"); if (cat) { MB.cat = cat.dataset.mbcat; mbRender("lib"); return; }
+    const p = t.closest("[data-mbp]"); if (p) { addItem("p", p.dataset.mbp); mbRender(); return; }
+    const im = t.closest("[data-mbi]"); if (im) { e.preventDefault(); e.stopPropagation(); addItem("i", im.dataset.mbi); mbRender(); return; }
+    const c = t.closest("[data-mbc]"); if (c) { addItem("c", c.dataset.mbc); mbRender(); return; }
+    const pal = t.closest("[data-mbpal]"); if (pal) { pal.dataset.mbpal.split(",").forEach(x => addItem("c", x)); mbRender(); return; }
+    if (t.closest("[data-mbnote]")) { addItem("t", "메모를 입력하세요"); mbRender(); return; }
+    if (t.closest("[data-mbauto]")) { change(b, () => autoLayout(b)); mbRender("board"); return; }
+    if (t.closest("[data-mbundo]")) { restore(b, MB.undo, MB.redo); return; }
+    if (t.closest("[data-mbredo]")) { restore(b, MB.redo, MB.undo); return; }
+    if (t.closest("[data-mbsave]")) { b.t = Date.now(); save(); MB.saved = Date.now(); mbStatus(); toast(`“${b.n}” 저장했어요`); return; }
     if (t.closest("[data-mbpng]")) { exportPNG(b); return; }
-    const it = t.closest(".mb-it"); MB.sel = it ? it.dataset.it : null;
-    $$(".mb-it").forEach(x => x.classList.toggle("sel", x.dataset.it === MB.sel));
+    const ar = t.closest("[data-mbar]"); if (ar) { change(b, () => b.ar = ar.dataset.mbar); mbRender(); return; }
+    const bg = t.closest("[data-mbbg]"); if (bg) { change(b, () => b.bg = bg.dataset.mbbg); mbRender(); return; }
+    if (t.closest("[data-mbcopylist]")) { const ps = [...new Set(b.items.filter(i => i.k === "p").map(i => i.r))].map(id => prodById[id]).filter(Boolean);
+      navigator.clipboard?.writeText(ps.map(p => `${p.b} — ${p.n}${p.d ? " (" + p.d + ")" : ""}`).join("\n")); toast("제품 목록을 복사했어요"); return; }
+    const it = b.items.find(i => i.id === MB.sel);
+    if (it) {
+      if (t.closest("[data-mbdel]")) { change(b, () => b.items = b.items.filter(i => i !== it)); MB.sel = null; mbRender(); return; }
+      if (t.closest("[data-mbdupit]")) { const n = { ...it, id: uid(), x: Math.min(90, it.x + 3), y: Math.min(90, it.y + 3), z: Math.max(...b.items.map(i => i.z)) + 1 }; change(b, () => b.items.push(n)); MB.sel = n.id; mbRender(); return; }
+      if (t.closest("[data-mbdesel]")) { select(null); return; }
+      const z = t.closest("[data-mbz]"); if (z) { const zs = b.items.map(i => i.z); change(b, () => it.z = { top: Math.max(...zs) + 1, bottom: Math.min(...zs) - 1, up: it.z + 1.5, down: it.z - 1.5 }[z.dataset.mbz]); mbRender("board"); return; }
+      const sz = t.closest("[data-mbsize]"); if (sz) { const f = +sz.dataset.mbsize; change(b, () => { it.w = Math.max(4, Math.min(100, it.w * f)); it.h = Math.max(4, Math.min(100, it.h * f)); }); mbRender("board"); return; }
+    }
+    const el = t.closest(".mb-it"); if (el) { if (el.dataset.it !== MB.sel) select(el.dataset.it); }
+    else if (t.closest("#mbWork") && !t.closest(".mb-it")) { if (MB.sel) select(null); }
   };
   root.oninput = e => {
-    if (!on()) return;
-    if (e.target.matches("[data-mbq]")) { MB.q = e.target.value; const pos = e.target.selectionStart; mbRefresh("drawer"); const q = $("[data-mbq]"); q.focus(); q.setSelectionRange(pos, pos); }
-    if (e.target.matches("[data-mbname]")) { const b = curBoard(); b.n = e.target.value || "무제"; save(); const o = $(`[data-mbboard] option[value="${b.id}"]`); if (o) o.textContent = b.n; }
-    if (e.target.matches("[data-mbtext]")) { const it = curBoard().items.find(i => i.id === e.target.closest(".mb-it").dataset.it); if (it) { it.r = e.target.textContent; save(); } }
+    if (!ed()) return; const t = e.target, b = curBoard();
+    if (t.matches("[data-mbq]")) { MB.q = t.value; const pos = t.selectionStart; mbRender("lib"); const q = $("[data-mbq]"); q.focus(); q.setSelectionRange(pos, pos); }
+    if (t.matches("[data-mbname]")) { b.n = t.value || "무제"; b.t = Date.now(); save(); MB.saved = Date.now(); mbStatus(); }
+    if (t.matches("[data-mbtext]")) { const it = b.items.find(i => i.id === t.closest(".mb-it").dataset.it); if (it) { it.r = t.textContent; b.t = Date.now(); save(); MB.saved = Date.now(); mbStatus(); } }
   };
-  root.onchange = e => {
-    if (!on()) return;
-    if (e.target.matches("[data-mbboard]")) { S.mood.cur = e.target.value; save(); rerender(); }
-    if (e.target.matches("[data-mbcolor]")) { addItem("c", e.target.value.toUpperCase()); mbRefresh("board"); }
+  root.onchange = async e => {
+    const t = e.target;
+    if (gal() && t.matches("[data-mbimport]") && t.files[0]) {
+      try { const xs = JSON.parse(await t.files[0].text()); const ok = (Array.isArray(xs) ? xs : []).filter(x => x && x.items && x.n);
+        ok.forEach(x => S.mood.boards.unshift({ ...x, id: boardById(x.id) ? uid() : x.id })); save(); rerender(); toast(`${ok.length}개 보드를 불러왔어요`); }
+      catch { toast("이 파일을 읽지 못했어요"); } return;
+    }
+    if (!ed()) return; const b = curBoard();
+    if (t.matches("[data-mbcolor]")) { addItem("c", t.value.toUpperCase()); mbRender(); }
+    if (t.matches("[data-mbrecolor]")) { const it = b.items.find(i => i.id === MB.sel); if (it) { change(b, () => it.r = t.value.toUpperCase()); mbRender(); } }
   };
-  // drag to move, corner to resize (pointer events: mouse, pen and touch)
+  // drag from the library onto the board
+  root.ondragstart = e => { const s = e.target.closest("[data-mbp], [data-mbi], [data-mbc]"); if (!s) return;
+    const k = s.dataset.mbp ? "p" : s.dataset.mbi ? "i" : "c"; e.dataTransfer.setData("text/atelier", k + "|" + (s.dataset.mbp || s.dataset.mbi || s.dataset.mbc)); e.dataTransfer.effectAllowed = "copy"; };
+  root.ondragover = e => { if (e.target.closest("#mbBoard")) { e.preventDefault(); $("#mbBoard").classList.add("drop"); } };
+  root.ondragleave = e => { if (!e.relatedTarget?.closest?.("#mbBoard")) $("#mbBoard")?.classList.remove("drop"); };
+  root.ondrop = e => { const d = e.dataTransfer.getData("text/atelier"); if (!d || !e.target.closest("#mbBoard")) return; e.preventDefault();
+    const [k, ...r] = d.split("|"); addItem(k, r.join("|"), boardPoint(e)); mbRender(); };
+  // move by dragging, resize by the corner (pointer events: mouse, pen, touch)
   root.onpointerdown = e => {
-    if (!on()) return;
-    const el = e.target.closest(".mb-it"); if (!el || e.target.closest("[data-mbtext]") && !e.target.closest("[data-rs]")) return;
-    const bd = $("#mbBoard"), R = bd.getBoundingClientRect(), it = curBoard().items.find(i => i.id === el.dataset.it); if (!it) return;
+    if (!ed()) return;
+    const el = e.target.closest(".mb-it"); if (!el || (e.target.closest("[data-mbtext]") && MB.sel === el.dataset.it)) return;
+    const R = $("#mbBoard").getBoundingClientRect(), b = curBoard(), it = b.items.find(i => i.id === el.dataset.it); if (!it) return;
     e.preventDefault(); el.setPointerCapture(e.pointerId);
-    MB.sel = it.id; $$(".mb-it").forEach(x => x.classList.toggle("sel", x === el));
-    const rs = !!e.target.closest("[data-rs]"), sx = e.clientX, sy = e.clientY, o = { ...it }, ratio = it.k === "c" ? 0 : o.w / o.h;
+    if (MB.sel !== it.id) select(it.id);
+    const rs = !!e.target.closest("[data-rs]"), sx = e.clientX, sy = e.clientY, o = { ...it }, ratio = it.k === "c" || it.k === "t" ? 0 : (o.w * R.width) / (o.h * R.height);
+    let moved = false; const before = snap(b);
     const move = ev => {
-      const dx = (ev.clientX - sx) / R.width * 100, dy = (ev.clientY - sy) / R.height * 100;
-      if (rs) { it.w = Math.max(5, Math.min(100 - it.x, o.w + dx)); it.h = ratio && !ev.shiftKey ? it.w / ratio : Math.max(4, Math.min(100 - it.y, o.h + dy)); }
+      const dx = (ev.clientX - sx) / R.width * 100, dy = (ev.clientY - sy) / R.height * 100; moved = moved || Math.abs(dx) + Math.abs(dy) > .3;
+      if (rs) { it.w = Math.max(4, Math.min(100 - it.x, o.w + dx)); it.h = ratio && !ev.shiftKey ? it.w * R.width / ratio / R.height : Math.max(4, Math.min(100 - it.y, o.h + dy)); }
       else { it.x = Math.max(-it.w / 2, Math.min(100 - it.w / 2, o.x + dx)); it.y = Math.max(-it.h / 2, Math.min(100 - it.h / 2, o.y + dy)); }
       Object.assign(el.style, { left: it.x + "%", top: it.y + "%", width: it.w + "%", height: it.h + "%" });
     };
-    const up = () => { el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); save(); };
+    const up = () => { el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up);
+      if (moved) { MB.undo.push(before); MB.redo = []; b.t = Date.now(); save(); MB.saved = Date.now(); mbStatus(); } };
     el.addEventListener("pointermove", move); el.addEventListener("pointerup", up);
   };
   document.onkeydown = e => {
-    if (!location.hash.startsWith("#/mood") || !MB.sel || e.target.closest("input, textarea, [contenteditable]")) return;
-    const b = curBoard(), it = b.items.find(i => i.id === MB.sel); if (!it) return;
-    if (e.key === "Delete" || e.key === "Backspace") { b.items = b.items.filter(i => i !== it); MB.sel = null; save(); mbRefresh("board"); }
-    if (e.key === "]") { it.z = Math.max(...b.items.map(i => i.z)) + 1; save(); mbRefresh("board"); }
-    if (e.key === "[") { it.z = Math.min(...b.items.map(i => i.z)) - 1; save(); mbRefresh("board"); }
+    if (!location.hash.startsWith("#/mood/") || !ed()) return;
+    const b = curBoard(), mod = e.ctrlKey || e.metaKey, typing = e.target.closest("input, textarea, [contenteditable]");
+    if (mod && e.key.toLowerCase() === "s") { e.preventDefault(); $("[data-mbsave]").click(); return; }
+    if (typing) return;
+    if (mod && e.key.toLowerCase() === "z") { e.preventDefault(); e.shiftKey ? restore(b, MB.redo, MB.undo) : restore(b, MB.undo, MB.redo); return; }
+    const it = b.items.find(i => i.id === MB.sel); if (!it) return;
+    if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); $("[data-mbdel]")?.click(); return; }
+    if (mod && e.key.toLowerCase() === "d") { e.preventDefault(); $("[data-mbdupit]")?.click(); return; }
+    if (e.key === "Escape") { select(null); return; }
+    const step = e.shiftKey ? 2 : .5, mv = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+    if (mv) { e.preventDefault(); change(b, () => { it.x += mv[0]; it.y += mv[1]; }); const el = $(`[data-it="${it.id}"]`); if (el) Object.assign(el.style, { left: it.x + "%", top: it.y + "%" }); }
   };
+  MB.undo = []; MB.redo = []; MB.saved = 0;
 };
 
-// ── PNG export (1600×1200). Images that refuse CORS go through a public image proxy so the canvas stays exportable.
+// ── PNG export. Images that refuse CORS go through a public image proxy so the canvas stays exportable.
 const loadImg = u => new Promise(res => {
   const tryOne = (url, next) => { const im = new Image(); im.crossOrigin = "anonymous"; im.referrerPolicy = "no-referrer"; im.onload = () => res(im); im.onerror = next; im.src = url; };
   tryOne(u, () => tryOne("https://images.weserv.nl/?url=" + encodeURIComponent(u.replace(/^https?:\/\//, "")), () => res(null)));
 });
 async function boardCanvas(b) {
-  const W = 1600, H = 1200, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-  const g = cv.getContext("2d"); g.fillStyle = "#F7F5F0"; g.fillRect(0, 0, W, H);
+  const [aw, ah] = ARS[b.ar || "4:3"], W = 1600, H = Math.round(1600 * ah / aw), cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const g = cv.getContext("2d"), bg = b.bg || "#F7F5F0", ink = dark(bg) ? "#F2EEE6" : "#17140F"; g.fillStyle = bg; g.fillRect(0, 0, W, H);
   for (const it of [...b.items].sort((x, y) => x.z - y.z)) {
     const x = it.x / 100 * W, y = it.y / 100 * H, w = it.w / 100 * W, h = it.h / 100 * H;
-    if (it.k === "c") { g.fillStyle = it.r; g.fillRect(x, y, w, h * .8); g.fillStyle = "#17140F"; g.font = "600 20px Pretendard, sans-serif"; g.fillText(it.r, x, y + h - 4); continue; }
-    if (it.k === "t") { g.fillStyle = "#17140F"; g.font = "500 26px 'Noto Serif KR', serif"; g.fillText(it.r, x + 6, y + 32, w - 12); continue; }
+    if (it.k === "c") { g.fillStyle = it.r; g.fillRect(x, y, w, h * .8); g.fillStyle = ink; g.font = "600 20px Pretendard, sans-serif"; g.fillText(it.r, x, y + h - 4); continue; }
+    if (it.k === "t") { g.fillStyle = ink; g.font = "500 28px 'Noto Serif KR', serif"; g.fillText(it.r, x + 6, y + h / 2 + 10, w - 12); continue; }
     const u = shown(imgOf(it)), im = u && await loadImg(u);
     if (it.k === "p") { g.fillStyle = "#FFFFFF"; g.fillRect(x, y, w, h); }
-    if (im) { const s = it.k === "p" ? Math.min(w / im.width, h / im.height) : Math.max(w / im.width, h / im.height), iw = im.width * s, ih = im.height * s;
+    if (im) { const pad = it.k === "p" ? .06 : 0, s = it.k === "p" ? Math.min(w * (1 - 2 * pad) / im.width, h * (1 - 2 * pad) / im.height) : Math.max(w / im.width, h / im.height), iw = im.width * s, ih = im.height * s;
       g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.drawImage(im, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih); g.restore(); }
     else { g.fillStyle = "#17140F"; g.font = "600 22px Pretendard, sans-serif"; g.fillText((prodById[it.r] || {}).n || "이미지", x + 12, y + 34, w - 24); }
   }
-  g.fillStyle = "rgba(23,20,15,.55)"; g.font = "italic 24px 'Instrument Serif', serif"; g.fillText("Atelier · " + b.n, 28, H - 24);
+  g.fillStyle = dark(bg) ? "rgba(242,238,230,.6)" : "rgba(23,20,15,.55)"; g.font = "italic 24px 'Instrument Serif', serif"; g.fillText("Atelier · " + b.n, 28, H - 24);
   return cv;
 }
 async function exportPNG(b) {
