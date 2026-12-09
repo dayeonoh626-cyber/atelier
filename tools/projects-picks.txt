@@ -107,7 +107,6 @@ I|ENTRANCE PLATFORM, NORTH (KITCHEN) STAIRS IN BACKGROUND - Lovell Beach House, 
 I|THREE CENTRAL BAYS, WEST ELEVATION - Lovell Beach House, 1242 West Ocean Front, Newport Beach, Orange County, CA HABS CAL,30-NEWBE,1-3.tif|서측 입면의 콘크리트 프레임
 I|NORTH ELEVATION, CLOSE VIEW - Lovell Beach House, 1242 West Ocean Front, Newport Beach, Orange County, CA HABS CAL,30-NEWBE,1-7.tif|북측 입면
 #villa-muller
-P|Müller villa.jpg|?
 I|Salone Villa Müller.jpg|?
 I|Sala da pranzo Villa Müller.jpg|?
 I|Boudoir 1 Villa Müller.jpg|?
@@ -118,9 +117,105 @@ I|Camera bambini Villa Müller.jpg|?
 I|Sala da pranzo estiva Villa Müller.jpg|?
 I|Villa Muller 054.jpg|?
 #villa-mairea
-P|Esquemas espacios Interiores.jpg|?
-P|Emplaçament.jpg|?
-I|Villa Mairea living room.jpg|?
-I|Villa Mairea interior.jpg|?
-I|Mairea bookshelves.jpg|?
-I|Villa Mairea bookshelves.jpg|?
+P|Esquemas espacios Interiores.jpg|1층 평면 조닝 다이어그램: 거실(파랑)·식당/주방(분홍), 위쪽이 수영장 있는 중정
+I|Villa Mairea living room.jpg|거실: 라탄 라운지 체어와 종이 펜던트
+I|Villa Mairea interior.jpg|거실 벽난로 코너
+I|Mairea bookshelves.jpg|서재 공간의 책장
+I|Villa Mairea bookshelves.jpg|서재 공간의 책장과 창
+#darwin-martin
+P|D. D. Martin House EG.png|1층 평면도 (HABS 실측 기반)
+P|D. D. Martin House OG.png|2층 평면도: 침실층
+I|Darwin D. Martin House Living Room N.jpg|거실: 붙박이 소파와 배럴 체어 (초기 사진)
+I|Darwin D. Martin House Reception Room & Dining Room HABS NY,15-BUF,5-13.jpg|응접실과 식당 (HABS)
+I|Historic American Buildings Survey, Plate - 51, 'Wohnhaus Martin, Buffalo, N. Y. Gesellschaftszimmer und Speisezimmer' in Frank Lloyd Wright Ausgefuhrte Bauten (Berlin- Ernst HABS NY,15-BUF,5-13.tif|응접실과 식당 (1910년 바스무트 작품집)
+I|Historic American Buildings Survey, Plate - 53, 'Wohnhaus Martin, Buffalo, N. Y. Wohnzimmer mit Heizkorper und Beleuchtung' in Frank Lloyd Wright Ausgefuhrte Bauten (Berlin- Ernst HABS NY,15-BUF,5-11.tif|거실과 라디에이터 디테일 (1910년 바스무트 작품집)
+I|Historic American Buildings Survey, Plate - 50, 'Wohnhaus Martin, Buffalo, N. Y. Kamin in Wohnzimmer' in Frank Lloyd Wright Ausgefuhrte Bauten (Berlin- Ernst Wasmuth A. G., 1911), HABS NY,15-BUF,5-10.tif|거실 벽난로 (1910년 바스무트 작품집)
+I|Frank Lloyd Wright - Buffalo, NY - Darwin D. Martin House (A).jpg|외관
+I|Darwin Martin House entrance and front of house with tour group.jpg|정면 입구
+#glessner
+P|GlessnerFloorPlan.gif|1층 평면도 (HABS): 거리 쪽은 닫고 남쪽 중정을 향해 방들을 L자로 배열
+I|Main Hall, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL - 54202570736.jpg|중앙 홀
+I|Fireplace, Parlor, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL - 54202987920.jpg|응접실(파러) 벽난로
+I|Dining Room, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL.jpg|식당
+I|Historic American Buildings Survey Photocopy c. 1923 from J. J. Glessner The Story of a House LIBRARY- WEST AND NORTH SIDES - John J. Glessner House, 1800 South Prairie Avenue, HABS ILL,16-CHIG,17-8.tif|서재 (1923년경 사진, HABS)
+I|Stairway, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL - 54202763279.jpg|계단
+I|Kitchen, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL - 54202976295.jpg|주방
+I|Courtyard Guest Bedroom, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL.jpg|중정 쪽 손님 침실
+I|Historic American Buildings Survey Photocopy c. 1923 from J. J. Glessner, The Story of a House INTERIOR COURT - John J. Glessner House, 1800 South Prairie Avenue, Chicago, Cook HABS ILL,16-CHIG,17-5.tif|남향 중정 (1923년경 사진, HABS)
+#monticello
+P|Monticello, State Route 53 vicinity, Charlottesville, Charlottesville, VA HABS VA,2-CHAR.V,1- (sheet 4 of 32).tif|평면도 (HABS 실측)
+P|Monticello, State Route 53 vicinity, Charlottesville, Charlottesville, VA HABS VA,2-CHAR.V,1- (sheet 5 of 32).tif|상층 평면도 (HABS 실측)
+I|INTERIOR, ENTRANCE HALL, LOOKING EAST - Monticello, State Route 53 vicinity, Charlottesville, Charlottesville, VA HABS VA,2-CHAR.V,1-28.tif|현관 홀 (HABS)
+I|INTERIOR, DOME ROOM - Monticello, State Route 53 vicinity, Charlottesville, Charlottesville, VA HABS VA,2-CHAR.V,1-38.tif|돔 룸 (HABS)
+I|Charlottesville - The dining room at Monticello.jpg|식당
+I|Monticello - Jefferson's study.jpg|제퍼슨의 서재
+I|INTERIOR, MASTER BEDROOM, LOOKING SOUTHWEST - Monticello, State Route 53 vicinity, Charlottesville, Charlottesville, VA HABS VA,2-CHAR.V,1-35.tif|주인 침실: 벽감 침대 (HABS)
+I|INTERIOR, SOUTH STAIRCASE - Monticello, State Route 53 vicinity, Charlottesville, Charlottesville, VA HABS VA,2-CHAR.V,1-37.tif|남쪽 계단: 폭이 좁은 숨은 계단 (HABS)
+I|Oculus in the Octagon Room, Monticello.jpg|팔각실 천장의 원형 창
+#mark-twain
+P|Mark Twain House - HABS drawing 00003a.jpg|1층 평면도 (HABS 실측)
+P|Mark Twain House - HABS drawing 00004a.jpg|2층 평면도
+P|Mark Twain House - HABS drawing 00005a.jpg|3층 평면도: 당구실(집필실)
+I|INTERIOR, FIRST FLOOR, LIBRARY, EAST WALL WITH FIREPLACE AND MANTLE, WITH SCALE - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington HABS CONN,2-HARF,16-62.tif|1층 서재 벽난로 (HABS)
+I|INTERIOR, FIRST FLOOR, DINING ROOM, GENERAL VIEW FROM THE SOUTH - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington Avenue), Hartford, HABS CONN,2-HARF,16-55.tif|1층 식당 (HABS)
+I|INTERIOR, FIRST FLOOR, ENTRANCE HALL, FIREPLACE ON NORTH WALL - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington Avenue), Hartford, HABS CONN,2-HARF,16-45.tif|현관 홀 벽난로 (HABS)
+I|INTERIOR, SECOND FLOOR, STAIR HALL, GENERAL VIEW FROM THE NORTH - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington Avenue), Hartford, HABS CONN,2-HARF,16-75.tif|2층 계단홀 (HABS)
+I|INTERIOR, THIRD FLOOR, BILLIARD ROOM, GENERAL VIEW TO THE SOUTH - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington Avenue), Hartford, HABS CONN,2-HARF,16-89.tif|3층 당구실: 트웨인의 집필실 (HABS)
+I|INTERIOR, FIRST FLOOR, OBSERVATORY, VIEW FROM THE LIBRARY TO THE SOUTH - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington Avenue), HABS CONN,2-HARF,16-67.tif|서재에서 본 온실 (HABS)
+I|INTERIOR, FIRST FLOOR, MAHOGANY GUEST ROOM, GENERAL VIEW TO THE NORTH - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington Avenue), HABS CONN,2-HARF,16-69.tif|1층 마호가니 손님방 (HABS)
+#fairbanks
+P|Fairbanks House, Dedham - Floor plan.png|1층 평면도 (19세기 말 스케치): 중앙 굴뚝 양옆의 방이 가장 오래된 부분
+I|First floor parlor west elevation Fairbanks.jpg|1층 응접실(파러)
+I|Kitchen west wall Fairbanks.jpg|주방 서쪽 벽 — 큰 벽난로
+I|Second floor bedroom Fairbanks.jpg|2층 침실
+I|Second floor workroom Fairbanks.jpg|2층 작업실
+I|INTERIOR, BEDROOM WITH WOOD CLOSET, SECOND FLOOR - Jonathan Fairbanks House, 511 East Street, Dedham, Norfolk County, MA HABS MASS,11-DED,1-28.tif|나무 벽장이 있는 2층 침실 (HABS)
+I|INTERIOR, EAST ELEVATION, BEDROOM, FIRST FLOOR - Jonathan Fairbanks House, 511 East Street, Dedham, Norfolk County, MA HABS MASS,11-DED,1-13.tif|1층 침실 (HABS)
+#kingscote
+P|Kingscote, Bellevue Avenue and Bowery Street, Newport, Newport County, RI HABS RI,3-NEWP,61- (sheet 2 of 6).tif|배치도와 대문 디테일 (HABS)
+P|Kingscote, Bellevue Avenue and Bowery Street, Newport, Newport County, RI HABS RI,3-NEWP,61- (sheet 3 of 6).tif|1층 평면도 (HABS 실측)
+P|Kingscote, Bellevue Avenue and Bowery Street, Newport, Newport County, RI HABS RI,3-NEWP,61- (sheet 4 of 6).tif|남측 정면 입면도 (HABS)
+I|DINING ROOM, LOOKING NORTHEAST - Kingscote, Bellevue Avenue and Bowery Street, Newport, Newport County, RI HABS RI,3-NEWP,61-11.tif|1881년 증축된 식당 (HABS)
+I|DINING ROOM, LOOKING WEST TOWARD FIREPLACE - Kingscote, Bellevue Avenue and Bowery Street, Newport, Newport County, RI HABS RI,3-NEWP,61-12.tif|식당 벽난로 쪽 (HABS)
+I|DOUBLE PARLORS, LOOKING NORTHWEST - Kingscote, Bellevue Avenue and Bowery Street, Newport, Newport County, RI HABS RI,3-NEWP,61-10.tif|이어진 두 응접실 (HABS)
+I|FRONT STAIRS, LOOKING NORTH FROM FRONT ENTRANCE - Kingscote, Bellevue Avenue and Bowery Street, Newport, Newport County, RI HABS RI,3-NEWP,61-9.tif|현관 계단 (HABS)
+I|VIEW IN SOUTHEAST SECOND-FLOOR BEDROOM - Kingscote, Bellevue Avenue and Bowery Street, Newport, Newport County, RI HABS RI,3-NEWP,61-14.tif|2층 남동쪽 침실 (HABS)
+I|Photocopy of circa 1839 watercolor by Richard Upjohn, Architect, in Avery Library, Columbia University, New York, New York PERSPECTIVE RENDERING FROM THE SOUTHWEST - Kingscote, HABS RI,3-NEWP,61-16.tif|건축가 업존의 1839년경 수채 투시도
+#standen
+P|'Exploring_Standen'_Plan_of_Standen_House_and_Gardens_-_geograph.org.uk_-_7247552.jpg|?
+I|Standen_Drawing_Room_2024-10-08.jpg|응접실(드로잉 룸): 모리스 상회 벽지와 직물
+I|Standen_House_Dining_Room.jpg|식당
+I|Standen_House_Music_Room.jpg|음악실
+I|Standen_House_Billiards_Room.jpg|당구실
+I|Larkspur_Bedroom_&_Dressing_Room_(1)_2024-10-08.jpg|'라크스퍼' 침실과 드레스룸
+I|Standen_House_kitchen_2024-10-08.jpg|주방
+#chiswick
+P|Floor_paln_of_Chiswick_House_with_additional_wings.jpg|주층 평면도: 중앙 팔각 돔 홀을 방들이 둘러싸는 빌라 (양옆은 후대 증축 날개)
+I|The_coffered_ceiling_in_the_Domed_Hall.jpg|중앙 팔각 돔 홀의 격자 천장
+I|View_of_Gallery_at_Chiswick_House.JPG|갤러리: 원형·팔각형 방이 이어지는 연속 공간
+I|View_of_Upper_Tribune_from_Portico.JPG|포르티코에서 본 위층 트리뷴(돔 홀)
+I|Possible_Jacobite_symbols_in_the_fireplaces_in_the_Red_Velvet_room_at_Chiswick_house.jpg|붉은 벨벳 방의 벽난로
+I|Tuscan_columns_in_Lower_Tribunal.jpg|아래층 트리뷴의 토스카나식 기둥
+I|Bedchamber_closet.jpg|침실 옆 작은 방(클로짓)
+#villa-barbaro
+P|Villa_Barbaro_Maser_pianta_Bertotti_Scamozzi_1781.jpg|평면도 (베르토티 스카모치, 1781): 중앙 본채와 양옆 농장 날개
+P|PiantaVillaBarbaro.png|팔라디오 『건축 4서』(1570)의 평면도
+P|Villa_Barbaro_Maser_sezione_Bertotti_Scamozzi_1781.jpg|단면도 (베르토티 스카모치, 1781)
+I|Sala_a_crociera_Kind.jpg|십자형 홀(Sala a crociera): 베로네세의 눈속임 프레스코
+I|Sala_dell'Olimpo_Madame.jpg|올림포스의 방(Sala dell'Olimpo)
+I|Sala_a_crociera_Hund.jpg|십자형 홀의 프레스코 디테일
+I|Sala_del_Cane_Hund.jpg|개의 방(Sala del Cane)
+I|Paolo_Veronese_-_Illusory_Door_-_WGA24887.jpg|그려진 문: 실제 문처럼 보이는 눈속임 벽화
+I|Paolo_Veronese_-_Sala_dell'Olimpo_-_WGA24894.jpg|올림포스의 방 천장화
+#nakagin
+P|Nakagin_floor_plan.svg|?
+P|Nakagin_capsule_arrangement_(typ2).svg|?
+I|Capsule_from_Nakagin_Capsule_Tower_Building_DSCN0161.jpg|?
+I|Capsule_from_Nakagin_Capsule_Tower_Building_DSCN0159.jpg|?
+I|Nakagin_Capsule_Tower_(51474240608).jpg|?
+I|Nakagin_Capsule_Tower_(51473145737).jpg|?
+I|Nakagin_Capsule_Tower_(51474207983).jpg|?
+I|Nakagin_Capsule_Tower_(51473197217).jpg|?
+I|Nakagin_Capsule_Tower_(51474190998).jpg|?
+I|Nakagin_Capsule_Tower_(51473997551).jpg|?
+I|Nakagin_Capsule_Tower_03.jpg|?

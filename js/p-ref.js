@@ -4,15 +4,23 @@ const SIZES = [["all", "전체 면적"], ["s", "20평 이하", 0, 66], ["m", "20
 const inSize = (j, z) => { if (z === "all") return true; const s = SIZES.find(x => x[0] === z); return j.area && j.area >= s[2] && j.area < s[3]; };
 const mapUrl = q => `https://www.google.com/maps/search/?api=1&query=${enc(q)}`;
 
-P.ref = (t = "all", z = "all") => {
+const ERAS = [["all", "전체 시대"], ["classic", "클래식·타임리스"], ["recent", "최근 트렌드"]];
+P.ref = (t = "all", z = "all", e = "all") => {
   if (!PROJECTS_.length) return head("References", "레퍼런스", "") + empty("plan", "레퍼런스를 준비하고 있어요", "");
   const types = [...new Set(PROJECTS_.map(j => j.type).filter(Boolean))];
-  const byT = PROJECTS_.filter(j => t === "all" || j.type === t), arr = byT.filter(j => inSize(j, z));
+  const byE = PROJECTS_.filter(j => e === "all" || j.era === e);
+  const byT = byE.filter(j => t === "all" || j.type === t), arr = byT.filter(j => inSize(j, z));
   return head("Plans & Interiors", "레퍼런스", `실제 도면과, 그 도면으로 지어진 실내 사진을 나란히 봅니다. 면적·위치·설계자·쓰인 가구까지 ${PROJECTS_.length}개 집을 정리했어요. 평면을 먼저 읽고 사진으로 확인하는 연습을 해보세요.`) +
-    chips([["all", "전체", PROJECTS_.length], ...types.map(x => [x, x, PROJECTS_.filter(j => j.type === x).length])], t, v => `#/ref/${enc(v)}/${z}`, "rail") +
-    chips(SIZES.map(([v, n]) => [v, n, byT.filter(j => inSize(j, v)).length]), z, v => `#/ref/${enc(t)}/${v}`) +
-    (arr.length ? `<div class="jgrid">${arr.map(jcard).join("")}</div>` : empty("plan", "조건에 맞는 집이 없어요", "면적이 공개되지 않은 집은 ‘전체 면적’에서만 보여요."));
+    (PROJECTS_.some(j => j.era) ? chips(ERAS.map(([v, n]) => [v, n, v === "all" ? PROJECTS_.length : PROJECTS_.filter(j => j.era === v).length]), e, v => `#/ref/${enc(t)}/${z}/${v}`) : "") +
+    chips([["all", "전체", byE.length], ...types.map(x => [x, x, byE.filter(j => j.type === x).length])], t, v => `#/ref/${enc(v)}/${z}/${e}`, "rail") +
+    chips(SIZES.map(([v, n]) => [v, n, byT.filter(j => inSize(j, v)).length]), z, v => `#/ref/${enc(t)}/${v}/${e}`) +
+    (arr.length ? `<div class="jgrid">${arr.map(jcard).join("")}</div>` : empty("plan", "조건에 맞는 집이 없어요", "면적이 공개되지 않은 집은 ‘전체 면적’에서만 보여요.")) +
+    sitesBlock();
 };
+// 레퍼런스 사이트: where to research, look up products and buy (js/data-sites.js)
+const sitesBlock = () => (window.SITES || []).length ? `<section class="sites" id="sites">${sh("레퍼런스 사이트")}
+  <p class="muted">프로젝트를 찾고, 제품 사양을 확인하고, 실제로 사는 곳까지. 현업에서 자주 쓰는 사이트를 모았어요.</p>
+  ${SITES.map(([g, d, xs]) => `<div class="site-group"><h3>${esc(g)}<span>${esc(d)}</span></h3><ul>${xs.map(([n, u, t, c]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}${c ? ` ${flags([c])}` : ""}</b><span>${esc(t)}</span>${ico("out", 15)}</a></li>`).join("")}</ul></div>`).join("")}</section>` : "";
 
 P.project = id => {
   const i = PROJECTS_.findIndex(j => j.id === id), j = PROJECTS_[i]; if (!j) return P.ref();
@@ -28,6 +36,7 @@ P.project = id => {
       ${plans.map((p, k) => `<div class="stage" data-planpane="${k}" ${k ? "hidden" : ""}><button data-plan data-full="${esc(src(p[0], 1280))}" data-file="${esc(fileOf(p[0]))}" data-desc="${esc(p[1] || "평면도")}" data-cap="${esc(j.n)}" aria-label="도면 크게 보기"><img src="${esc(src(p[0], 960))}" alt="${esc(j.n + " " + (p[1] || "도면"))}" loading="lazy" onerror="imgRetry(this)"></button>
         <div class="pcap" style="width:100%"><span>${esc(p[1] || "")}</span><a href="https://commons.wikimedia.org/wiki/File:${enc(fileOf(p[0]))}" target="_blank" rel="noopener">출처 · Wikimedia Commons</a></div></div>`).join("")}
     </div><p class="muted small" style="margin-top:10px">도면을 누르면 크게 볼 수 있어요.</p>`],
+    !plans.length && j.planUrl && ["도면", `<p>이 집의 도면은 저작권 때문에 여기에 싣지 않고, 공식 발표 페이지로 연결해요.</p><a class="btn line" href="${esc(j.planUrl)}" target="_blank" rel="noopener">도면 보기 ${ico("out", 15)}</a>`],
     (j.pts || []).length && ["평면 읽기", `<ol class="points">${j.pts.map(x => `<li><span>${esc(x)}</span></li>`).join("")}</ol>`],
     (j.img || []).length && ["실내 · 외관 사진", gallery(j.img.map(([p, c]) => [p, j.n, c]), "", 12)],
     (j.prod || []).length && ["이 집의 가구 · 제품", `${list(j.prod.map(esc))}${prods.length ? `<div class="hscroll" style="margin-top:18px">${prods.map(pcard).join("")}</div>` : ""}`],

@@ -1,6 +1,7 @@
 [
  {
   "id": "farnsworth",
+  "era": "classic",
   "n": "판즈워스 하우스",
   "en": "Farnsworth House",
   "d": "Ludwig Mies van der Rohe",
@@ -10,6 +11,8 @@
   "lat": 41.635,
   "lng": -88.5357,
   "type": "단독주택(주말주택)",
+  "area": 143,
+  "an": "실내 16.8 × 8.5 m 기준 계산, Wikipedia(EN)",
   "st": [
    "minimal",
    "mcm"
@@ -73,6 +76,7 @@
  },
  {
   "id": "fallingwater",
+  "era": "classic",
   "n": "낙수장",
   "en": "Fallingwater",
   "d": "Frank Lloyd Wright",
@@ -82,6 +86,8 @@
   "lat": 39.90626,
   "lng": -79.46783,
   "type": "단독주택(별장)",
+  "area": 495,
+  "an": "실내 연면적 5,330 sq ft, Wikipedia(EN)",
   "st": [
    "organic"
   ],
@@ -137,6 +143,7 @@
  },
  {
   "id": "eames-house",
+  "era": "classic",
   "n": "임스 하우스 (케이스 스터디 하우스 No. 8)",
   "en": "Eames House (Case Study House No. 8)",
   "d": "Charles Eames, Ray Eames",
@@ -146,6 +153,8 @@
   "lat": 34.02972,
   "lng": -118.51944,
   "type": "단독주택 + 작업실",
+  "area": 140,
+  "an": "주거동 1,500 sq ft (스튜디오동 93㎡ 별도), Wikipedia(EN)",
   "st": [
    "mcm"
   ],
@@ -198,6 +207,7 @@
  },
  {
   "id": "schroder",
+  "era": "classic",
   "n": "리트펠트 슈뢰더 하우스",
   "en": "Rietveld Schröder House",
   "d": "Gerrit Rietveld, Truus Schröder-Schräder",
@@ -258,6 +268,7 @@
  },
  {
   "id": "robie",
+  "era": "classic",
   "n": "로비 하우스",
   "en": "Frederick C. Robie House",
   "d": "Frank Lloyd Wright",
@@ -267,6 +278,8 @@
   "lat": 41.78983,
   "lng": -87.59592,
   "type": "단독주택",
+  "area": 842,
+  "an": "연면적 9,065 sq ft, Wikipedia(EN)",
   "st": [
    "arts"
   ],
@@ -330,6 +343,7 @@
  },
  {
   "id": "hill-house",
+  "era": "classic",
   "n": "힐 하우스",
   "en": "The Hill House",
   "d": "Charles Rennie Mackintosh, Margaret Macdonald",
@@ -392,6 +406,7 @@
  },
  {
   "id": "katsura",
+  "era": "classic",
   "n": "가쓰라 이궁",
   "en": "Katsura Imperial Villa",
   "d": "하치조노미야 도시히토·도시타다 친왕 (건축가 미상)",
@@ -460,6 +475,7 @@
  },
  {
   "id": "casa-barragan",
+  "era": "classic",
   "n": "루이스 바라간 주택과 스튜디오",
   "en": "Luis Barragán House and Studio",
   "d": "Luis Barragán",
@@ -469,6 +485,8 @@
   "lat": 19.41083,
   "lng": -99.19222,
   "type": "단독주택 + 작업실",
+  "area": 1161,
+  "an": "건축 연면적(2개 층·옥상 테라스 포함), Wikipedia(EN)",
   "st": [
    "minimal",
    "medit"
@@ -520,6 +538,7 @@
  },
  {
   "id": "soane",
+  "era": "classic",
   "n": "존 소안 경의 집 (소안 박물관)",
   "en": "Sir John Soane's Museum",
   "d": "Sir John Soane",
@@ -584,6 +603,7 @@
  },
  {
   "id": "lovell-beach",
+  "era": "classic",
   "n": "러벨 비치 하우스",
   "en": "Lovell Beach House",
   "d": "Rudolph Schindler",
@@ -651,5 +671,600 @@
   ],
   "visit": "개인 소유 주택으로 내부 비공개",
   "wiki": "Lovell Beach House"
+ },
+ {
+  "id": "villa-mairea",
+  "era": "classic",
+  "n": "빌라 마이레아",
+  "en": "Villa Mairea",
+  "d": "Alvar Aalto, Aino Aalto",
+  "y": "1937–1939",
+  "loc": "Noormarkku, 핀란드",
+  "cc": "FI",
+  "lat": 61.5975,
+  "lng": 21.87444,
+  "type": "단독주택",
+  "st": [
+   "scandi",
+   "organic"
+  ],
+  "ar": "regional",
+  "t": "목재 기업가 해리 굴릭센과 아내 마이레 굴릭센(가구 회사 아르텍 공동 창립자)을 위해 지은 저택이다. 하얀 모더니즘 매스에 나무 기둥, 등나무로 감은 철 기둥, 잔디 지붕의 사우나를 섞어 '숲 속의 모더니즘'을 보여 준다. 알토는 이 집을 실험실처럼 써서 이후 작업의 재료·디테일을 시험했다.",
+  "pts": [
+   "L자형 건물이 수영장·사우나가 있는 중정을 감싸는 배치 — 숲을 향해 열린 '안마당'",
+   "1층 거실은 기둥 몇 개만 있는 큰 하나의 공간: 서재·음악실·응접 영역을 가구와 단 차이로 구분",
+   "계단 주변에 세운 나무 기둥 다발이 실내에 '숲'을 끌어들인다",
+   "주방·하인 공간은 별도 날개로 분리, 식당이 그 사이를 잇는다",
+   "천장 전체를 나무 루버로 마감해 넓은 공간에 따뜻한 스케일감을 준다"
+  ],
+  "prod": [
+   "아르텍(Artek) 가구 — Alvar & Aino Aalto"
+  ],
+  "plan": [
+   [
+    "0/05/Esquemas_espacios_Interiores.jpg",
+    "1층 평면 조닝 다이어그램: 거실(파랑)·식당/주방(분홍), 위쪽이 수영장 있는 중정"
+   ]
+  ],
+  "img": [
+   [
+    "0/0e/Villa_Mairea_living_room.jpg",
+    "거실: 라탄 라운지 체어와 종이 펜던트"
+   ],
+   [
+    "5/5d/Villa_Mairea_interior.jpg",
+    "거실 벽난로 코너"
+   ],
+   [
+    "4/47/Mairea_bookshelves.jpg",
+    "서재 공간의 책장"
+   ],
+   [
+    "b/b5/Villa_Mairea_bookshelves.jpg",
+    "서재 공간의 책장과 창"
+   ]
+  ],
+  "visit": "마이레아 재단이 관리, 사전 예약 가이드 투어로 관람",
+  "wiki": "Villa Mairea"
+ },
+ {
+  "id": "darwin-martin",
+  "era": "classic",
+  "n": "다윈 D. 마틴 하우스",
+  "en": "Darwin D. Martin House",
+  "d": "Frank Lloyd Wright",
+  "y": "1903–1905",
+  "loc": "Buffalo, 뉴욕, 미국",
+  "cc": "US",
+  "lat": 42.93615,
+  "lng": -78.84813,
+  "type": "단독주택(주택 단지)",
+  "st": [
+   "arts"
+  ],
+  "t": "라킨 비누회사 임원 다윈 마틴을 위해 지은 프레리 스타일 주택 단지로, 본채·퍼걸러·온실·마차고·바턴 하우스(누이의 집)가 하나의 축으로 묶여 있다. 라이트는 가구·조명·아트 글라스 창 수백 장까지 직접 디자인했고, 그 가운데 반원형 등받이의 '배럴 체어'가 이 집을 위해 처음 만들어졌다. 오랫동안 훼손되었다가 복원되어 박물관으로 공개되고 있다.",
+  "pts": [
+   "십자형(cruciform) 평면: 벽난로를 중심으로 거실·식당·서재가 사방으로 뻗는다",
+   "거실-식당-서재가 벽 대신 벽돌 기둥 묶음과 낮은 선반으로 느슨하게 나뉜 오픈 플랜",
+   "긴 퍼걸러가 본채에서 온실까지 이어지는 축선 — 실내 동선이 정원으로 연장",
+   "2층은 침실을 모서리에 배치해 각 방이 두 방향 창을 갖는다",
+   "벽난로·붙박이 소파·책장이 하나의 '가구 벽'으로 통합"
+  ],
+  "prod": [
+   "배럴 체어 — Frank Lloyd Wright (이 집을 위해 1904년 디자인)",
+   "아트 글라스 창 '생명의 나무' — Frank Lloyd Wright"
+  ],
+  "plan": [
+   [
+    "3/30/D._D._Martin_House_EG.png",
+    "1층 평면도 (HABS 실측 기반)"
+   ],
+   [
+    "9/9c/D._D._Martin_House_OG.png",
+    "2층 평면도: 침실층"
+   ]
+  ],
+  "img": [
+   [
+    "1/12/Darwin_D._Martin_House_Living_Room_N.jpg",
+    "거실: 붙박이 소파와 배럴 체어 (초기 사진)"
+   ],
+   [
+    "a/a8/Darwin_D._Martin_House_Reception_Room_%26_Dining_Room_HABS_NY%2C15-BUF%2C5-13.jpg",
+    "응접실과 식당 (HABS)"
+   ],
+   [
+    "2/25/Historic_American_Buildings_Survey%2C_Plate_-_51%2C_%27Wohnhaus_Martin%2C_Buffalo%2C_N._Y._Gesellschaftszimmer_und_Speisezimmer%27_in_Frank_Lloyd_Wright_Ausgefuhrte_Bauten_%28Berlin-_Ernst_HABS_NY%2C15-BUF%2C5-13.tif",
+    "응접실과 식당 (1910년 바스무트 작품집)"
+   ],
+   [
+    "4/46/Historic_American_Buildings_Survey%2C_Plate_-_53%2C_%27Wohnhaus_Martin%2C_Buffalo%2C_N._Y._Wohnzimmer_mit_Heizkorper_und_Beleuchtung%27_in_Frank_Lloyd_Wright_Ausgefuhrte_Bauten_%28Berlin-_Ernst_HABS_NY%2C15-BUF%2C5-11.tif",
+    "거실과 라디에이터 디테일 (1910년 바스무트 작품집)"
+   ],
+   [
+    "3/30/Historic_American_Buildings_Survey%2C_Plate_-_50%2C_%27Wohnhaus_Martin%2C_Buffalo%2C_N._Y._Kamin_in_Wohnzimmer%27_in_Frank_Lloyd_Wright_Ausgefuhrte_Bauten_%28Berlin-_Ernst_Wasmuth_A._G.%2C_1911%29%2C_HABS_NY%2C15-BUF%2C5-10.tif",
+    "거실 벽난로 (1910년 바스무트 작품집)"
+   ],
+   [
+    "4/4e/Frank_Lloyd_Wright_-_Buffalo%2C_NY_-_Darwin_D._Martin_House_%28A%29.jpg",
+    "외관"
+   ],
+   [
+    "0/0a/Darwin_Martin_House_entrance_and_front_of_house_with_tour_group.jpg",
+    "정면 입구"
+   ]
+  ],
+  "visit": "Martin House 재단이 박물관으로 운영, 가이드 투어",
+  "wiki": "Darwin D. Martin House"
+ },
+ {
+  "id": "glessner",
+  "era": "classic",
+  "n": "글레스너 하우스",
+  "en": "John J. Glessner House",
+  "d": "Henry Hobson Richardson",
+  "y": "1885–1887",
+  "loc": "Chicago, 일리노이, 미국",
+  "cc": "US",
+  "lat": 41.85761,
+  "lng": -87.62105,
+  "type": "단독주택(도시 저택)",
+  "st": [
+   "arts"
+  ],
+  "ar": "hist",
+  "t": "농기계 회사 임원 존 글레스너 가족을 위해 지은 시카고 프레리 애비뉴의 도시 저택이다. 거리 쪽은 거친 화강암 벽으로 요새처럼 닫고, 안쪽 남향 중정을 향해 방들을 L자로 열어 소란한 도시 속에서 사생활과 햇빛을 동시에 얻었다. 실내는 모리스 상회의 벽지·직물과 영국 아츠 앤 크래프츠 가구로 꾸며져, 미국 주택 인테리어에 이 운동을 들여온 사례로 꼽힌다.",
+  "pts": [
+   "거리 쪽 벽에는 작은 창만, 큰 창은 모두 중정 쪽 — '안으로 열린' 도시 주택의 원형",
+   "L자 평면의 꺾인 부분에 중앙 홀과 계단을 두어 동선의 허브로 사용",
+   "주인 공간(거리·중정 사이)과 서비스 동(주방·하인 공간)을 한쪽 날개로 분리",
+   "복도를 중정 쪽이 아닌 북쪽 벽을 따라 배치해 방들이 모두 남향을 얻는다",
+   "방마다 벽난로를 두어 각 실이 독립된 '거실'처럼 쓰인다"
+  ],
+  "prod": [
+   "모리스 상회(Morris & Co.) 벽지·직물 — William Morris 외",
+   "오크 가구 — Isaac E. Scott"
+  ],
+  "plan": [
+   [
+    "2/2a/GlessnerFloorPlan.gif",
+    "1층 평면도 (HABS): 거리 쪽은 닫고 남쪽 중정을 향해 방들을 L자로 배열"
+   ]
+  ],
+  "img": [
+   [
+    "0/0e/Main_Hall%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL_-_54202570736.jpg",
+    "중앙 홀"
+   ],
+   [
+    "8/89/Fireplace%2C_Parlor%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL_-_54202987920.jpg",
+    "응접실(파러) 벽난로"
+   ],
+   [
+    "d/d3/Dining_Room%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL.jpg",
+    "식당"
+   ],
+   [
+    "9/9b/Historic_American_Buildings_Survey_Photocopy_c._1923_from_J._J._Glessner_The_Story_of_a_House_LIBRARY-_WEST_AND_NORTH_SIDES_-_John_J._Glessner_House%2C_1800_South_Prairie_Avenue%2C_HABS_ILL%2C16-CHIG%2C17-8.tif",
+    "서재 (1923년경 사진, HABS)"
+   ],
+   [
+    "d/d2/Stairway%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL_-_54202763279.jpg",
+    "계단"
+   ],
+   [
+    "2/22/Kitchen%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL_-_54202976295.jpg",
+    "주방"
+   ],
+   [
+    "a/ac/Courtyard_Guest_Bedroom%2C_Glessner_House%2C_Prairie_Avenue_and_18th_Street%2C_Near_South_Side%2C_Chicago%2C_IL.jpg",
+    "중정 쪽 손님 침실"
+   ],
+   [
+    "9/9a/Historic_American_Buildings_Survey_Photocopy_c._1923_from_J._J._Glessner%2C_The_Story_of_a_House_INTERIOR_COURT_-_John_J._Glessner_House%2C_1800_South_Prairie_Avenue%2C_Chicago%2C_Cook_HABS_ILL%2C16-CHIG%2C17-5.tif",
+    "남향 중정 (1923년경 사진, HABS)"
+   ]
+  ],
+  "visit": "글레스너 하우스 박물관으로 운영, 가이드 투어",
+  "wiki": "Glessner House"
+ },
+ {
+  "id": "monticello",
+  "era": "classic",
+  "n": "몬티첼로",
+  "en": "Monticello",
+  "d": "Thomas Jefferson",
+  "y": "1769–1809",
+  "loc": "Charlottesville, 버지니아, 미국",
+  "cc": "US",
+  "lat": 38.01031,
+  "lng": -78.45233,
+  "type": "단독주택(농장 저택)",
+  "st": [
+   "neoclass"
+  ],
+  "ar": "neo",
+  "t": "미국 3대 대통령 토머스 제퍼슨이 스스로 설계하고 40년 가까이 고쳐 지은 자택이다. 팔라디오의 빌라를 본떠 돔과 포르티코를 얹었고, 겉으로는 1층처럼 보이지만 실제로는 여러 층을 낮게 숨겨 넣었다. 회전식 선반 문, 양쪽에서 쓰는 벽감 침대 같은 제퍼슨식 실용 장치가 곳곳에 있으며, 대농장에서 일한 노예 노동의 역사도 함께 전시된다. 1987년 유네스코 세계유산에 등재되었다.",
+  "pts": [
+   "중앙 축: 현관 홀 → 응접실(팔각 돌출부)로 이어지는 대칭 평면",
+   "팔각형 방들을 써서 모서리를 깎아 창을 여러 방향으로 냄",
+   "계단을 좁게 만들어 벽 속에 숨김 — 큰 계단 홀 대신 방 면적 확보",
+   "주인 침실의 벽감 침대가 침실과 서재 사이 칸막이 역할",
+   "서비스 공간(주방·저장고)은 언덕 아래 지하 통로로 분리"
+  ],
+  "prod": [],
+  "plan": [
+   [
+    "a/a8/Monticello%2C_State_Route_53_vicinity%2C_Charlottesville%2C_Charlottesville%2C_VA_HABS_VA%2C2-CHAR.V%2C1-_%28sheet_4_of_32%29.tif",
+    "평면도 (HABS 실측)"
+   ],
+   [
+    "3/3f/Monticello%2C_State_Route_53_vicinity%2C_Charlottesville%2C_Charlottesville%2C_VA_HABS_VA%2C2-CHAR.V%2C1-_%28sheet_5_of_32%29.tif",
+    "상층 평면도 (HABS 실측)"
+   ]
+  ],
+  "img": [
+   [
+    "6/60/INTERIOR%2C_ENTRANCE_HALL%2C_LOOKING_EAST_-_Monticello%2C_State_Route_53_vicinity%2C_Charlottesville%2C_Charlottesville%2C_VA_HABS_VA%2C2-CHAR.V%2C1-28.tif",
+    "현관 홀 (HABS)"
+   ],
+   [
+    "3/3e/INTERIOR%2C_DOME_ROOM_-_Monticello%2C_State_Route_53_vicinity%2C_Charlottesville%2C_Charlottesville%2C_VA_HABS_VA%2C2-CHAR.V%2C1-38.tif",
+    "돔 룸 (HABS)"
+   ],
+   [
+    "3/39/Charlottesville_-_The_dining_room_at_Monticello.jpg",
+    "식당"
+   ],
+   [
+    "8/8e/Monticello_-_Jefferson%27s_study.jpg",
+    "제퍼슨의 서재"
+   ],
+   [
+    "d/db/INTERIOR%2C_MASTER_BEDROOM%2C_LOOKING_SOUTHWEST_-_Monticello%2C_State_Route_53_vicinity%2C_Charlottesville%2C_Charlottesville%2C_VA_HABS_VA%2C2-CHAR.V%2C1-35.tif",
+    "주인 침실: 벽감 침대 (HABS)"
+   ],
+   [
+    "c/cd/INTERIOR%2C_SOUTH_STAIRCASE_-_Monticello%2C_State_Route_53_vicinity%2C_Charlottesville%2C_Charlottesville%2C_VA_HABS_VA%2C2-CHAR.V%2C1-37.tif",
+    "남쪽 계단: 폭이 좁은 숨은 계단 (HABS)"
+   ],
+   [
+    "1/19/Oculus_in_the_Octagon_Room%2C_Monticello.jpg",
+    "팔각실 천장의 원형 창"
+   ]
+  ],
+  "visit": "토머스 제퍼슨 재단이 박물관으로 운영, 가이드 투어",
+  "wiki": "Monticello"
+ },
+ {
+  "id": "mark-twain",
+  "era": "classic",
+  "n": "마크 트웨인 하우스",
+  "en": "Mark Twain House",
+  "d": "Edward Tuckerman Potter; 실내: Louis C. Tiffany & Associated Artists",
+  "y": "1873–1874 (실내 1881)",
+  "loc": "Hartford, 코네티컷, 미국",
+  "cc": "US",
+  "lat": 41.76708,
+  "lng": -72.70138,
+  "type": "단독주택(대저택)",
+  "st": [
+   "maxi"
+  ],
+  "ar": "hist",
+  "t": "작가 마크 트웨인이 가족과 17년간 살며 『톰 소여의 모험』, 『허클베리 핀의 모험』을 쓴 집이다. 붉은 벽돌에 문양을 넣은 빅토리아 고딕 양식 외관이 특징이고, 1881년 루이스 컴퍼트 티파니의 회사 'Associated Artists'가 현관 홀과 응접실 등을 스텐실·문양으로 화려하게 꾸몄다. 3층 당구실은 트웨인의 집필실로 쓰였다.",
+  "pts": [
+   "현관 홀을 중심으로 응접실·식당·서재가 둘러싸는 빅토리아 시대 전형적 평면",
+   "서재 끝에 유리 온실을 붙여 실내에 정원을 끌어들였다",
+   "서재 벽난로 위에 창을 내 불과 바깥 풍경을 함께 보게 한 장치",
+   "3층 당구실을 작업실로: 가족 공간과 떨어진 '꼭대기 서재'",
+   "하인 동(주방·하인 방)을 별도 날개로 분리"
+  ],
+  "prod": [
+   "현관 홀·응접실 장식 — Louis C. Tiffany & Associated Artists"
+  ],
+  "plan": [
+   [
+    "3/38/Mark_Twain_House_-_HABS_drawing_00003a.jpg",
+    "1층 평면도 (HABS 실측)"
+   ],
+   [
+    "d/d2/Mark_Twain_House_-_HABS_drawing_00004a.jpg",
+    "2층 평면도"
+   ],
+   [
+    "c/cb/Mark_Twain_House_-_HABS_drawing_00005a.jpg",
+    "3층 평면도: 당구실(집필실)"
+   ]
+  ],
+  "img": [
+   [
+    "9/97/INTERIOR%2C_FIRST_FLOOR%2C_LIBRARY%2C_EAST_WALL_WITH_FIREPLACE_AND_MANTLE%2C_WITH_SCALE_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_Farmington_HABS_CONN%2C2-HARF%2C16-62.tif",
+    "1층 서재 벽난로 (HABS)"
+   ],
+   [
+    "e/eb/INTERIOR%2C_FIRST_FLOOR%2C_DINING_ROOM%2C_GENERAL_VIEW_FROM_THE_SOUTH_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_Farmington_Avenue%29%2C_Hartford%2C_HABS_CONN%2C2-HARF%2C16-55.tif",
+    "1층 식당 (HABS)"
+   ],
+   [
+    "c/c8/INTERIOR%2C_FIRST_FLOOR%2C_ENTRANCE_HALL%2C_FIREPLACE_ON_NORTH_WALL_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_Farmington_Avenue%29%2C_Hartford%2C_HABS_CONN%2C2-HARF%2C16-45.tif",
+    "현관 홀 벽난로 (HABS)"
+   ],
+   [
+    "8/88/INTERIOR%2C_SECOND_FLOOR%2C_STAIR_HALL%2C_GENERAL_VIEW_FROM_THE_NORTH_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_Farmington_Avenue%29%2C_Hartford%2C_HABS_CONN%2C2-HARF%2C16-75.tif",
+    "2층 계단홀 (HABS)"
+   ],
+   [
+    "f/fb/INTERIOR%2C_THIRD_FLOOR%2C_BILLIARD_ROOM%2C_GENERAL_VIEW_TO_THE_SOUTH_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_Farmington_Avenue%29%2C_Hartford%2C_HABS_CONN%2C2-HARF%2C16-89.tif",
+    "3층 당구실: 트웨인의 집필실 (HABS)"
+   ],
+   [
+    "0/00/INTERIOR%2C_FIRST_FLOOR%2C_OBSERVATORY%2C_VIEW_FROM_THE_LIBRARY_TO_THE_SOUTH_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_Farmington_Avenue%29%2C_HABS_CONN%2C2-HARF%2C16-67.tif",
+    "서재에서 본 온실 (HABS)"
+   ],
+   [
+    "9/9f/INTERIOR%2C_FIRST_FLOOR%2C_MAHOGANY_GUEST_ROOM%2C_GENERAL_VIEW_TO_THE_NORTH_-_Mark_Twain_House%2C_351_Farmington_Avenue_%28corrected_from_original_address_of_531_Farmington_Avenue%29%2C_HABS_CONN%2C2-HARF%2C16-69.tif",
+    "1층 마호가니 손님방 (HABS)"
+   ]
+  ],
+  "visit": "마크 트웨인 하우스 & 뮤지엄으로 운영, 가이드 투어",
+  "wiki": "Mark Twain House"
+ },
+ {
+  "id": "fairbanks",
+  "era": "classic",
+  "n": "페어뱅크스 하우스",
+  "en": "Fairbanks House",
+  "d": "Jonathan Fairbanks (건축주·시공)",
+  "y": "1637–1641년경 (이후 증축)",
+  "loc": "Dedham, 매사추세츠, 미국",
+  "cc": "US",
+  "lat": 42.24333,
+  "lng": -71.16778,
+  "type": "단독주택(초기 식민지 목조 주택)",
+  "st": [
+   "country",
+   "farm"
+  ],
+  "t": "북미에 남아 있는 가장 오래된 목조 주택으로, 나이테 연대 측정으로 1637–1641년경 지어진 것이 확인되었다. 영국 이주민 조너선 페어뱅크스 가족이 지었고, 이후 8대에 걸쳐 같은 가문이 살며 양쪽으로 방을 덧붙여 나갔다. 굵은 목구조와 낮은 천장, 거대한 굴뚝 하나가 집 전체를 데우는 소박한 평면은 '작은 집'의 원형을 보여 준다.",
+  "pts": [
+   "중앙의 거대한 굴뚝 하나에 주방·거실 벽난로를 모아 집 전체를 난방",
+   "굴뚝 앞 좁은 현관에서 좌우로 방이 갈라지는 '센터 침니' 평면",
+   "필요할 때마다 옆으로 방을 덧붙인 증축의 흔적이 평면에 그대로 남아 있다",
+   "낮은 천장과 작은 창 — 난방 효율을 위한 치수",
+   "2층은 다락에 가까운 침실·작업 공간"
+  ],
+  "prod": [],
+  "plan": [
+   [
+    "1/13/Fairbanks_House%2C_Dedham_-_Floor_plan.png",
+    "1층 평면도 (19세기 말 스케치): 중앙 굴뚝 양옆의 방이 가장 오래된 부분"
+   ]
+  ],
+  "img": [
+   [
+    "f/f3/First_floor_parlor_west_elevation_Fairbanks.jpg",
+    "1층 응접실(파러)"
+   ],
+   [
+    "2/27/Kitchen_west_wall_Fairbanks.jpg",
+    "주방 서쪽 벽 — 큰 벽난로"
+   ],
+   [
+    "7/7f/Second_floor_bedroom_Fairbanks.jpg",
+    "2층 침실"
+   ],
+   [
+    "e/e4/Second_floor_workroom_Fairbanks.jpg",
+    "2층 작업실"
+   ],
+   [
+    "6/64/INTERIOR%2C_BEDROOM_WITH_WOOD_CLOSET%2C_SECOND_FLOOR_-_Jonathan_Fairbanks_House%2C_511_East_Street%2C_Dedham%2C_Norfolk_County%2C_MA_HABS_MASS%2C11-DED%2C1-28.tif",
+    "나무 벽장이 있는 2층 침실 (HABS)"
+   ],
+   [
+    "8/86/INTERIOR%2C_EAST_ELEVATION%2C_BEDROOM%2C_FIRST_FLOOR_-_Jonathan_Fairbanks_House%2C_511_East_Street%2C_Dedham%2C_Norfolk_County%2C_MA_HABS_MASS%2C11-DED%2C1-13.tif",
+    "1층 침실 (HABS)"
+   ]
+  ],
+  "visit": "Fairbanks House 재단이 박물관으로 운영 (5–10월 가이드 투어)",
+  "wiki": "Fairbanks House (Dedham, Massachusetts)"
+ },
+ {
+  "id": "kingscote",
+  "era": "classic",
+  "n": "킹스코트",
+  "en": "Kingscote",
+  "d": "Richard Upjohn; 식당 증축: McKim, Mead & White",
+  "y": "1839–1841 (증축 1881)",
+  "loc": "Newport, 로드아일랜드, 미국",
+  "cc": "US",
+  "type": "단독주택(여름 별장)",
+  "st": [
+   "maxi"
+  ],
+  "ar": "hist",
+  "t": "뉴포트 최초의 여름 별장 가운데 하나로, 리처드 업존이 고딕 리바이벌 양식 '코티지'로 설계했다. 1881년 맥킴, 미드 앤 화이트가 증축한 식당은 코르크 천장, 티파니 유리 벽돌, 나무 격자 벽으로 꾸며져 미국 셍글 스타일 실내의 초기 걸작으로 꼽힌다. 서로 다른 시대의 공간이 한 평면에 이어 붙은 점이 흥미롭다.",
+  "pts": [
+   "1839년 본채와 1881년 증축부가 한 평면에 공존 — 증축이 어떻게 기존 동선에 붙는지 읽어 보기",
+   "두 개의 응접실을 문으로 터서 쓰는 '더블 파러' 구성",
+   "현관 홀과 계단을 집 중앙에 두어 방들로 갈라지는 동선",
+   "증축 식당은 벽난로를 축으로 한 대칭 공간",
+   "픽처레스크한 비대칭 외관과 달리 실내는 방마다 대칭을 지킨다"
+  ],
+  "prod": [
+   "식당 벽면의 티파니 유리 벽돌 — Louis Comfort Tiffany"
+  ],
+  "plan": [
+   [
+    "1/19/Kingscote%2C_Bellevue_Avenue_and_Bowery_Street%2C_Newport%2C_Newport_County%2C_RI_HABS_RI%2C3-NEWP%2C61-_%28sheet_2_of_6%29.tif",
+    "배치도와 대문 디테일 (HABS)"
+   ],
+   [
+    "2/2f/Kingscote%2C_Bellevue_Avenue_and_Bowery_Street%2C_Newport%2C_Newport_County%2C_RI_HABS_RI%2C3-NEWP%2C61-_%28sheet_3_of_6%29.tif",
+    "1층 평면도 (HABS 실측)"
+   ],
+   [
+    "0/04/Kingscote%2C_Bellevue_Avenue_and_Bowery_Street%2C_Newport%2C_Newport_County%2C_RI_HABS_RI%2C3-NEWP%2C61-_%28sheet_4_of_6%29.tif",
+    "남측 정면 입면도 (HABS)"
+   ]
+  ],
+  "img": [
+   [
+    "3/30/DINING_ROOM%2C_LOOKING_NORTHEAST_-_Kingscote%2C_Bellevue_Avenue_and_Bowery_Street%2C_Newport%2C_Newport_County%2C_RI_HABS_RI%2C3-NEWP%2C61-11.tif",
+    "1881년 증축된 식당 (HABS)"
+   ],
+   [
+    "3/35/DINING_ROOM%2C_LOOKING_WEST_TOWARD_FIREPLACE_-_Kingscote%2C_Bellevue_Avenue_and_Bowery_Street%2C_Newport%2C_Newport_County%2C_RI_HABS_RI%2C3-NEWP%2C61-12.tif",
+    "식당 벽난로 쪽 (HABS)"
+   ],
+   [
+    "b/b9/DOUBLE_PARLORS%2C_LOOKING_NORTHWEST_-_Kingscote%2C_Bellevue_Avenue_and_Bowery_Street%2C_Newport%2C_Newport_County%2C_RI_HABS_RI%2C3-NEWP%2C61-10.tif",
+    "이어진 두 응접실 (HABS)"
+   ],
+   [
+    "7/7e/FRONT_STAIRS%2C_LOOKING_NORTH_FROM_FRONT_ENTRANCE_-_Kingscote%2C_Bellevue_Avenue_and_Bowery_Street%2C_Newport%2C_Newport_County%2C_RI_HABS_RI%2C3-NEWP%2C61-9.tif",
+    "현관 계단 (HABS)"
+   ],
+   [
+    "6/64/VIEW_IN_SOUTHEAST_SECOND-FLOOR_BEDROOM_-_Kingscote%2C_Bellevue_Avenue_and_Bowery_Street%2C_Newport%2C_Newport_County%2C_RI_HABS_RI%2C3-NEWP%2C61-14.tif",
+    "2층 남동쪽 침실 (HABS)"
+   ],
+   [
+    "4/44/Photocopy_of_circa_1839_watercolor_by_Richard_Upjohn%2C_Architect%2C_in_Avery_Library%2C_Columbia_University%2C_New_York%2C_New_York_PERSPECTIVE_RENDERING_FROM_THE_SOUTHWEST_-_Kingscote%2C_HABS_RI%2C3-NEWP%2C61-16.tif",
+    "건축가 업존의 1839년경 수채 투시도"
+   ]
+  ],
+  "visit": "뉴포트 보존협회(Preservation Society of Newport County)가 박물관으로 운영",
+  "wiki": "Kingscote (Newport, Rhode Island)"
+ },
+ {
+  "id": "chiswick",
+  "era": "classic",
+  "n": "치즈윅 하우스",
+  "en": "Chiswick House",
+  "d": "Richard Boyle (3rd Earl of Burlington), William Kent",
+  "y": "1726–1729",
+  "loc": "London, 영국",
+  "cc": "GB",
+  "lat": 51.48376,
+  "lng": -0.25866,
+  "type": "빌라(교외 별장)",
+  "st": [
+   "neoclass"
+  ],
+  "ar": "neo",
+  "t": "벌링턴 백작이 이탈리아 여행에서 본 팔라디오의 빌라 라 로톤다를 모델로 직접 설계한 런던 교외의 빌라다. 살림집이라기보다 미술품과 책을 보여 주고 손님을 맞는 '예술의 신전'에 가까웠고, 실내 장식은 윌리엄 켄트가 맡았다. 영국 팔라디오주의의 출발점이 된 건물로, 이후 영국과 미국 주택 양식에 큰 영향을 주었다.",
+  "pts": [
+   "중앙 팔각형 돔 홀(트리뷴)을 축으로 원형·팔각형·직사각형 방들이 대칭으로 배열",
+   "정원 쪽 갤러리는 원형-직사각형-팔각형 방이 일렬로 이어져 시선이 길게 관통",
+   "침실 옆에 작은 '클로짓'(개인 서재)을 붙이는 18세기 영국식 구성",
+   "아래층은 서비스·서재, 위층(피아노 노빌레)은 접객 공간 — 층별 역할 분리",
+   "양옆 날개는 후대 증축: 원래 빌라의 순수한 정사각 평면과 비교해 보기"
+  ],
+  "prod": [],
+  "plan": [
+   [
+    "5/51/Floor_paln_of_Chiswick_House_with_additional_wings.jpg",
+    "주층 평면도: 중앙 팔각 돔 홀을 방들이 둘러싸는 빌라 (양옆은 후대 증축 날개)"
+   ]
+  ],
+  "img": [
+   [
+    "5/53/The_coffered_ceiling_in_the_Domed_Hall.jpg",
+    "중앙 팔각 돔 홀의 격자 천장"
+   ],
+   [
+    "a/a7/View_of_Gallery_at_Chiswick_House.JPG",
+    "갤러리: 원형·팔각형 방이 이어지는 연속 공간"
+   ],
+   [
+    "1/1c/View_of_Upper_Tribune_from_Portico.JPG",
+    "포르티코에서 본 위층 트리뷴(돔 홀)"
+   ],
+   [
+    "a/ad/Possible_Jacobite_symbols_in_the_fireplaces_in_the_Red_Velvet_room_at_Chiswick_house.jpg",
+    "붉은 벨벳 방의 벽난로"
+   ],
+   [
+    "6/66/Tuscan_columns_in_Lower_Tribunal.jpg",
+    "아래층 트리뷴의 토스카나식 기둥"
+   ],
+   [
+    "1/11/Bedchamber_closet.jpg",
+    "침실 옆 작은 방(클로짓)"
+   ]
+  ],
+  "visit": "Chiswick House & Gardens Trust가 운영, 하우스는 시즌별 개방(정원은 연중 무료)",
+  "wiki": "Chiswick House"
+ },
+ {
+  "id": "villa-barbaro",
+  "era": "classic",
+  "n": "빌라 바르바로",
+  "en": "Villa Barbaro",
+  "d": "Andrea Palladio; 프레스코: Paolo Veronese",
+  "y": "1554–1560년경",
+  "loc": "Maser, 베네토, 이탈리아",
+  "cc": "IT",
+  "lat": 45.8122,
+  "lng": 11.9764,
+  "type": "빌라(농장 저택)",
+  "st": [
+   "italian",
+   "neoclass"
+  ],
+  "ar": "ren",
+  "t": "베네치아 귀족 바르바로 형제를 위해 팔라디오가 설계한 농장 빌라로, 가운데 신전 같은 본채와 양옆으로 길게 뻗은 농장 날개(바르케세)가 한 몸을 이룬다. 실내는 화가 파올로 베로네세가 벽과 천장을 눈속임 프레스코로 덮어, 그려진 문에서 하녀가 내다보고 그려진 창 너머로 풍경이 펼쳐진다. '베네토의 팔라디오 빌라'의 하나로 유네스코 세계유산이다.",
+  "pts": [
+   "본채(주거)와 양쪽 날개(농장·창고)를 한 줄로 이은 '일하는 빌라' 평면",
+   "주층은 십자형 홀(Sala a crociera)을 중심으로 방들이 대칭 배치",
+   "뒤쪽 언덕을 파고든 님파에움(분수 정원)과 주층이 같은 레벨로 이어진다",
+   "벽화가 창과 문의 위치에 맞춰 그려져, 평면의 축선이 벽화 속 원근으로 연장된다",
+   "팔라디오 원안(『건축 4서』)과 18세기 실측도(베르토티 스카모치)를 비교해 볼 수 있다"
+  ],
+  "prod": [],
+  "plan": [
+   [
+    "4/4c/Villa_Barbaro_Maser_pianta_Bertotti_Scamozzi_1781.jpg",
+    "평면도 (베르토티 스카모치, 1781): 중앙 본채와 양옆 농장 날개"
+   ],
+   [
+    "e/e0/PiantaVillaBarbaro.png",
+    "팔라디오 『건축 4서』(1570)의 평면도"
+   ],
+   [
+    "a/ab/Villa_Barbaro_Maser_sezione_Bertotti_Scamozzi_1781.jpg",
+    "단면도 (베르토티 스카모치, 1781)"
+   ]
+  ],
+  "img": [
+   [
+    "6/66/Sala_a_crociera_Kind.jpg",
+    "십자형 홀(Sala a crociera): 베로네세의 눈속임 프레스코"
+   ],
+   [
+    "d/de/Sala_dell%27Olimpo_Madame.jpg",
+    "올림포스의 방(Sala dell'Olimpo)"
+   ],
+   [
+    "2/22/Sala_a_crociera_Hund.jpg",
+    "십자형 홀의 프레스코 디테일"
+   ],
+   [
+    "6/69/Sala_del_Cane_Hund.jpg",
+    "개의 방(Sala del Cane)"
+   ],
+   [
+    "a/a4/Paolo_Veronese_-_Illusory_Door_-_WGA24887.jpg",
+    "그려진 문: 실제 문처럼 보이는 눈속임 벽화"
+   ],
+   [
+    "6/68/Paolo_Veronese_-_Sala_dell%27Olimpo_-_WGA24894.jpg",
+    "올림포스의 방 천장화"
+   ]
+  ],
+  "visit": "현재도 개인 소유이나 일반 관람 운영 (방문 전 개방일 확인)",
+  "wiki": "Villa Barbaro"
  }
 ]

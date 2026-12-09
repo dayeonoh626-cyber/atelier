@@ -13,6 +13,7 @@ const CACHE = process.argv[2] || path.join(ROOT, "tools", ".cache");
 const seed = JSON.parse(fs.readFileSync(path.join(__dirname, "products-seed.json"), "utf8")).products;
 const brands = JSON.parse(fs.readFileSync(path.join(__dirname, "brands-seed.json"), "utf8"));
 const over = fs.existsSync(path.join(__dirname, "products-overrides.json")) ? JSON.parse(fs.readFileSync(path.join(__dirname, "products-overrides.json"), "utf8")) : {};
+const ST = fs.existsSync(path.join(__dirname, "products-stockists.json")) ? JSON.parse(fs.readFileSync(path.join(__dirname, "products-stockists.json"), "utf8")) : {};
 const BR = Object.fromEntries(brands.map(b => [b.n, b]));
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
 const WUA = "AtelierStudyApp/1.0 (personal study app)";
@@ -36,6 +37,7 @@ async function page(u, re) {
         o.t = ((x.match(/<title[^>]*>([^<]*)/i) || [])[1] || "").trim().slice(0, 200);
         o.ot = meta("og:title").slice(0, 200);
         o.og = meta("og:image") || meta("twitter:image") || meta("og:image:secure_url");
+        o.imgs = [...new Set([...x.matchAll(/(?:src|data-src)=["']([^"'\s]+\.(?:jpe?g|png|webp)(?:\?[^"'\s]*)?)["']/gi)].map(m => m[1]))].slice(0, 80);
         o.body = x.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 40000);
         if (/just a moment|attention required|access denied|captcha/i.test(o.t)) o.s = 403;
       }
@@ -51,7 +53,7 @@ async function head(u) {
   const key = "I " + u;
   if (hc[key] === undefined) {
     let s = 0;
-    try { const r = await fetch(u, { headers: { "User-Agent": UA }, redirect: "follow", signal: AbortSignal.timeout(20000) }); s = r.status; const ct = r.headers.get("content-type") || ""; if (r.ok && !/image/.test(ct)) s = 415; await r.arrayBuffer().catch(() => {}); } catch { s = 0; }
+    try { const r = await fetch(u, { headers: { "User-Agent": UA }, redirect: "follow", signal: AbortSignal.timeout(20000) }); s = r.status; const ct = r.headers.get("content-type") || ""; if (r.ok && !/image|octet-stream/.test(ct)) s = 415; await r.arrayBuffer().catch(() => {}); } catch { s = 0; }
     hc[key] = s; await sleep(150);
   }
   return hc[key];
@@ -145,6 +147,16 @@ const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").norma
         if (s === 200) { o.img = og.replace(/&amp;/g, "&"); o.is = "o"; }
       }
     }
+    // og가 없을 때: 공식 페이지 안의 이미지 중 파일명에 제품 키가 들어간 것(예: Mutina …_rombini.jpg)
+    if (!o.img && pg && pg.imgs && !p.noog) {
+      const kal = (p.k || "").split("|")[0].replace(/[^a-z0-9]/gi, "").toLowerCase();
+      const fn = s => { try { return norm(decodeURIComponent(s.split("/").pop().split("?")[0])); } catch { return ""; } };
+      const cand = pg.imgs.map(s => s.replace(/&amp;/g, "&")).find(s => krx.test(fn(s)) || (kal.length > 3 && fn(s).replace(/[^a-z0-9]/g, "").includes(kal)));
+      if (cand) { const iu = new URL(cand, url).href.replace(/^http:\/\//, "https://"); if (await head(iu) === 200) { o.img = iu; o.is = "o"; } }
+    }
+    const st = ST[p.id] || {};
+    if (!o.img && st.img && !p.nost) { o.img = st.img.replace(/^http:\/\//, "https://"); o.is = "o"; }
+    const buy = {}; for (const c of ["kr", "de", "at"]) if (st[c]) buy[c] = st[c]; if (Object.keys(buy).length) o.buy = buy;
     outA[idx] = o;
     if (!url) review.push({ id: p.id, fail: tried });
     console.log((url ? "OK " : "-- ") + (o.is || "-") + " " + p.id + (url ? "" : "  [" + tried.length + " tried]"));
@@ -152,7 +164,9 @@ const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").norma
   };
   let next = 0; const N = 6;
   await Promise.all(Array.from({ length: N }, async () => { while (next < seed.length) { const i = next++; await one(seed[i], i); } }));
-  const out = outA.filter(Boolean);
+  const dropped = outA.filter(o => o && !o.img).map(o => o.id); // 사진을 확인할 수 없는 제품은 싣지 않음
+  fs.writeFileSync(path.join(CACHE, "dropped-noimg.txt"), dropped.join("\n"));
+  const out = outA.filter(o => o && o.img);
   // 출력
   const cats = JSON.parse(fs.readFileSync(path.join(__dirname, "products-cats.json"), "utf8"));
   const used = new Set(out.map(p => p.b));
@@ -163,7 +177,11 @@ const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").norma
   const pb = brands.filter(b => used.has(b.n)).map(b => { const { dom, ...r } = b;
     r.av = r.av || (DB[b.n] ? DB[b.n][2] : AV[b.n]) || "DE AT";
     r.kr = r.kr || (/KR/.test(r.av) ? "국내 정식 수입·판매처 있음 — 공식 사이트 매장 찾기(스토어·딜러 로케이터)에서 가까운 매장 확인" : "국내 정식 유통 확인 안 됨 — 유럽 공식 온라인숍·딜러를 통한 해외 구매");
-    r.de = r.de || "DE·AT 공식 딜러(Händlersuche)" + (/(가구|조명|테이블웨어|오브제|텍스타일|소품)/.test(r.c) ? "·디자인 편집숍(Connox·AmbienteDirect 등은 취급 여부 확인)" : "·설비 전문점/시공사 경유");
+    const bp = out.filter(p => p.b === b.n);
+    const hasDe = bp.some(p => p.buy && p.buy.de), hasAt = bp.some(p => p.buy && p.buy.at);
+    r.de = r.de || (hasDe ? "Connox(connox.de) 제품별 판매 · 브랜드 공식 매장·딜러" : "브랜드 공식 홈페이지·독일 공식 딜러(Händlersuche)");
+    r.at = r.at || (hasAt ? "Connox(connox.at) 제품별 판매 · 브랜드 공식 매장·딜러" : "브랜드 공식 홈페이지·오스트리아 공식 딜러(Händlersuche)");
+    r.sig = bp.slice(0, 3).map(p => p.n);   // 이 카탈로그에 실린 대표 제품
     return r; });
   const line = o => JSON.stringify(o).replace(/"([a-z]+)":/g, "$1:");
   const js = "// 제품 카탈로그 · 생성: tools/build-products.js (시드: tools/products-seed.json, tools/brands-seed.json)\n" +

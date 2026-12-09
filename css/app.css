@@ -606,3 +606,15 @@ label.f { display: block; margin: 12px 0 6px; font-size: 12.5px; font-weight: 60
 @keyframes spin { to { transform: rotate(360deg); } }
 .reel-fallback { position: absolute; inset: 0; margin: auto; z-index: 4; height: 44px; width: max-content; display: inline-flex; align-items: center; gap: 6px; padding: 0 18px; border-radius: 999px; background: #fff; color: #111; font-size: 14px; font-weight: 650; }
 .reel-item.failed .reel-play { display: none; }
+/* 레퍼런스 사이트 */
+.sites { margin-top: 64px; }
+.site-group { margin-top: 28px; }
+.site-group h3 { font-family: var(--serif); font-size: 19px; margin: 0 0 10px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.site-group h3 span { font: 500 13px var(--sans); color: var(--muted); }
+.site-group ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); border-top: 1px solid var(--line); }
+.site-group li a { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 14px 4px; border-bottom: 1px solid var(--line); min-height: 44px; }
+.site-group li a:hover b { color: var(--accent); }
+.site-group b { font-weight: 650; display: flex; align-items: center; gap: 6px; }
+.site-group li span { grid-column: 1; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.site-group .ico { grid-column: 2; grid-row: 1 / 3; align-self: center; opacity: .5; }
+@media (min-width: 700px) { .site-group ul { column-gap: 32px; } }
