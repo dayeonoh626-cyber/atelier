@@ -177,8 +177,8 @@ function lbOpen(el) {
 const lbClose = () => { lb.hidden = true; $("img", lb).removeAttribute("src"); document.body.style.overflow = ""; lbFrom?.focus({ preventScroll: true }); };
 
 // ── navigation
-const TABS = [["", "feed", "피드"], ["shop", "shop", "제품"], ["ref", "plan", "레퍼런스"], ["library", "library", "라이브러리"]];
-const TAB_OF = { "": "", feed: "", style: "", m: "", shop: "shop", p: "shop", brand: "shop", col: "shop", ref: "ref", project: "ref" };
+const TABS = [["", "feed", "피드"], ["shop", "shop", "제품"], ["ref", "plan", "레퍼런스"], ["mood", "board", "무드보드"], ["library", "library", "라이브러리"]];
+const TAB_OF = { "": "", feed: "", style: "", m: "", shop: "shop", p: "shop", brand: "shop", col: "shop", ref: "ref", project: "ref", mood: "mood", render: "mood" };
 $("#topnav").innerHTML = TABS.map(([r, , n]) => `<a href="#/${r}" data-tab="${r}">${n}</a>`).join("");
 $("#tabbar").innerHTML = TABS.map(([r, i, n]) => `<a href="#/${r}" data-tab="${r}">${ico(i, 23)}<span>${n}</span></a>`).join("");
 

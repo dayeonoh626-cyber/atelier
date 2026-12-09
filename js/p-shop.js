@@ -103,7 +103,7 @@ P.p = id => {
   <div><a class="brand-n eyebrow" href="#/brand/${enc(p.b)}">${esc(p.b)}</a>
     <h1>${esc(p.n)}</h1>${p.ko && p.ko !== p.n ? `<div class="sub">${esc(p.ko)}</div>` : ""}
     ${p.t ? `<p class="desc">${esc(p.t)}</p>` : ""}
-    <div class="row">${p.u ? `<a class="btn" href="${esc(p.u)}" target="_blank" rel="noopener">${p.uh ? "브랜드 사이트" : "공식 제품 페이지"} ${ico("out", 16)}</a>` : ""}${bmWide("p:" + p.id)}</div>
+    <div class="row">${p.u ? `<a class="btn" href="${esc(p.u)}" target="_blank" rel="noopener">${p.uh ? "브랜드 사이트" : "공식 제품 페이지"} ${ico("out", 16)}</a>` : ""}${bmWide("p:" + p.id)}<button class="btn line" data-mbadd="p:${p.id}">${ico("board", 16)} 무드보드에 담기</button></div>
     ${buyBlock(p)}
     <dl class="spec">
       ${p.d ? `<dt>디자이너</dt><dd>${des.length ? des.map(d => `<a class="ext" href="#/designer/${d.id}">${esc(p.d)}</a>`)[0] : esc(p.d)}</dd>` : ""}

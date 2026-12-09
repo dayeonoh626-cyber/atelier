@@ -315,30 +315,29 @@ I|Via 57 West 005.jpg|사선 틈 사이로 보이는 중정 쪽 세대 발코니
 I|Via 57 West 008.jpg|아래에서 올려다본 경사 외피와 발코니
 I|Via 57 West 012.jpg|저층 상업부 위로 솟은 사면체 매스
 #oodi
-I|Interior_of_Oodi.jpg|?
-I|Interior_of_second_floor_of_Oodi.jpg|?
-I|Interior_of_Oodi_empty_of_people_on_a_morning_in_March_2025.jpg|?
-I|Interior_of_Oodi_in_September_2023.jpg|?
-I|Interior_of_Oodi_on_an_evening_in_April_2025.jpg|?
-I|Interior_of_Oodi_on_a_morning_in_January_2025.jpg|?
-I|Interior_of_Oodi_on_an_afternoon_in_May_2025.jpg|?
-I|Interior_of_Oodi_in_November_2023.jpg|?
-I|Interior_of_Oodi_on_an_afternoon_in_February_2026.jpg|?
-I|Central Library Oodi in Helsinki 01.jpg|?
-I|Helsinki Central Library Oodi from north.jpg|?
+I|Interior_of_Oodi.jpg|1층 홀: 목재로 감싼 천장 아래 열린 로비|ground|위층 바닥 밑면이 나무 물결처럼 휘어 천장이 된다
+I|Interior_of_second_floor_of_Oodi.jpg|2층: 계단식 좌석과 작업 공간, 노출 설비 천장|second|1층·3층과 달리 어둡고 천장이 낮은 '작업층'
+I|Interior_of_Oodi_empty_of_people_on_a_morning_in_March_2025.jpg|1층: 유리 파사드를 따라 놓인 카페 좌석|ground|
+I|Interior_of_Oodi_on_an_evening_in_April_2025.jpg|1층: 서가·전시대와 긴 홀|ground|
+I|Interior_of_Oodi_in_November_2023.jpg|1층 안내 데스크와 홀|ground|
+I|Helsinki Central Library Oodi from north.jpg|북쪽에서 본 외관
+I|Helsinki, Oodi, third floor.jpg|3층 '책의 천국': 물결 치는 흰 천장과 원형 천창|third|천장 하나가 층 전체를 덮는 기둥 적은 공간
+I|Third floor of Oodi library.jpg|3층: 볼 체어가 놓인 라운지와 서가|third|
+I|Oodi 3rdFloor.JPG|3층 서가와 실내 나무|third|
+I|Library Oodi 3rd floor 2019.jpg|3층 전경 (2019)|third|
+I|Terrace, Helsinki Central Library Oodi, 2019 (01).jpg|3층 테라스: 목재 데크와 야외 의자|terrace|
+I|Oodi 1stFloor.JPG|1층|ground|
 #deichman
-I|Deichman_Bjørvika_(interior).jpg|?
-I|Deichman_Bjørvika_(interior)_(2).jpg|?
-I|Deichman_Bjørvika_(interior)_(3).jpg|?
-I|Deichman_Bjørvika,_interior.jpg|?
-I|Deichman_Bjørvika,_interior_(2).jpg|?
-I|Deichman_Bjørvika,_interior_(3).jpg|?
-I|Deichman_Bjørvika,_Oslo_-_53131653091.jpg|?
-I|Deichman_Bjørvika,_Oslo_-_53131861349.jpg|?
-I|Deichman_Bjørvika,_Oslo_-_53132134008.jpg|?
-I|Deichman_Bjørvika,_Oslo_-_53131657081.jpg|?
-I|Deichman_Bjørvika,_Oslo_-_53131056002.jpg|?
-I|Deichman_Bjørvika,_Oslo.jpg|?
+I|Deichman_Bjørvika_(interior).jpg|중앙 에스컬레이터: 층을 관통하는 동선 축|core|
+I|Deichman_Bjørvika_(interior)_(2).jpg|빛 우물(라이트 웰)을 올려다본 모습|lightwell|지붕 천창의 빛이 사선 우물을 따라 아래층까지 내려온다
+I|Deichman_Bjørvika_(interior)_(3).jpg|빛 우물 — 다른 각도|lightwell|
+I|Deichman_Bjørvika,_interior.jpg|1층 홀: 천장 설치 작품과 열린 로비|ground|
+I|Deichman_Bjørvika,_Oslo_-_53131653091.jpg|중앙 보이드: 계단식 좌석, 에스컬레이터, 층마다 엇갈린 슬래브|core|층을 사선으로 관통하는 보이드가 모든 층을 시각적으로 잇는다
+I|Deichman_Bjørvika,_Oslo_-_53131861349.jpg|빛 우물 천창: 다이아몬드 격자 유리|lightwell|
+I|Deichman_Bjørvika,_Oslo_-_53132134008.jpg|반투명 유리벽 앞의 라운지 체어|reading|
+I|Deichman_Bjørvika,_Oslo_-_53131657081.jpg|열람층: 육각 패턴 천장, 반투명 유리벽, 스탠딩 테이블|reading|노출 콘크리트 기둥과 흡음 천장의 대비
+I|Deichman_Bjørvika,_Oslo_-_53131056002.jpg|서가와 보이드 하부의 노출 콘크리트|reading|
+I|Deichman_Bjørvika,_Oslo.jpg|상층 열람 공간: 기울어진 천장과 긴 창가 좌석|reading|
 #neue-nationalgalerie
 I|Berlin Neue Nationalgalerie asv2021-11 img1.jpg|?
 I|Berlin Neue Nationalgalerie asv2021-11 img2.jpg|?

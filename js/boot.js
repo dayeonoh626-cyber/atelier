@@ -23,6 +23,7 @@ document.addEventListener("click", e => {
   const a = t.closest("[data-bm]"); if (a) { e.preventDefault(); e.stopPropagation(); toggleBm(a.dataset.bm, a); return; }
   const v = t.closest("[data-video]"); if (v) { e.preventDefault(); openVideo(v.dataset.video, v); return; }
   if (t.closest("[data-close]")) { closeSheet(); return; }
+  const ma = t.closest("[data-mbadd]"); if (ma) { const [k, ...r] = ma.dataset.mbadd.split(":"); addToBoard(k, r.join(":"), ma.dataset.mbadd); return; }
   const toc = t.closest("[data-toc]"); if (toc) { e.preventDefault(); document.getElementById("ch-" + toc.dataset.toc)?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   const cp = t.closest("[data-copy]"); if (cp) { navigator.clipboard?.writeText(cp.dataset.copy); toast(cp.dataset.copy + " 복사됨"); return; }
   const ck = t.closest("[data-chk]"); if (ck) { S.chk[ck.dataset.chk] = ck.checked; save(); return; }
