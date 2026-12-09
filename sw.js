@@ -1,5 +1,5 @@
 // 앱 화면(같은 출처 파일 + 폰트)만 오프라인 캐시. Wikimedia 이미지는 브라우저 HTTP 캐시에 맡긴다.
-const V = 'atelier-v2';
+const V = 'atelier-v3';
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(['./', 'index.html'])).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
