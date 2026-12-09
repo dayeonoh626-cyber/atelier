@@ -646,3 +646,27 @@ a.icard:hover { box-shadow: inset 0 0 0 1px var(--ink); }
 .icard b { font-weight: 650; font-size: 14.5px; line-height: 1.35; }
 .icard .note-line { color: var(--ink-2, var(--muted)); line-height: 1.5; margin-top: 2px; }
 .icard .go { margin-top: 4px; color: var(--accent); display: inline-flex; align-items: center; gap: 3px; font-weight: 600; }
+/* product card quick save */
+.pcard-w { position: relative; display: flex; flex-direction: column; }
+.pbm { position: absolute; top: 8px; right: 8px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.86); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: var(--ink); opacity: 0; transition: opacity .2s, transform .15s var(--ease); z-index: 2; }
+.pcard-w:hover .pbm, .pbm:focus-visible, .pbm.on { opacity: 1; }
+@media (hover: none) { .pbm { opacity: 1; } }
+.pbm:active { transform: scale(.9); }
+.pbm.on { background: var(--ink); color: #fff; }
+.pbm.on .ico { fill: currentColor; }
+/* shop: editorial hero */
+.shero { display: grid; gap: 22px; margin: 6px 0 40px; align-items: center; }
+.shero-img .fr { aspect-ratio: 4 / 3; border-radius: var(--r-lg); background: #EFEDE8; }
+.shero-txt h2 { font-family: var(--latin); font-weight: 400; font-size: clamp(40px, 5.4vw, 72px); line-height: .98; letter-spacing: -.02em; margin: 10px 0 8px; }
+.shero-txt .latin { font-family: var(--latin); font-style: italic; font-size: 19px; color: var(--muted); }
+.shero-txt p { color: var(--ink-2, var(--muted)); line-height: 1.75; max-width: 46ch; margin: 16px 0 20px; }
+.shero:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; }
+@media (min-width: 900px) { .shero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; } }
+/* shop: curated collections */
+.cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.colp { display: flex; flex-direction: column; gap: 4px; padding: 18px; border-radius: var(--r-lg); background: color-mix(in srgb, var(--accent) 7%, var(--card)); }
+.colp h3 { font-family: var(--serif); font-size: 19px; margin: 0 0 10px; }
+.colp .q { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.colp .q .fr { aspect-ratio: 1; border-radius: var(--r-sm); background: #fff; }
+.colp .go { margin-top: 12px; font-size: 13.5px; font-weight: 650; display: inline-flex; align-items: center; gap: 4px; }
+.colp:hover .go { color: var(--accent); }

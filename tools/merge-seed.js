@@ -13,8 +13,19 @@ for (const id of Object.keys(T)) {
   const plan = pk.filter(p => p.k === "P" && p.c && p.c !== "?").map(p => [cpath(p.f), p.c]);
   const img = pk.filter(p => p.k === "I" && p.c && p.c !== "?").map(p => [cpath(p.f), p.c]);
   if ((!plan.length && !t.planUrl) || img.length < 4) { skipped.push(`${id}(P${plan.length}/I${img.length})`); continue; }
+  const ok = p => p.c && p.c !== "?";
+  const I = pk.filter(p => p.k === "I" && ok(p));
+  let rooms;
+  if (t.rooms) rooms = t.rooms.map(r => {
+    const ri = I.filter(p => p.r === r.id).map(p => [cpath(p.f), p.c, p.x || ""]);
+    const rp = pk.find(p => p.k === "R" && p.r === r.id && ok(p));
+    const o = { id: r.id, n: r.n, en: r.en, area: r.area, plan: rp ? [cpath(rp.f), rp.c] : undefined, t: r.t, img: ri, items: (r.items || []).map(it => ({ ...it, img: it.img && !it.img.includes("/") ? cpath(it.img) : it.img })) };
+    for (const k in o) if (o[k] === undefined || (Array.isArray(o[k]) && !o[k].length && k !== "img")) delete o[k];
+    return o;
+  }).filter(r => r.img.length || (r.items || []).length);
+  const det = pk.filter(p => p.k === "D" && ok(p)).map(p => [cpath(p.f), p.c, p.r || ""]);
   const co = CO[id] || [];
-  seed.push({ id, era: t.era || "classic", n: t.n, en: t.en, d: t.d, y: t.y, loc: t.loc, cc: t.cc, lat: t.lat ?? co[1] ?? undefined, lng: t.lng ?? co[2] ?? undefined, type: t.type, area: t.area, an: t.an, st: t.st, ar: t.ar, t: t.t, pts: t.pts, prod: t.prod || [], plan, planUrl: t.planUrl, img: img.slice(0, 10), visit: t.visit, wiki: t.wiki });
+  seed.push({ id, era: t.era || "classic", n: t.n, en: t.en, d: t.d, y: t.y, loc: t.loc, cc: t.cc, lat: t.lat ?? co[1] ?? undefined, lng: t.lng ?? co[2] ?? undefined, type: t.type, area: t.area, an: t.an, st: t.st, ar: t.ar, t: t.t, pts: t.pts, prod: t.prod || [], plan, planUrl: t.planUrl, img: img.slice(0, 12), rooms: rooms && rooms.length ? rooms : undefined, det: det.length ? det : undefined, visit: t.visit, wiki: t.wiki });
 }
 fs.writeFileSync(path.join(__dirname, "projects-seed.json"), JSON.stringify(seed, null, 1));
 console.log("seed", seed.length, skipped.length ? "skipped: " + skipped.join(" ") : "");

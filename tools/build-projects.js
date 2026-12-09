@@ -3,14 +3,14 @@
 const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "..");
 const seed = JSON.parse(fs.readFileSync(path.join(__dirname, "projects-seed.json"), "utf8"));
-const ORDER = ["id", "era", "n", "en", "d", "y", "loc", "cc", "lat", "lng", "type", "area", "an", "st", "ar", "t", "pts", "prod", "plan", "planUrl", "img", "visit", "wiki"];
+const ORDER = ["id", "era", "n", "en", "d", "y", "loc", "cc", "lat", "lng", "type", "area", "an", "st", "ar", "t", "pts", "prod", "plan", "planUrl", "img", "rooms", "det", "visit", "wiki"];
 const q = v => JSON.stringify(v);
 const lines = seed.map(p => {
   const head = [], body = [];
   for (const k of ORDER) {
     if (p[k] === undefined || p[k] === null || p[k] === "") continue;
     const s = `${k}:${q(p[k])}`;
-    (["t", "pts", "prod", "plan", "planUrl", "img", "visit", "wiki"].includes(k) ? body : head).push(s);
+    (["t", "pts", "prod", "plan", "planUrl", "img", "rooms", "det", "visit", "wiki"].includes(k) ? body : head).push(s);
   }
   return "{" + head.join(",") + ",\n" + body.join(",\n") + "}";
 });

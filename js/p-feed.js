@@ -7,8 +7,10 @@ const fcard = (m, cls = "") => `<a class="fcard ${cls}" href="${m.href}">${fr(m.
   <div><div class="meta">${kicker(m.k, m.g)}</div>
   <h3>${esc(m.n)}</h3><div class="meta"><span class="latin">${esc(m.en)}</span><span>${esc(m.era)}</span></div>${cls.includes("row") ? "" : `<p>${esc(m.sum)}</p>`}</div></a>`;
 
-const pcard = p => `<a class="pcard" href="#/p/${p.id}">${fr(prodImg(p), p.n, { cls: p.img ? "contain" : "", empty: typo(p.n, p.b) })}
-  <span class="brand-n">${esc(p.b)}</span><b>${esc(p.ko || p.n)}</b><small>${esc([p.d, p.y].filter(Boolean).join(", "))}</small></a>`;
+// product card with a quick-save button on the image (a sibling of the link, so it stays a real button)
+const pcard = p => { const k = "p:" + p.id, on = isBm(k); return `<div class="pcard-w"><a class="pcard" href="#/p/${p.id}">${fr(prodImg(p), p.n, { cls: p.img ? "contain" : "", empty: typo(p.n, p.b) })}
+  <span class="brand-n">${esc(p.b)}</span><b>${esc(p.ko || p.n)}</b><small>${esc([p.d, p.y].filter(Boolean).join(", "))}</small></a>
+  <button class="pbm${on ? " on" : ""}" data-bm="${k}" aria-pressed="${on}" aria-label="${esc(p.ko || p.n)} 저장">${ico("bookmark", 17)}</button></div>`; };
 
 const jcard = j => `<a class="jcard" href="#/project/${j.id}"><div class="pair">${fr(j.plan?.[0]?.[0], "평면도", { cls: "plan" })}${fr(j.img?.[0]?.[0], j.n)}</div>
   <div class="meta">${kicker("ref", j.type)}<span>${esc(j.loc)}</span></div>

@@ -1,6 +1,6 @@
 // usage: node tools/check-picks.js <outdir> [id,id] [--plans-only]
 // tools/projects-picks.txt 를 읽어 각 이미지의 330px 썸네일을 <outdir>/<id>/ 에 받음 (육안 검증용)
-// 형식:  #id  /  P|파일명|캡션  /  I|파일명|캡션
+// 형식:  #id  /  P|파일명|캡션  /  I|파일명|캡션[|방id[|볼 점]]  /  R|파일명|캡션|방id (방 단위 도면)  /  D|파일명|캡션|볼 점 (디테일)
 const fs = require("fs"), path = require("path"), cpath = require("./cpath");
 const [, , dir, only, flag] = process.argv;
 const UA = { "User-Agent": "AtelierStudyApp/1.0 (personal study app)" };
@@ -21,7 +21,7 @@ if (require.main === module) (async () => {
     const d = path.join(dir, id); fs.mkdirSync(d, { recursive: true });
     let n = { P: 0, I: 0 };
     for (const p of picks[id] || []) {
-      const i = n[p.k]++; if (flag === "--plans-only" && p.k !== "P") continue;
+      n[p.k] = n[p.k] || 0; const i = n[p.k]++; if (flag === "--plans-only" && p.k !== "P") continue;
       const cp = cpath(p.f), name = cp.split("/").pop();
       const svg = /\.svg$/i.test(name), tif = /\.tiff?$/i.test(name), pdf = /\.pdf$/i.test(name);
       const url = `https://upload.wikimedia.org/wikipedia/commons/thumb/${cp}/330px-${pdf ? "page1-" : ""}${name}${svg ? ".png" : tif || pdf ? ".jpg" : ""}`;

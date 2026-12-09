@@ -3,22 +3,22 @@
 P|Plan_-_Edith_Farnsworth_House,_14520_River_Road,_Plano,_Kendall_County,_IL_HABS_ILL,47-PLAN.V,1-_(sheet_3_of_8).tif|평면도 (HABS 실측)
 P|Plan_and_North,_East_and_South_Elevations_of_Core,_and_Section_-_Edith_Farnsworth_House,_14520_River_Road,_Plano,_Kendall_County,_IL_HABS_ILL,47-PLAN.V,1-_(sheet_6_of_8).tif|코어(욕실·주방·설비) 평면·입면
 P|West_and_East_Elevations_and_Sections_-_Edith_Farnsworth_House,_14520_River_Road,_Plano,_Kendall_County,_IL_HABS_ILL,47-PLAN.V,1-_(sheet_5_of_8).tif|입면·단면 (HABS)
-I|Farnsworth_House_Interior.jpg|거실
-I|Farnsworth_House_by_Mies_Van_Der_Rohe_-_interior_kitchen.jpg|코어에 붙은 주방
-I|Farnsworth_House_by_Mies_Van_Der_Rohe_-_interior_fireplace.jpg|벽난로
-I|Farnsworth_House_by_Mies_Van_Der_Rohe_-_interior.jpg|거실 영역: 바르셀로나 체어가 놓인 현재 연출
+I|Farnsworth_House_Interior.jpg|거실|living|사방 유리벽: 커튼이 유일한 칸막이
+I|Farnsworth_House_by_Mies_Van_Der_Rohe_-_interior_kitchen.jpg|코어에 붙은 주방|kitchen|코어 측면에 일렬로 붙인 갤리 키친
+I|Farnsworth_House_by_Mies_Van_Der_Rohe_-_interior_fireplace.jpg|벽난로|living|코어 벽에 붙은 벽난로가 거실의 중심
+I|Farnsworth_House_by_Mies_Van_Der_Rohe_-_interior.jpg|거실 영역: 바르셀로나 체어가 놓인 현재 연출|living|가구 배치만으로 영역을 나눈다
 I|Farnsworth_House_by_Mies_Van_Der_Rohe_-_interior-2.jpg|실내
-I|FarnsworthHouse-Mies-3.jpg|코어 옆 일렬형 주방
+I|FarnsworthHouse-Mies-3.jpg|코어 옆 일렬형 주방|kitchen|나무 코어 수납과 유리벽 사이의 좁은 통로
 I|Farnsworth_House_Plano-9984.jpg|외관
 #fallingwater
 P|Fallingwaterfloorplan.jpg|2층(침실층) 평면도
-I|Fallingwater_-_Living_Room_from_Kitchen_-_HABS_PA,26-OHPY.V,1-48.jpg|주방 쪽에서 본 거실 (HABS)
-I|Fallingwater_sitting_area.jpg|거실 좌석 공간
-I|Fallingwater_interior.JPG|거실
+I|Fallingwater_-_Living_Room_from_Kitchen_-_HABS_PA,26-OHPY.V,1-48.jpg|주방 쪽에서 본 거실 (HABS)|living|바닥의 판석과 낮은 천장
+I|Fallingwater_sitting_area.jpg|거실 좌석 공간|living|창가를 따라 붙박이 좌석
+I|Fallingwater_interior.JPG|거실|living|
 I|Frank_Lloyd_Wright_-_Fallingwater_interior_4.JPG|실내
 I|Frank_Lloyd_Wright_-_Fallingwater_interior_1.JPG|실내
-I|Fallingwater_-_obývací_pokoj_6.png|거실에서 계곡으로 내려가는 해치 계단
-I|Fallingwater,_Stewart_Township,_Fayette_County,_Pennsylvania_-_20211018_-_04_-_waterfall_seen_from_terrace_off_master_bedroom.jpg|안방 테라스에서 본 폭포
+I|Fallingwater_-_obývací_pokoj_6.png|거실에서 계곡으로 내려가는 해치 계단|living|거실 바닥의 해치를 열면 계곡으로 내려가는 계단
+I|Fallingwater,_Stewart_Township,_Fayette_County,_Pennsylvania_-_20211018_-_04_-_waterfall_seen_from_terrace_off_master_bedroom.jpg|안방 테라스에서 본 폭포|terrace|침실마다 딸린 테라스
 #eames-house
 P|Plantas_Casa_Eames.jpg|평면도: 주거동과 스튜디오동
 I|Eames_House,_Case_Study_House_-8,_Chautauqua_Drive,_Pacific_Palisades,_California_LCCN2011631330.tif|?
@@ -30,50 +30,64 @@ I|Case_Study_House_8_(Eames_House)_(49842290206).jpg|외관
 I|Case_Study_House_8_(Eames_House)_(49841752358).jpg|외관
 #schroder
 P|RietveldSchroderPlans.png|2층 평면: 칸막이를 연 상태(위)와 닫은 상태(아래)
-I|Rietveld_Schroeder_Huis_Utrecht_Upper_Interior.jpg|2층: 칸막이를 연 열린 공간
+I|Rietveld_Schroeder_Huis_Utrecht_Upper_Interior.jpg|2층: 칸막이를 연 열린 공간|upper|칸막이를 열면 하나의 큰 방
 I|Rietveld_Schroeder_Huis_Utrecht_Interior.jpg|실내
 I|Rietveld_Schröderhuis_interieur.tif|실내
-I|Дом_Шрёдер_-_комната_сына_(1).jpg|아들 방
-I|Stapelkast_in_het_Rietveld_Schröder_Huis,_RP-F-2016-128.jpg|붙박이 수납장
-I|Wastafel_in_het_Rietveld_Schröder_Huis,_RP-F-2016-129.jpg|세면대
+I|Дом_Шрёдер_-_комната_сына_(1).jpg|아들 방|upper|
+I|Stapelkast_in_het_Rietveld_Schröder_Huis,_RP-F-2016-128.jpg|붙박이 수납장|upper|붙박이 수납
+I|Wastafel_in_het_Rietveld_Schröder_Huis,_RP-F-2016-129.jpg|세면대|upper|방마다 붙박이 세면대
 #robie
 P|Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL HABS ILL,16-CHIG,33- (sheet 2 of 14).png|1층 평면도 (HABS 실측)
 P|Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL HABS ILL,16-CHIG,33- (sheet 2 of 10).png|2층 평면도: 거실·식당 층
 P|Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL HABS ILL,16-CHIG,33- (sheet 3 of 10).png|3층 평면도: 침실
-I|Living Room Fireplace, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL.jpg|거실 벽난로
-I|Living Room Hallway, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL - 54214078535.jpg|거실과 이어진 복도
-I|Living Room Windows, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL.jpg|거실 창
-I|Dining Room, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL - 54213655576.jpg|식당
-I|Dining Room Ceiling, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL.jpg|식당 천장
-I|Living Room Cabinet, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL.jpg|거실 붙박이장
-I|Robie House Interior HABS ILL,16-CHIG,33-7.jpg|실내 (HABS)
+I|Living Room Fireplace, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL.jpg|거실 벽난로|living|
+I|Living Room Hallway, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL - 54214078535.jpg|거실과 이어진 복도|living|
+I|Living Room Windows, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL.jpg|거실 창|living|
+I|Dining Room, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL - 54213655576.jpg|식당|dining|
+I|Dining Room Ceiling, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL.jpg|식당 천장|dining|
+I|Living Room Cabinet, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL.jpg|거실 붙박이장|living|
+I|Robie House Interior HABS ILL,16-CHIG,33-7.jpg|실내 (HABS)||
+I|Living Room Window, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL - 54213920523.jpg|거실|living|
+I|Dining Room Door, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL.jpg|식당|dining|
+I|Dining Room, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL - 54213690361.jpg|식당|dining|
+I|Staircase, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL - 54214044195.jpg|계단|stair|
+I|Staircase, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL.jpg|계단|stair|
+I|Stairway Ceiling, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL - 54213657436.jpg|계단|stair|
+I|Playroom, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL - 54212739037.jpg|1층 놀이방|playroom|
+I|Playroom Window, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL - 54213885223.jpg|1층 놀이방|playroom|
+I|Playroom, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL.jpg|1층 놀이방|playroom|
+I|Bedroom Fireplace, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL.jpg|침실|bed|
+I|Bedroom, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL - 54213897818.jpg|침실|bed|
+I|Bedroom Windows, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL - 54213664781.jpg|침실|bed|
+I|Bathroom, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL.jpg|욕실|bath|
+I|Bathroom, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL - 54213659921.jpg|욕실|bath|
 #hill-house
 P|Helensburgh - Hill House Plan - Das englische Haus I.jpeg|1층 평면도 1:400 (무테지우스 『Das englische Haus』, 1904): 홀·응접실·식당·서재와 주방 동
-I|Hill House drawing room 1 (37407785511).jpg|응접실(드로잉 룸)
-I|Hill House drawing room 3 (37407794361).jpg|응접실의 피아노 알코브와 스텐실 장식 벽
-I|Hill House drawing room 6 (23555144098).jpg|응접실
-I|Hill House drawing room detail 2 (23555159768).jpg|응접실 디테일
+I|Hill House drawing room 1 (37407785511).jpg|응접실(드로잉 룸)|drawing|흰 벽, 장미 스텐실, 은은한 조명
+I|Hill House drawing room 3 (37407794361).jpg|응접실의 피아노 알코브와 스텐실 장식 벽|drawing|
+I|Hill House drawing room 6 (23555144098).jpg|응접실|drawing|
+I|Hill House drawing room detail 2 (23555159768).jpg|응접실 디테일|drawing|
 I|The Hill House, Helensburgh (48672394328).jpg|보존용 덮개 구조물(The Box) 아래의 외관
 I|The Hill House, Helensburgh 01.jpg|외관
 #katsura
 P|KatsuraPlanShoin.png|서원(쇼인) 건물군 평면: 고쇼인·주쇼인·신고텐이 기러기 행렬처럼 엇갈려 이어진다
 P|Katsura-Plan.jpg|건물과 회유식 정원 배치도 (A–D: 서원 건물군)
-I|Ichi-no-ma_in_Chū-shoin.png|주쇼인의 이치노마(첫째 방)
-I|San-no-ma_in_Chū-shoin_seen_from_Irori-no-ma_in_Ko-shoin.png|고쇼인 이로리노마에서 본 주쇼인 산노마 — 장지문으로 이어지는 방들
-I|Ni-no-ma,_its_floor_and_Ichi-no-ma_seen_from_Ni-no-ma_in_Shin-goten.png|신고텐의 니노마와 이치노마
-I|Katsura-dana.png|신고텐의 가쓰라다나(장식 선반)
-I|Hallway_in_the_back_of_Chū-shoin_-_Satō_Tatsuzō.png|주쇼인 뒤편 툇마루 복도
-I|Tea_room,_its_Nijiri-guchi_and_window_in_Shōkin-tei.png|쇼킨테이 다실: 니지리구치(낮은 출입구)와 창
-I|Ichi-no-ma_of_Shōi-ken_seen_from_Naka-no-ma.png|쇼이켄의 이치노마
+I|Ichi-no-ma_in_Chū-shoin.png|주쇼인의 이치노마(첫째 방)|chushoin|다다미 모듈과 장지문
+I|San-no-ma_in_Chū-shoin_seen_from_Irori-no-ma_in_Ko-shoin.png|고쇼인 이로리노마에서 본 주쇼인 산노마 — 장지문으로 이어지는 방들|chushoin|장지문을 열면 방들이 한 줄로 이어진다
+I|Ni-no-ma,_its_floor_and_Ichi-no-ma_seen_from_Ni-no-ma_in_Shin-goten.png|신고텐의 니노마와 이치노마|shingoten|
+I|Katsura-dana.png|신고텐의 가쓰라다나(장식 선반)|shingoten|여러 나무를 조합한 장식 선반
+I|Hallway_in_the_back_of_Chū-shoin_-_Satō_Tatsuzō.png|주쇼인 뒤편 툇마루 복도|chushoin|툇마루: 실내와 정원 사이의 완충 공간
+I|Tea_room,_its_Nijiri-guchi_and_window_in_Shōkin-tei.png|쇼킨테이 다실: 니지리구치(낮은 출입구)와 창|teahouse|몸을 낮춰 들어가는 출입구
+I|Ichi-no-ma_of_Shōi-ken_seen_from_Naka-no-ma.png|쇼이켄의 이치노마|teahouse|
 I|Katsura_Rikyu_(3263910343).jpg|?
 I|Katsura_Imperial_Villa_in_Spring.jpg|?
 #casa-barragan
 P|Planta_baja-he.jpg|1층 평면도 (히브리어 표기): 넓은 정원과 오른쪽의 스튜디오
-I|Luis_Barragan_-_Casa_Luis_Barragan_張基義老師拍攝_010.jpg|현관 홀: 분홍 벽과 천창 아래 계단
-I|Luis_Barragan_-_Casa_Luis_Barragan_張基義老師拍攝_039.jpg|서재와 작업 테이블
-I|Luis_Barragan_-_Casa_Luis_Barragan_張基義老師拍攝_015.jpg|정원 쪽 대형 창을 둔 거실
+I|Luis_Barragan_-_Casa_Luis_Barragan_張基義老師拍攝_010.jpg|현관 홀: 분홍 벽과 천창 아래 계단|entry|
+I|Luis_Barragan_-_Casa_Luis_Barragan_張基義老師拍攝_039.jpg|서재와 작업 테이블|study|
+I|Luis_Barragan_-_Casa_Luis_Barragan_張基義老師拍攝_015.jpg|정원 쪽 대형 창을 둔 거실|living|
 I|MX_México_DF_(casa_Barragan)_0410_005_(17049978247).jpg|거리 쪽의 닫힌 파사드
-I|Luis_Barragan_House_Roof1.jpg|옥상 테라스
+I|Luis_Barragan_House_Roof1.jpg|옥상 테라스|roof|
 I|Luis_Barragán_House_facade_looking_north_along_General_Francisco_Ramirez.jpg|거리 쪽 파사드
 #hollyhock
 P|Barnsdall Park, 4800 Hollywood Boulevard, Los Angeles, Los Angeles County, CA HABS CAL,19-LOSAN,55- (sheet 3 of 5).png|?
@@ -89,20 +103,20 @@ I|Hollyhock_House_exterior_(color).jpg|외관
 I|Exterior_view_of_the_Hollyhock_House,_Los_Angeles,_1921_(shulman-1997-JS-217-ISLA).jpg|외관 (줄리어스 슐먼 사진)
 #soane
 P|Sir John Soane's House and Museum; plans of the basement and Wellcome V0013535.jpg|지하층·1층 평면 (19세기 석판화)
-I|2025-09-18 Inside Sir John Soane's Museum - 08.jpg|돔(Dome): 천창 아래 여러 층을 관통하는 조각 전시 공간
-I|2025-09-18 Inside Sir John Soane's Museum - 03.jpg|좁은 방을 가득 채운 수집품과 붙박이 진열장
-I|2025-09-18 Inside Sir John Soane's Museum - 19.jpg|노란 벽의 응접실(Drawing Room)
-I|2025-09-18 Inside Sir John Soane's Museum - 11.jpg|돔 공간을 올려다본 모습
-I|2025-09-18 Inside Sir John Soane's Museum - 06.jpg|돔 벽면의 고대 건축 파편
-I|Sir John Soane's House and Museum; the picture gallery at gr Wellcome V0013536.jpg|그림 전시실: 접이식 벽판에 그림을 겹겹이 건 모습 (19세기 석판화)
-I|Soane Breakfast Room ILN 1864.jpg|조찬실: 낮은 돔과 볼록거울 (1864년 판화)
+I|2025-09-18 Inside Sir John Soane's Museum - 08.jpg|돔(Dome): 천창 아래 여러 층을 관통하는 조각 전시 공간|dome|지하부터 천창까지 뚫린 수직 공간
+I|2025-09-18 Inside Sir John Soane's Museum - 03.jpg|좁은 방을 가득 채운 수집품과 붙박이 진열장|library|
+I|2025-09-18 Inside Sir John Soane's Museum - 19.jpg|노란 벽의 응접실(Drawing Room)|drawing|
+I|2025-09-18 Inside Sir John Soane's Museum - 11.jpg|돔 공간을 올려다본 모습|dome|
+I|2025-09-18 Inside Sir John Soane's Museum - 06.jpg|돔 벽면의 고대 건축 파편|dome|
+I|Sir John Soane's House and Museum; the picture gallery at gr Wellcome V0013536.jpg|그림 전시실: 접이식 벽판에 그림을 겹겹이 건 모습 (19세기 석판화)|picture|벽판을 열면 뒤에 또 그림이 걸려 있다
+I|Soane Breakfast Room ILN 1864.jpg|조찬실: 낮은 돔과 볼록거울 (1864년 판화)|breakfast|낮은 돔과 볼록거울로 작은 방을 넓게
 #lovell-beach
 P|Lovell Beach House drawing.png|생활층 평면도: 주방·식당·2층 높이 거실
 P|Lovell Beach House drawing2.JPG|북측 입면도 (HABS)
-I|CLERESTORY, LIVING AREA - Lovell Beach House, 1242 West Ocean Front, Newport Beach, Orange County, CA HABS CAL,30-NEWBE,1-8.tif|거실 영역과 고측창
-I|CLERESTORY, DINING AREA - Lovell Beach House, 1242 West Ocean Front, Newport Beach, Orange County, CA HABS CAL,30-NEWBE,1-9.tif|식당 영역과 고측창
-I|Lovell House bedroom interior HABS CAL,30-NEWBE,1-10.jpg|침실 (HABS)
-I|DOORS AND BUILT-IN DRAWERS, BEDROOM - Lovell Beach House, 1242 West Ocean Front, Newport Beach, Orange County, CA HABS CAL,30-NEWBE,1-10.tif|침실의 붙박이 서랍과 문
+I|CLERESTORY, LIVING AREA - Lovell Beach House, 1242 West Ocean Front, Newport Beach, Orange County, CA HABS CAL,30-NEWBE,1-8.tif|거실 영역과 고측창|living|
+I|CLERESTORY, DINING AREA - Lovell Beach House, 1242 West Ocean Front, Newport Beach, Orange County, CA HABS CAL,30-NEWBE,1-9.tif|식당 영역과 고측창|living|
+I|Lovell House bedroom interior HABS CAL,30-NEWBE,1-10.jpg|침실 (HABS)|bed|
+I|DOORS AND BUILT-IN DRAWERS, BEDROOM - Lovell Beach House, 1242 West Ocean Front, Newport Beach, Orange County, CA HABS CAL,30-NEWBE,1-10.tif|침실의 붙박이 서랍과 문|bed|
 I|ENTRANCE PLATFORM, NORTH (KITCHEN) STAIRS IN BACKGROUND - Lovell Beach House, 1242 West Ocean Front, Newport Beach, Orange County, CA HABS CAL,30-NEWBE,1-5.tif|진입 플랫폼과 주방 쪽 계단
 I|THREE CENTRAL BAYS, WEST ELEVATION - Lovell Beach House, 1242 West Ocean Front, Newport Beach, Orange County, CA HABS CAL,30-NEWBE,1-3.tif|서측 입면의 콘크리트 프레임
 I|NORTH ELEVATION, CLOSE VIEW - Lovell Beach House, 1242 West Ocean Front, Newport Beach, Orange County, CA HABS CAL,30-NEWBE,1-7.tif|북측 입면
@@ -125,61 +139,107 @@ I|Villa Mairea bookshelves.jpg|서재 공간의 책장과 창
 #darwin-martin
 P|D. D. Martin House EG.png|1층 평면도 (HABS 실측 기반)
 P|D. D. Martin House OG.png|2층 평면도: 침실층
-I|Darwin D. Martin House Living Room N.jpg|거실: 붙박이 소파와 배럴 체어 (초기 사진)
-I|Darwin D. Martin House Reception Room & Dining Room HABS NY,15-BUF,5-13.jpg|응접실과 식당 (HABS)
-I|Historic American Buildings Survey, Plate - 51, 'Wohnhaus Martin, Buffalo, N. Y. Gesellschaftszimmer und Speisezimmer' in Frank Lloyd Wright Ausgefuhrte Bauten (Berlin- Ernst HABS NY,15-BUF,5-13.tif|응접실과 식당 (1910년 바스무트 작품집)
-I|Historic American Buildings Survey, Plate - 53, 'Wohnhaus Martin, Buffalo, N. Y. Wohnzimmer mit Heizkorper und Beleuchtung' in Frank Lloyd Wright Ausgefuhrte Bauten (Berlin- Ernst HABS NY,15-BUF,5-11.tif|거실과 라디에이터 디테일 (1910년 바스무트 작품집)
-I|Historic American Buildings Survey, Plate - 50, 'Wohnhaus Martin, Buffalo, N. Y. Kamin in Wohnzimmer' in Frank Lloyd Wright Ausgefuhrte Bauten (Berlin- Ernst Wasmuth A. G., 1911), HABS NY,15-BUF,5-10.tif|거실 벽난로 (1910년 바스무트 작품집)
+I|Darwin D. Martin House Living Room N.jpg|거실: 붙박이 소파와 배럴 체어 (초기 사진)|living|붙박이 소파와 배럴 체어
+I|Darwin D. Martin House Reception Room & Dining Room HABS NY,15-BUF,5-13.jpg|응접실과 식당 (HABS)|dining|
+I|Historic American Buildings Survey, Plate - 51, 'Wohnhaus Martin, Buffalo, N. Y. Gesellschaftszimmer und Speisezimmer' in Frank Lloyd Wright Ausgefuhrte Bauten (Berlin- Ernst HABS NY,15-BUF,5-13.tif|응접실과 식당 (1910년 바스무트 작품집)|dining|
+I|Historic American Buildings Survey, Plate - 53, 'Wohnhaus Martin, Buffalo, N. Y. Wohnzimmer mit Heizkorper und Beleuchtung' in Frank Lloyd Wright Ausgefuhrte Bauten (Berlin- Ernst HABS NY,15-BUF,5-11.tif|거실과 라디에이터 디테일 (1910년 바스무트 작품집)|living|
+I|Historic American Buildings Survey, Plate - 50, 'Wohnhaus Martin, Buffalo, N. Y. Kamin in Wohnzimmer' in Frank Lloyd Wright Ausgefuhrte Bauten (Berlin- Ernst Wasmuth A. G., 1911), HABS NY,15-BUF,5-10.tif|거실 벽난로 (1910년 바스무트 작품집)|living|
 I|Frank Lloyd Wright - Buffalo, NY - Darwin D. Martin House (A).jpg|외관
 I|Darwin Martin House entrance and front of house with tour group.jpg|정면 입구
 #glessner
 P|GlessnerFloorPlan.gif|1층 평면도 (HABS): 거리 쪽은 닫고 남쪽 중정을 향해 방들을 L자로 배열
-I|Main Hall, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL - 54202570736.jpg|중앙 홀
-I|Fireplace, Parlor, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL - 54202987920.jpg|응접실(파러) 벽난로
-I|Dining Room, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL.jpg|식당
-I|Historic American Buildings Survey Photocopy c. 1923 from J. J. Glessner The Story of a House LIBRARY- WEST AND NORTH SIDES - John J. Glessner House, 1800 South Prairie Avenue, HABS ILL,16-CHIG,17-8.tif|서재 (1923년경 사진, HABS)
+I|Main Hall, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL - 54202570736.jpg|중앙 홀|hall|
+I|Fireplace, Parlor, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL - 54202987920.jpg|응접실(파러) 벽난로|parlor|
+I|Dining Room, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL.jpg|식당|dining|
+I|Historic American Buildings Survey Photocopy c. 1923 from J. J. Glessner The Story of a House LIBRARY- WEST AND NORTH SIDES - John J. Glessner House, 1800 South Prairie Avenue, HABS ILL,16-CHIG,17-8.tif|서재 (1923년경 사진, HABS)|library|
 I|Stairway, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL - 54202763279.jpg|계단
-I|Kitchen, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL - 54202976295.jpg|주방
-I|Courtyard Guest Bedroom, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL.jpg|중정 쪽 손님 침실
-I|Historic American Buildings Survey Photocopy c. 1923 from J. J. Glessner, The Story of a House INTERIOR COURT - John J. Glessner House, 1800 South Prairie Avenue, Chicago, Cook HABS ILL,16-CHIG,17-5.tif|남향 중정 (1923년경 사진, HABS)
+I|Kitchen, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL - 54202976295.jpg|주방|kitchen|
+I|Courtyard Guest Bedroom, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL.jpg|중정 쪽 손님 침실|bed|
+I|Historic American Buildings Survey Photocopy c. 1923 from J. J. Glessner, The Story of a House INTERIOR COURT - John J. Glessner House, 1800 South Prairie Avenue, Chicago, Cook HABS ILL,16-CHIG,17-5.tif|남향 중정 (1923년경 사진, HABS)|court|
+I|Historic American Buildings Survey Photocopy c. 1923 from J. J. Glessner The Story of a House FIRST FLOOR STAIRHALL- SOUTH - John J. Glessner House, 1800 South Prairie Avenue, HABS ILL,16-CHIG,17-7.tif|중앙 홀과 계단|hall|
+I|Main Hall, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL - 54202581176.jpg|중앙 홀과 계단|hall|
+I|Main Staircase, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL - 54202829519.jpg|중앙 홀과 계단|hall|
+I|Fireplace, Parlor, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL - 54202815129.jpg|응접실(파러)|parlor|
+I|Fireplace, Parlor, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL.jpg|응접실(파러)|parlor|
+I|Historic American Buildings Survey Photocopy c. 1923 from J. J. Glessner The Story of a House DINING ROOM- WEST AND NORTH SIDES - John J. Glessner House, 1800 South Prairie HABS ILL,16-CHIG,17-10.tif|식당|dining|
+I|Dining Room, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL - 54202804688.jpg|식당|dining|
+I|Fireplace, Dining Room, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL.jpg|식당|dining|
+I|Historic American Buildings Survey PHOTOCOPY OF PRELIMINARY DESIGN Courtesy Houghton Library, Harvard University - John J. Glessner House, 1800 South Prairie Avenue, Chicago, HABS ILL,16-CHIG,17-12.tif|서재|library|
+I|Library, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL - 54202826733.jpg|서재|library|
+I|Library, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL - 54202565716.jpg|서재|library|
+I|Kitchen, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL - 54202974210.jpg|주방|kitchen|
+I|Kitchen, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL.jpg|주방|kitchen|
+I|Courtyard Guest Bedroom, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL - 54201637767.jpg|침실|bed|
+I|Fireplace, Primary Bedroom, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL.jpg|침실|bed|
+I|Fireplace, Corner Guest Bedroom, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL - 54202775294.jpg|침실|bed|
+I|Historic American Buildings Survey Photocopy c. 1923 from J. J. Glessner The Story of a House SCHOOL ROOM - John J. Glessner House, 1800 South Prairie Avenue, Chicago, Cook HABS ILL,16-CHIG,17-9.tif|공부방(스쿨룸)|school|
+I|Schoolroom Fireplace, Glessner House, Prairie Avenue and 18th Street, Near South Side, Chicago, IL - 54202737994.jpg|공부방(스쿨룸)|school|
 #monticello
 P|Monticello, State Route 53 vicinity, Charlottesville, Charlottesville, VA HABS VA,2-CHAR.V,1- (sheet 4 of 32).tif|평면도 (HABS 실측)
 P|Monticello, State Route 53 vicinity, Charlottesville, Charlottesville, VA HABS VA,2-CHAR.V,1- (sheet 5 of 32).tif|상층 평면도 (HABS 실측)
-I|INTERIOR, ENTRANCE HALL, LOOKING EAST - Monticello, State Route 53 vicinity, Charlottesville, Charlottesville, VA HABS VA,2-CHAR.V,1-28.tif|현관 홀 (HABS)
-I|INTERIOR, DOME ROOM - Monticello, State Route 53 vicinity, Charlottesville, Charlottesville, VA HABS VA,2-CHAR.V,1-38.tif|돔 룸 (HABS)
-I|Charlottesville - The dining room at Monticello.jpg|식당
-I|Monticello - Jefferson's study.jpg|제퍼슨의 서재
-I|INTERIOR, MASTER BEDROOM, LOOKING SOUTHWEST - Monticello, State Route 53 vicinity, Charlottesville, Charlottesville, VA HABS VA,2-CHAR.V,1-35.tif|주인 침실: 벽감 침대 (HABS)
-I|INTERIOR, SOUTH STAIRCASE - Monticello, State Route 53 vicinity, Charlottesville, Charlottesville, VA HABS VA,2-CHAR.V,1-37.tif|남쪽 계단: 폭이 좁은 숨은 계단 (HABS)
-I|Oculus in the Octagon Room, Monticello.jpg|팔각실 천장의 원형 창
+I|INTERIOR, ENTRANCE HALL, LOOKING EAST - Monticello, State Route 53 vicinity, Charlottesville, Charlottesville, VA HABS VA,2-CHAR.V,1-28.tif|현관 홀 (HABS)|entry|
+I|INTERIOR, DOME ROOM - Monticello, State Route 53 vicinity, Charlottesville, Charlottesville, VA HABS VA,2-CHAR.V,1-38.tif|돔 룸 (HABS)|dome|
+I|Charlottesville - The dining room at Monticello.jpg|식당|dining|
+I|Monticello - Jefferson's study.jpg|제퍼슨의 서재|study|
+I|INTERIOR, MASTER BEDROOM, LOOKING SOUTHWEST - Monticello, State Route 53 vicinity, Charlottesville, Charlottesville, VA HABS VA,2-CHAR.V,1-35.tif|주인 침실: 벽감 침대 (HABS)|bed|
+I|INTERIOR, SOUTH STAIRCASE - Monticello, State Route 53 vicinity, Charlottesville, Charlottesville, VA HABS VA,2-CHAR.V,1-37.tif|남쪽 계단: 폭이 좁은 숨은 계단 (HABS)|stair|
+I|Oculus in the Octagon Room, Monticello.jpg|팔각실 천장의 원형 창|dome|
+I|INTERIOR, ENTRANCE HALL, BALCONY, DETAIL OF CORNICE IN CORNER - Monticello, State Route 53 vicinity, Charlottesville, Charlottesville, VA HABS VA,2-CHAR.V,1-31.tif|현관 홀|entry|
+I|INTERIOR, ENTRANCE HALL, BALCONY, DETAIL OF CORNICE - Monticello, State Route 53 vicinity, Charlottesville, Charlottesville, VA HABS VA,2-CHAR.V,1-30.tif|현관 홀|entry|
+I|INTERIOR, ENTRANCE HALL, LOOKING NORTHEAST FROM BALCONY - Monticello, State Route 53 vicinity, Charlottesville, Charlottesville, VA HABS VA,2-CHAR.V,1-29.tif|현관 홀|entry|
+I|Monticello parlor 7333.jpg|응접실(파러)|parlor|
+I|Monticello parlor 7334.jpg|응접실(파러)|parlor|
+I|INTERIOR, DINING ROOM, DETAIL OF NORTH WALL - Monticello, State Route 53 vicinity, Charlottesville, Charlottesville, VA HABS VA,2-CHAR.V,1-34.tif|식당|dining|
+I|Monticello dining room 7335.jpg|식당|dining|
+I|Study at Thomas Jefferson's Monticello home, Charlottesville, Virginia LCCN2011635145.tif|제퍼슨의 서재|study|
+I|20240624-130159-013 - Thomas Jefferson's Study.jpg|제퍼슨의 서재|study|
+I|INTERIOR, NORTHEAST BEDROOM - Monticello, State Route 53 vicinity, Charlottesville, Charlottesville, VA HABS VA,2-CHAR.V,1-36.tif|침실|bed|
 #mark-twain
 P|Mark Twain House - HABS drawing 00003a.jpg|1층 평면도 (HABS 실측)
 P|Mark Twain House - HABS drawing 00004a.jpg|2층 평면도
 P|Mark Twain House - HABS drawing 00005a.jpg|3층 평면도: 당구실(집필실)
-I|INTERIOR, FIRST FLOOR, LIBRARY, EAST WALL WITH FIREPLACE AND MANTLE, WITH SCALE - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington HABS CONN,2-HARF,16-62.tif|1층 서재 벽난로 (HABS)
-I|INTERIOR, FIRST FLOOR, DINING ROOM, GENERAL VIEW FROM THE SOUTH - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington Avenue), Hartford, HABS CONN,2-HARF,16-55.tif|1층 식당 (HABS)
-I|INTERIOR, FIRST FLOOR, ENTRANCE HALL, FIREPLACE ON NORTH WALL - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington Avenue), Hartford, HABS CONN,2-HARF,16-45.tif|현관 홀 벽난로 (HABS)
-I|INTERIOR, SECOND FLOOR, STAIR HALL, GENERAL VIEW FROM THE NORTH - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington Avenue), Hartford, HABS CONN,2-HARF,16-75.tif|2층 계단홀 (HABS)
-I|INTERIOR, THIRD FLOOR, BILLIARD ROOM, GENERAL VIEW TO THE SOUTH - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington Avenue), Hartford, HABS CONN,2-HARF,16-89.tif|3층 당구실: 트웨인의 집필실 (HABS)
-I|INTERIOR, FIRST FLOOR, OBSERVATORY, VIEW FROM THE LIBRARY TO THE SOUTH - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington Avenue), HABS CONN,2-HARF,16-67.tif|서재에서 본 온실 (HABS)
-I|INTERIOR, FIRST FLOOR, MAHOGANY GUEST ROOM, GENERAL VIEW TO THE NORTH - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington Avenue), HABS CONN,2-HARF,16-69.tif|1층 마호가니 손님방 (HABS)
+I|INTERIOR, FIRST FLOOR, LIBRARY, EAST WALL WITH FIREPLACE AND MANTLE, WITH SCALE - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington HABS CONN,2-HARF,16-62.tif|1층 서재 벽난로 (HABS)|library|
+I|INTERIOR, FIRST FLOOR, DINING ROOM, GENERAL VIEW FROM THE SOUTH - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington Avenue), Hartford, HABS CONN,2-HARF,16-55.tif|1층 식당 (HABS)|dining|
+I|INTERIOR, FIRST FLOOR, ENTRANCE HALL, FIREPLACE ON NORTH WALL - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington Avenue), Hartford, HABS CONN,2-HARF,16-45.tif|현관 홀 벽난로 (HABS)|entry|
+I|INTERIOR, SECOND FLOOR, STAIR HALL, GENERAL VIEW FROM THE NORTH - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington Avenue), Hartford, HABS CONN,2-HARF,16-75.tif|2층 계단홀 (HABS)|stair|
+I|INTERIOR, THIRD FLOOR, BILLIARD ROOM, GENERAL VIEW TO THE SOUTH - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington Avenue), Hartford, HABS CONN,2-HARF,16-89.tif|3층 당구실: 트웨인의 집필실 (HABS)|billiard|
+I|INTERIOR, FIRST FLOOR, OBSERVATORY, VIEW FROM THE LIBRARY TO THE SOUTH - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington Avenue), HABS CONN,2-HARF,16-67.tif|서재에서 본 온실 (HABS)|library|
+I|INTERIOR, FIRST FLOOR, MAHOGANY GUEST ROOM, GENERAL VIEW TO THE NORTH - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington Avenue), HABS CONN,2-HARF,16-69.tif|1층 마호가니 손님방 (HABS)|guest|
+I|INTERIOR, FIRST FLOOR, ENTRANCE HALL, VIEW OF STAIRCASE IN SOUTHWEST CORNER FROM THE NORTH - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 HABS CONN,2-HARF,16-46.tif|현관 홀|entry|
+I|INTERIOR, FIRST FLOOR, LIBRARY, VIEW TO NORTHEAST - Mark Twain House, Carriage House, 351 Farmington Avenue, Hartford, Hartford County, CT HABS CONN,2-HARF,16A-13.tif|서재|library|
+I|INTERIOR, FIRST FLOOR, LIBRARY, VIEW OF ALCOVE ON WEST WALL - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington Avenue), Hartford, HABS CONN,2-HARF,16-61.tif|서재|library|
+I|Twain House Observatory HABS CONN,2-HARF,16-67.jpg|서재 끝의 온실|conservatory|
+I|INTERIOR, FIRST FLOOR, DINING ROOM, EAST WALL, POCKET DOORS TO DRAWING ROOM - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington Avenue), HABS CONN,2-HARF,16-60.tif|식당|dining|
+I|INTERIOR, FIRST FLOOR, DINING ROOM, VIEW OF WEST WALL FROM EAST, DUPLICATING HISTORIC VIEW (SEE CT-359-51) - Mark Twain House, 351 Farmington Avenue (corrected from original HABS CONN,2-HARF,16-58.tif|식당|dining|
+I|INTERIOR, FIRST FLOOR, MAHOGANY GUEST ROOM, EAST WALL, DETAIL OF SPEAKING TUBE MOUTHPIECE (TUBE TO KITCHEN) - Mark Twain House, 351 Farmington Avenue (corrected from original HABS CONN,2-HARF,16-70.tif|1층 마호가니 손님방|guest|
+I|INTERIOR, FIRST FLOOR, MAHOGANY GUEST ROOM, DETAIL OF FIREPLACE AND MANTLE IN NORTHWEST CORNER FROM THE EAST - Mark Twain House, 351 Farmington Avenue (corrected from original HABS CONN,2-HARF,16-71.tif|1층 마호가니 손님방|guest|
+I|INTERIOR, SECOND FLOOR STAIR HALL, DETAIL OF STAIRCASE FROM THE NORTH - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington Avenue), HABS CONN,2-HARF,16-76.tif|계단홀|stair|
+I|INTERIOR, THIRD FLOOR, STAIR HALL, GENERAL VIEW FROM THE NORTH - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington Avenue), Hartford, HABS CONN,2-HARF,16-88.tif|계단홀|stair|
+I|INTERIOR, SECOND FLOOR, SUSY'S BEDROOM, GENERAL VIEW FROM THE SOUTH - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington Avenue), HABS CONN,2-HARF,16-87.tif|2층 침실|bed|
+I|INTERIOR, SECOND FLOOR, CLARA AND JEAN'S BEDROOM, DETAIL VIEW OF FIREPLACE, MANTLE AND DOOR - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 HABS CONN,2-HARF,16-86.tif|2층 침실|bed|
+I|INTERIOR, SECOND FLOOR, MR. AND MRS. CLEMENS' BEDROOM, ROOM, DETAIL VIEW OF FIREPLACE ON SOUTH WALL - Mark Twain House, 351 Farmington Avenue (corrected from original address of HABS CONN,2-HARF,16-79.tif|2층 침실|bed|
+I|INTERIOR, SECOND FLOOR, SOUTHEAST CORNER BATH, VIEW FROM THE WEST - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington Avenue), Hartford, HABS CONN,2-HARF,16-85.tif|욕실|bath|
+I|INTERIOR, FIRST FLOOR, BATH, VIEW TO EAST - Mark Twain House, 351 Farmington Avenue (corrected from original address of 531 Farmington Avenue), Hartford, Hartford County, CT HABS CONN,2-HARF,16-74.tif|욕실|bath|
+I|Billiard Room - Mark Twain House.tiff|3층 당구실(집필실)|billiard|
+I|INTERIOR, THIRD FLOOR, BILLIARD ROOM, SOUTH WALL, DETAIL OF TRANSLUCENT CARVED MARBLE WINDOW ON THE WEST SIDE - Mark Twain House, 351 Farmington Avenue (corrected from original HABS CONN,2-HARF,16-91.tif|3층 당구실(집필실)|billiard|
+I|INTERIOR, FIRST FLOOR, KITCHEN, VIEW TO THE SOUTHEAST - Mark Twain House, Carriage House, 351 Farmington Avenue, Hartford, Hartford County, CT HABS CONN,2-HARF,16A-14.tif|주방|kitchen|
 #fairbanks
 P|Fairbanks House, Dedham - Floor plan.png|1층 평면도 (19세기 말 스케치): 중앙 굴뚝 양옆의 방이 가장 오래된 부분
-I|First floor parlor west elevation Fairbanks.jpg|1층 응접실(파러)
-I|Kitchen west wall Fairbanks.jpg|주방 서쪽 벽 — 큰 벽난로
-I|Second floor bedroom Fairbanks.jpg|2층 침실
-I|Second floor workroom Fairbanks.jpg|2층 작업실
-I|INTERIOR, BEDROOM WITH WOOD CLOSET, SECOND FLOOR - Jonathan Fairbanks House, 511 East Street, Dedham, Norfolk County, MA HABS MASS,11-DED,1-28.tif|나무 벽장이 있는 2층 침실 (HABS)
-I|INTERIOR, EAST ELEVATION, BEDROOM, FIRST FLOOR - Jonathan Fairbanks House, 511 East Street, Dedham, Norfolk County, MA HABS MASS,11-DED,1-13.tif|1층 침실 (HABS)
+I|First floor parlor west elevation Fairbanks.jpg|1층 응접실(파러)|parlor|
+I|Kitchen west wall Fairbanks.jpg|주방 서쪽 벽 — 큰 벽난로|kitchen|집 전체를 데우는 큰 벽난로
+I|Second floor bedroom Fairbanks.jpg|2층 침실|upper|
+I|Second floor workroom Fairbanks.jpg|2층 작업실|upper|
+I|INTERIOR, BEDROOM WITH WOOD CLOSET, SECOND FLOOR - Jonathan Fairbanks House, 511 East Street, Dedham, Norfolk County, MA HABS MASS,11-DED,1-28.tif|나무 벽장이 있는 2층 침실 (HABS)|upper|
+I|INTERIOR, EAST ELEVATION, BEDROOM, FIRST FLOOR - Jonathan Fairbanks House, 511 East Street, Dedham, Norfolk County, MA HABS MASS,11-DED,1-13.tif|1층 침실 (HABS)|bed1|
 #kingscote
 P|Kingscote, Bellevue Avenue and Bowery Street, Newport, Newport County, RI HABS RI,3-NEWP,61- (sheet 2 of 6).tif|배치도와 대문 디테일 (HABS)
 P|Kingscote, Bellevue Avenue and Bowery Street, Newport, Newport County, RI HABS RI,3-NEWP,61- (sheet 3 of 6).tif|1층 평면도 (HABS 실측)
 P|Kingscote, Bellevue Avenue and Bowery Street, Newport, Newport County, RI HABS RI,3-NEWP,61- (sheet 4 of 6).tif|남측 정면 입면도 (HABS)
-I|DINING ROOM, LOOKING NORTHEAST - Kingscote, Bellevue Avenue and Bowery Street, Newport, Newport County, RI HABS RI,3-NEWP,61-11.tif|1881년 증축된 식당 (HABS)
-I|DINING ROOM, LOOKING WEST TOWARD FIREPLACE - Kingscote, Bellevue Avenue and Bowery Street, Newport, Newport County, RI HABS RI,3-NEWP,61-12.tif|식당 벽난로 쪽 (HABS)
-I|DOUBLE PARLORS, LOOKING NORTHWEST - Kingscote, Bellevue Avenue and Bowery Street, Newport, Newport County, RI HABS RI,3-NEWP,61-10.tif|이어진 두 응접실 (HABS)
-I|FRONT STAIRS, LOOKING NORTH FROM FRONT ENTRANCE - Kingscote, Bellevue Avenue and Bowery Street, Newport, Newport County, RI HABS RI,3-NEWP,61-9.tif|현관 계단 (HABS)
-I|VIEW IN SOUTHEAST SECOND-FLOOR BEDROOM - Kingscote, Bellevue Avenue and Bowery Street, Newport, Newport County, RI HABS RI,3-NEWP,61-14.tif|2층 남동쪽 침실 (HABS)
+I|DINING ROOM, LOOKING NORTHEAST - Kingscote, Bellevue Avenue and Bowery Street, Newport, Newport County, RI HABS RI,3-NEWP,61-11.tif|1881년 증축된 식당 (HABS)|dining|코르크 천장과 티파니 유리 벽돌
+I|DINING ROOM, LOOKING WEST TOWARD FIREPLACE - Kingscote, Bellevue Avenue and Bowery Street, Newport, Newport County, RI HABS RI,3-NEWP,61-12.tif|식당 벽난로 쪽 (HABS)|dining|
+I|DOUBLE PARLORS, LOOKING NORTHWEST - Kingscote, Bellevue Avenue and Bowery Street, Newport, Newport County, RI HABS RI,3-NEWP,61-10.tif|이어진 두 응접실 (HABS)|parlor|
+I|FRONT STAIRS, LOOKING NORTH FROM FRONT ENTRANCE - Kingscote, Bellevue Avenue and Bowery Street, Newport, Newport County, RI HABS RI,3-NEWP,61-9.tif|현관 계단 (HABS)|stair|
+I|VIEW IN SOUTHEAST SECOND-FLOOR BEDROOM - Kingscote, Bellevue Avenue and Bowery Street, Newport, Newport County, RI HABS RI,3-NEWP,61-14.tif|2층 남동쪽 침실 (HABS)|bed|
 I|Photocopy of circa 1839 watercolor by Richard Upjohn, Architect, in Avery Library, Columbia University, New York, New York PERSPECTIVE RENDERING FROM THE SOUTHWEST - Kingscote, HABS RI,3-NEWP,61-16.tif|건축가 업존의 1839년경 수채 투시도
 #standen
 P|'Exploring_Standen'_Plan_of_Standen_House_and_Gardens_-_geograph.org.uk_-_7247552.jpg|?
@@ -191,31 +251,31 @@ I|Larkspur_Bedroom_&_Dressing_Room_(1)_2024-10-08.jpg|'라크스퍼' 침실과 �
 I|Standen_House_kitchen_2024-10-08.jpg|주방
 #chiswick
 P|Floor_paln_of_Chiswick_House_with_additional_wings.jpg|주층 평면도: 중앙 팔각 돔 홀을 방들이 둘러싸는 빌라 (양옆은 후대 증축 날개)
-I|The_coffered_ceiling_in_the_Domed_Hall.jpg|중앙 팔각 돔 홀의 격자 천장
-I|View_of_Gallery_at_Chiswick_House.JPG|갤러리: 원형·팔각형 방이 이어지는 연속 공간
-I|View_of_Upper_Tribune_from_Portico.JPG|포르티코에서 본 위층 트리뷴(돔 홀)
-I|Possible_Jacobite_symbols_in_the_fireplaces_in_the_Red_Velvet_room_at_Chiswick_house.jpg|붉은 벨벳 방의 벽난로
-I|Tuscan_columns_in_Lower_Tribunal.jpg|아래층 트리뷴의 토스카나식 기둥
-I|Bedchamber_closet.jpg|침실 옆 작은 방(클로짓)
+I|The_coffered_ceiling_in_the_Domed_Hall.jpg|중앙 팔각 돔 홀의 격자 천장|tribune|
+I|View_of_Gallery_at_Chiswick_House.JPG|갤러리: 원형·팔각형 방이 이어지는 연속 공간|gallery|
+I|View_of_Upper_Tribune_from_Portico.JPG|포르티코에서 본 위층 트리뷴(돔 홀)|tribune|
+I|Possible_Jacobite_symbols_in_the_fireplaces_in_the_Red_Velvet_room_at_Chiswick_house.jpg|붉은 벨벳 방의 벽난로|velvet|
+I|Tuscan_columns_in_Lower_Tribunal.jpg|아래층 트리뷴의 토스카나식 기둥|lower|
+I|Bedchamber_closet.jpg|침실 옆 작은 방(클로짓)|closet|
 #villa-barbaro
 P|Villa_Barbaro_Maser_pianta_Bertotti_Scamozzi_1781.jpg|평면도 (베르토티 스카모치, 1781): 중앙 본채와 양옆 농장 날개
 P|PiantaVillaBarbaro.png|팔라디오 『건축 4서』(1570)의 평면도
 P|Villa_Barbaro_Maser_sezione_Bertotti_Scamozzi_1781.jpg|단면도 (베르토티 스카모치, 1781)
-I|Sala_a_crociera_Kind.jpg|십자형 홀(Sala a crociera): 베로네세의 눈속임 프레스코
-I|Sala_dell'Olimpo_Madame.jpg|올림포스의 방(Sala dell'Olimpo)
-I|Sala_a_crociera_Hund.jpg|십자형 홀의 프레스코 디테일
-I|Sala_del_Cane_Hund.jpg|개의 방(Sala del Cane)
-I|Paolo_Veronese_-_Illusory_Door_-_WGA24887.jpg|그려진 문: 실제 문처럼 보이는 눈속임 벽화
-I|Paolo_Veronese_-_Sala_dell'Olimpo_-_WGA24894.jpg|올림포스의 방 천장화
+I|Sala_a_crociera_Kind.jpg|십자형 홀(Sala a crociera): 베로네세의 눈속임 프레스코|crociera|그려진 문에서 아이가 내다보는 눈속임
+I|Sala_dell'Olimpo_Madame.jpg|올림포스의 방(Sala dell'Olimpo)|olimpo|
+I|Sala_a_crociera_Hund.jpg|십자형 홀의 프레스코 디테일|crociera|
+I|Sala_del_Cane_Hund.jpg|개의 방(Sala del Cane)|cane|
+I|Paolo_Veronese_-_Illusory_Door_-_WGA24887.jpg|그려진 문: 실제 문처럼 보이는 눈속임 벽화|crociera|
+I|Paolo_Veronese_-_Sala_dell'Olimpo_-_WGA24894.jpg|올림포스의 방 천장화|olimpo|
 #nakagin
 P|Nakagin_capsule_arrangement_(typ2).svg|기준층 캡슐 배치도: 두 코어(계단·엘리베이터) 둘레에 캡슐이 매달린다
-I|Capsule_from_Nakagin_Capsule_Tower_Building_DSCN0161.jpg|원형 창으로 들여다본 전시 캡슐 내부
-I|Capsule_from_Nakagin_Capsule_Tower_Building_DSCN0159.jpg|보존·전시된 캡슐: 왼쪽 욕실 유닛, 오른쪽 붙박이 가전·수납 벽
-I|Nakagin_Capsule_Tower_(51474240608).jpg|붙박이 수납·가전 벽과 원형 창 (2021년)
-I|Nakagin_Capsule_Tower_(51474207983).jpg|원형 창 밖 긴자 풍경
-I|Nakagin_Capsule_Tower_(51474190998).jpg|비워진 캡슐 내부: 원형 창과 붙박이 벽 (2021년)
+I|Capsule_from_Nakagin_Capsule_Tower_Building_DSCN0161.jpg|원형 창으로 들여다본 전시 캡슐 내부|capsule|
+I|Capsule_from_Nakagin_Capsule_Tower_Building_DSCN0159.jpg|보존·전시된 캡슐: 왼쪽 욕실 유닛, 오른쪽 붙박이 가전·수납 벽|capsule|
+I|Nakagin_Capsule_Tower_(51474240608).jpg|붙박이 수납·가전 벽과 원형 창 (2021년)|capsule|
+I|Nakagin_Capsule_Tower_(51474207983).jpg|원형 창 밖 긴자 풍경|capsule|
+I|Nakagin_Capsule_Tower_(51474190998).jpg|비워진 캡슐 내부: 원형 창과 붙박이 벽 (2021년)|capsule|
 I|Nakagin_Capsule_Tower_(51473997551).jpg|복도에서 본 캡슐 출입문
-I|Nakagin_Capsule_Tower_03.jpg|캡슐 내부: 붙박이 침상, 가전·수납 벽, 원형 창 (견본 캡슐)
+I|Nakagin_Capsule_Tower_03.jpg|캡슐 내부: 붙박이 침상, 가전·수납 벽, 원형 창 (견본 캡슐)|capsule|
 #marmalade-lane
 I|Marmalade Lane 01.jpg|공동 정원과 테라스 하우스들
 I|Marmalade Lane 02.jpg|공동 정원 쪽에서 본 주택 뒷면

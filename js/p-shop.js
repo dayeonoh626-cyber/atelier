@@ -4,12 +4,42 @@ const CC = [["all", "전체 국가"], ["KR", "한국"], ["DE", "독일"], ["AT",
 const inCountry = (p, c) => c === "all" || brandAvail(p.b).includes(c);
 const catCover = id => PRODUCTS_.find(p => p.c === id && p.img && /^[0-9a-f]\//.test(p.img)) || PRODUCTS_.find(p => p.c === id && p.img);
 
+// curated collections (2×2 thumbnail panels, like a gallery's "pieces we think you'll love")
+const COLS = [
+  ["dk", "덴마크 모던의 명작", "Danish Modern", "베그너·야콥센·묄가드. 나무와 곡선, 오래 쓰는 기본형.", p => p.o === "DK"],
+  ["wien", "빈의 공예, 오늘의 빈", "Wiener Moderne", "로브마이어의 유리, 비트만의 소파, 토넷의 곡목.", p => p.o === "AT"],
+  ["light", "빛을 설계하는 조명", "Light", "펜던트 하나로 방의 무게중심이 바뀌어요.", p => catById[p.c]?.g === "조명" && (p.pr || 0) >= 3],
+  ["mcm", "1950년대, 미드센추리", "Mid-century", "전후 10여 년에 나온 의자·조명이 지금도 기준이에요.", p => p.y >= 1945 && p.y <= 1965],
+  ["it", "이탈리아의 형태", "Italian Design", "카스틸리오니부터 벨리니까지, 조각 같은 가구.", p => p.o === "IT"],
+  ["bath", "욕실과 주방, 하이엔드로", "Bath & Kitchen", "수전·세면대·주방 시스템. 매일 손에 닿는 물건.", p => ["욕실", "주방"].includes(catById[p.c]?.g)],
+];
+const colItems = c => PRODUCTS_.filter(c[4]);
+const colsRow = () => `<section class="section">${sh("컬렉션")}<div class="cols">${COLS.map(c => {
+  const xs = colItems(c), th = xs.filter(p => p.img).sort((a, b) => (b.is === "o") - (a.is === "o")).slice(0, 4); if (xs.length < 4) return "";
+  return `<a class="colp" href="#/col/${c[0]}"><span class="eyebrow">${esc(c[2])}</span><h3>${esc(c[1])}</h3><div class="q">${th.map(p => `<span>${fr(prodImg(p), p.n, { cls: "contain" })}</span>`).join("")}</div><span class="go">${xs.length}개 보기 ${ico("arrow", 14)}</span></a>`;
+}).join("")}</div></section>`;
+P.col = id => {
+  const c = COLS.find(x => x[0] === id); if (!c) return P.shop();
+  const xs = colItems(c);
+  return `<nav class="crumb" aria-label="위치"><a href="#/shop">제품</a>${ico("chev", 14)}<b>컬렉션</b></nav>` + head(esc(c[2]), esc(c[1]), esc(c[3])) +
+    `<div class="pgrid">${xs.map(pcard).join("")}</div>` +
+    `<section class="section">${sh("다른 컬렉션")}<div class="chips">${COLS.filter(x => x !== c).map(x => `<a class="chip" href="#/col/${x[0]}">${esc(x[1])}</a>`).join("")}</div></section>`;
+};
+// editorial hero: one piece a day, large image + serif headline
+function shopHero() {
+  const pool = PRODUCTS_.filter(p => p.img && (p.pr || 0) >= 3 && p.t && ["lounge", "chair", "pendant", "lamp", "table"].includes(p.c)); if (!pool.length) return "";
+  const p = pick(pool), cat = catById[p.c] || {};
+  return `<a class="shero fade" href="#/p/${p.id}"><div class="shero-img">${fr(prodImg(p), p.n, { cls: "contain", eager: true, w: 960 })}</div>
+    <div class="shero-txt"><span class="eyebrow">오늘의 오브제 · ${esc(cat.n || "")}</span><h2>${esc(p.n)}</h2><div class="latin">${esc([p.d, p.y].filter(Boolean).join(", "))}</div>
+    <p>${esc(p.t)}</p><span class="btn">${esc(p.b)} 자세히 보기 ${ico("arrow", 16)}</span></div></a>`;
+}
 P.shop = (a, c = "all") => {
   if (a && catById[a]) return shopCat(a, c);
   const g = a && PGROUPS.includes(a) ? a : "all";
   if (!PRODUCTS_.length) return head("Objects", "제품", "") + empty("shop", "제품 데이터를 준비하고 있어요", "");
   const brands = Object.entries(PRODUCTS_.reduce((o, p) => (o[p.b] = (o[p.b] || 0) + 1, o), {})).sort((x, y) => y[1] - x[1]);
   return head("Objects & Finishes", "제품", `디자이너 브랜드와 하이엔드 메이커의 대표작만 골랐어요. 가구·조명·오브제부터 몰딩·타일·벽지·바닥재, 수전·세면대·변기, 주방, 도어 핸들과 스위치까지 ${PRODUCTS_.length}개 제품, ${brands.length}개 브랜드를 한국·독일·오스트리아 구매처와 함께 정리했어요.`) +
+    (g === "all" ? shopHero() + colsRow() : "") +
     `<a class="search-box" href="#/search" style="display:block"><span class="sr">제품 검색</span>${ico("search", 20)}<input type="search" placeholder="제품, 브랜드, 디자이너 검색 (예: 수전, Vola, Wegner)" tabindex="-1" readonly style="pointer-events:none"></a>` +
     chips([["all", "전체"], ...PGROUPS.map(x => [x, x, PRODUCTS_.filter(p => catById[p.c]?.g === x).length])], g, v => v === "all" ? "#/shop" : `#/shop/${enc(v)}`, "rail") +
     PGROUPS.filter(x => g === "all" || x === g).map(x => {

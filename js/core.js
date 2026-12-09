@@ -178,7 +178,7 @@ const lbClose = () => { lb.hidden = true; $("img", lb).removeAttribute("src"); d
 
 // ── navigation
 const TABS = [["", "feed", "피드"], ["shop", "shop", "제품"], ["ref", "plan", "레퍼런스"], ["reel", "reel", "릴"], ["library", "library", "라이브러리"]];
-const TAB_OF = { "": "", feed: "", style: "", m: "", shop: "shop", p: "shop", brand: "shop", ref: "ref", project: "ref", reel: "reel" };
+const TAB_OF = { "": "", feed: "", style: "", m: "", shop: "shop", p: "shop", brand: "shop", col: "shop", ref: "ref", project: "ref", reel: "reel" };
 $("#topnav").innerHTML = TABS.map(([r, , n]) => `<a href="#/${r}" data-tab="${r}">${n}</a>`).join("");
 $("#tabbar").innerHTML = TABS.map(([r, i, n]) => `<a href="#/${r}" data-tab="${r}">${ico(i, 23)}<span>${n}</span></a>`).join("");
 

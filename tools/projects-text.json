@@ -24,7 +24,33 @@
   "visit": "현재 박물관(National Trust for Historic Preservation 소유)으로 가이드 투어 운영",
   "wiki": "Farnsworth House",
   "area": 143,
-  "an": "실내 16.8 × 8.5 m 기준 계산, Wikipedia(EN)"
+  "an": "실내 16.8 × 8.5 m 기준 계산, Wikipedia(EN)",
+  "rooms": [
+   {
+    "id": "living",
+    "n": "거실·침실 영역",
+    "en": "Living area",
+    "t": "유리벽으로 둘러싸인 하나의 큰 방을 나무 코어가 거실·식사·침실 영역으로 나눈다. 바닥은 이탈리아산 트래버틴, 천장은 흰 플라스터로 마감해 재료 수를 최소화했다. 커튼을 치고 걷는 것이 유일한 공간 조절 장치다.",
+    "items": [
+     {
+      "n": "Barcelona Chair",
+      "ko": "바르셀로나 체어",
+      "d": "Ludwig Mies van der Rohe, Lilly Reich",
+      "b": "Knoll",
+      "y": 1929,
+      "pid": "knoll-barcelona",
+      "m": "크롬 도금 스틸 프레임, 가죽 쿠션",
+      "note": "현재 박물관 실내 연출에 놓인 미스의 의자 — 넓은 바닥 위에서 가구가 공간의 중심을 만든다"
+     }
+    ]
+   },
+   {
+    "id": "kitchen",
+    "n": "주방",
+    "en": "Kitchen",
+    "t": "코어의 한쪽 면 전체를 일렬형 주방으로 쓰고, 맞은편은 유리벽이라 요리하면서도 숲을 본다. 수납과 설비를 모두 나무 코어 안에 감췄다."
+   }
+  ]
  },
  "fallingwater": {
   "n": "낙수장",
@@ -51,7 +77,21 @@
   "visit": "Western Pennsylvania Conservancy가 박물관으로 운영, 가이드 투어(예약)",
   "wiki": "Fallingwater",
   "area": 495,
-  "an": "실내 연면적 5,330 sq ft, Wikipedia(EN)"
+  "an": "실내 연면적 5,330 sq ft, Wikipedia(EN)",
+  "rooms": [
+   {
+    "id": "living",
+    "n": "거실",
+    "en": "Living room",
+    "t": "원래 있던 바위가 벽난로 앞 바닥 위로 솟아 있고, 바닥은 왁스를 먹인 판석이다. 천장이 낮고 창이 수평으로 길게 이어져 시선이 숲으로 흘러간다. 바닥의 유리 해치를 열면 계단으로 바로 계곡 물가에 내려갈 수 있다."
+   },
+   {
+    "id": "terrace",
+    "n": "테라스",
+    "en": "Terraces",
+    "t": "각 침실에 딸린 캔틸레버 테라스가 실내 면적만큼 넓다. 테라스 난간은 둥근 모서리의 콘크리트 판으로, 집 전체의 수평선을 만든다."
+   }
+  ]
  },
  "eames-house": {
   "n": "임스 하우스 (케이스 스터디 하우스 No. 8)",
@@ -104,7 +144,15 @@
    "레드 블루 체어 — Gerrit Rietveld"
   ],
   "visit": "위트레흐트 중앙박물관(Centraal Museum)이 운영, 사전 예약 투어",
-  "wiki": "Rietveld Schröder House"
+  "wiki": "Rietveld Schröder House",
+  "rooms": [
+   {
+    "id": "upper",
+    "n": "2층 생활층",
+    "en": "Upper floor",
+    "t": "미닫이 칸막이를 모두 열면 거실·식당·침실이 하나의 큰 방이 되고, 닫으면 아이들 방이 따로 생긴다. 방마다 세면대와 붙박이 수납을 넣어 칸막이를 닫아도 각 방이 독립적으로 쓰인다."
+   }
+  ]
  },
  "robie": {
   "n": "로비 하우스",
@@ -158,7 +206,15 @@
    "힐 하우스 래더백 체어(1902) — Charles Rennie Mackintosh"
   ],
   "visit": "National Trust for Scotland 소유, 보존 공사용 덮개 구조물 'The Box' 안에서 관람",
-  "wiki": "Hill House, Helensburgh"
+  "wiki": "Hill House, Helensburgh",
+  "rooms": [
+   {
+    "id": "drawing",
+    "n": "응접실",
+    "en": "Drawing room",
+    "t": "흰 벽에 장미 스텐실을 두르고, 창가 좌석·피아노 알코브 등 기능별 자리를 나눈 L자형 방이다. 여름과 겨울에 쓰는 자리를 따로 두었다고 알려져 있다."
+   }
+  ]
  },
  "katsura": {
   "n": "가쓰라 이궁",
@@ -183,7 +239,37 @@
   ],
   "prod": [],
   "visit": "궁내청 관리, 사전 예약 또는 당일 선착순 가이드 투어 (실내 출입은 불가, 외부에서 관람)",
-  "wiki": "Katsura Imperial Villa"
+  "wiki": "Katsura Imperial Villa",
+  "rooms": [
+   {
+    "id": "chushoin",
+    "n": "주쇼인",
+    "en": "Middle Shoin",
+    "t": "다다미가 깔린 이치노마·니노마·산노마가 장지문으로 이어진 서원이다. 문을 모두 열면 방들과 툇마루, 정원이 한 공간처럼 된다."
+   },
+   {
+    "id": "shingoten",
+    "n": "신고텐",
+    "en": "New Palace",
+    "t": "가장 나중에 지어진 서원으로, 1662년 고미즈노오 상황의 행차에 맞춰 마련되었다고 전한다. 여러 나무를 조합한 장식 선반 '가쓰라다나'가 유명하다.",
+    "items": [
+     {
+      "n": "Katsura-dana",
+      "ko": "가쓰라다나(桂棚)",
+      "d": "작자 미상",
+      "y": "17세기",
+      "m": "여러 수종의 목재",
+      "note": "일본 3대 명붕(名棚) 가운데 하나로 꼽히는 붙박이 장식 선반 — 수납이 곧 장식"
+     }
+    ]
+   },
+   {
+    "id": "teahouse",
+    "n": "다실·정자",
+    "en": "Tea houses",
+    "t": "정원 곳곳에 흩어진 쇼킨테이·쇼이켄 등 다실은 몸을 낮춰 들어가는 작은 출입구(니지리구치)와 다양한 창으로 정원의 장면을 골라 보여 준다."
+   }
+  ]
  },
  "hollyhock": {
   "n": "홀리호크 하우스",
@@ -235,7 +321,33 @@
   "visit": "박물관으로 운영, 사전 예약 가이드 투어만 가능",
   "wiki": "Luis Barragán House and Studio",
   "area": 1161,
-  "an": "건축 연면적(2개 층·옥상 테라스 포함), Wikipedia(EN)"
+  "an": "건축 연면적(2개 층·옥상 테라스 포함), Wikipedia(EN)",
+  "rooms": [
+   {
+    "id": "entry",
+    "n": "현관 홀",
+    "en": "Entrance hall",
+    "t": "분홍 벽과 천창에서 떨어지는 빛, 계단이 만나는 공간."
+   },
+   {
+    "id": "study",
+    "n": "서재",
+    "en": "Library",
+    "t": "책장과 긴 작업 테이블, 높은 창이 있는 방."
+   },
+   {
+    "id": "living",
+    "n": "거실",
+    "en": "Living room",
+    "t": "정원 쪽 벽 전체를 십자형 프레임의 큰 창으로 열어, 실내가 정원의 초록으로 채워진다."
+   },
+   {
+    "id": "roof",
+    "n": "옥상 테라스",
+    "en": "Roof terrace",
+    "t": "높은 색 벽으로 둘러싸 하늘만 보이게 한 외부 방."
+   }
+  ]
  },
  "soane": {
   "n": "존 소안 경의 집 (소안 박물관)",
@@ -260,7 +372,39 @@
   ],
   "prod": [],
   "visit": "박물관으로 무료 개방(수–일 운영, 방문 전 운영 시간 확인)",
-  "wiki": "Sir John Soane's Museum"
+  "wiki": "Sir John Soane's Museum",
+  "rooms": [
+   {
+    "id": "dome",
+    "n": "돔",
+    "en": "The Dome",
+    "t": "지하에서 천창까지 여러 층을 관통하는 좁고 높은 공간에 고대 조각 파편과 석고 모형을 벽 가득 걸었다. 위에서 내려오는 빛이 층층이 떨어지며 작은 집을 깊어 보이게 한다."
+   },
+   {
+    "id": "drawing",
+    "n": "응접실",
+    "en": "South Drawing Room",
+    "t": "노란 벽과 큰 창의 응접실로, 집에서 가장 '보통 집' 같은 방이다. 수집품으로 빽빽한 다른 방들과 대비된다."
+   },
+   {
+    "id": "library",
+    "n": "서재·식당",
+    "en": "Library-Dining Room",
+    "t": "붉은 벽과 붙박이 책장, 수집품이 가득한 방. 좁은 면적에서 벽 전체를 수납·전시로 쓴다."
+   },
+   {
+    "id": "picture",
+    "n": "그림 전시실",
+    "en": "Picture Room",
+    "t": "벽판이 경첩으로 열려 그 뒤에 또 그림이 걸린 방. 작은 방의 벽 면적을 몇 배로 늘리는 장치다."
+   },
+   {
+    "id": "breakfast",
+    "n": "조찬실",
+    "en": "Breakfast Room",
+    "t": "천장을 낮은 펜던티브 돔으로 덮고 볼록거울을 곳곳에 달아, 작은 방이 크고 밝게 느껴지도록 했다."
+   }
+  ]
  },
  "lovell-beach": {
   "n": "러벨 비치 하우스",
@@ -287,7 +431,21 @@
    "붙박이 가구 — Rudolph Schindler 디자인"
   ],
   "visit": "개인 소유 주택으로 내부 비공개",
-  "wiki": "Lovell Beach House"
+  "wiki": "Lovell Beach House",
+  "rooms": [
+   {
+    "id": "living",
+    "n": "거실·식당",
+    "en": "Living & dining",
+    "t": "2층 높이의 거실과 식당 영역이 고측창의 빛을 함께 받는다. 콘크리트 프레임이 실내에 그대로 드러난다."
+   },
+   {
+    "id": "bed",
+    "n": "침실",
+    "en": "Bedroom",
+    "t": "작은 침실에 문·서랍·수납을 붙박이로 넣어 가구를 최소화했다."
+   }
+  ]
  },
  "villa-mairea": {
   "n": "빌라 마이레아",
@@ -340,7 +498,31 @@
    "아트 글라스 창 '생명의 나무' — Frank Lloyd Wright"
   ],
   "visit": "Martin House 재단이 박물관으로 운영, 가이드 투어",
-  "wiki": "Darwin D. Martin House"
+  "wiki": "Darwin D. Martin House",
+  "rooms": [
+   {
+    "id": "living",
+    "n": "거실",
+    "en": "Living room",
+    "t": "벽난로를 중심으로 한 큰 방으로, 붙박이 소파와 책장, 낮게 매달린 조명이 한 덩어리가 되어 있다. 벽돌 기둥 묶음 사이로 식당·서재가 보인다.",
+    "items": [
+     {
+      "n": "Barrel Chair",
+      "ko": "배럴 체어",
+      "d": "Frank Lloyd Wright",
+      "y": 1904,
+      "m": "오크, 가죽 또는 직물 좌판",
+      "note": "반원형 등받이의 의자로, 라이트가 이 집을 위해 처음 디자인했다 — 사진 속 붙박이 소파 옆에서 볼 수 있다"
+     }
+    ]
+   },
+   {
+    "id": "dining",
+    "n": "응접실·식당",
+    "en": "Reception & dining",
+    "t": "응접실과 식당이 기둥 묶음으로만 느슨하게 나뉘어 하나의 축으로 이어진다. 1910년 바스무트 작품집 사진에 당시 가구 배치가 남아 있다."
+   }
+  ]
  },
  "glessner": {
   "n": "글레스너 하우스",
@@ -441,7 +623,33 @@
   ],
   "prod": [],
   "visit": "Fairbanks House 재단이 박물관으로 운영 (5–10월 가이드 투어)",
-  "wiki": "Fairbanks House (Dedham, Massachusetts)"
+  "wiki": "Fairbanks House (Dedham, Massachusetts)",
+  "rooms": [
+   {
+    "id": "parlor",
+    "n": "1층 응접실",
+    "en": "Parlor",
+    "t": "낮은 천장과 노출된 목구조 보가 그대로 보이는 방으로, 굴뚝 쪽 벽에 벽난로가 있다."
+   },
+   {
+    "id": "kitchen",
+    "n": "주방",
+    "en": "Kitchen",
+    "t": "집 가운데 굴뚝에 붙은 큰 벽난로가 요리와 난방을 함께 맡았다."
+   },
+   {
+    "id": "bed1",
+    "n": "1층 침실",
+    "en": "First-floor bedroom",
+    "t": "증축으로 붙은 1층 방 가운데 하나로, 판재 벽과 작은 창이 남아 있다."
+   },
+   {
+    "id": "upper",
+    "n": "2층 침실·작업실",
+    "en": "Upper rooms",
+    "t": "지붕 아래 2층은 침실과 작업 공간으로 쓰였다. 나무 판재로 짠 벽장이 남아 있다."
+   }
+  ]
  },
  "kingscote": {
   "n": "킹스코트",
@@ -467,7 +675,43 @@
    "식당 벽면의 티파니 유리 벽돌 — Louis Comfort Tiffany"
   ],
   "visit": "뉴포트 보존협회(Preservation Society of Newport County)가 박물관으로 운영",
-  "wiki": "Kingscote (Newport, Rhode Island)"
+  "wiki": "Kingscote (Newport, Rhode Island)",
+  "rooms": [
+   {
+    "id": "dining",
+    "n": "식당 (1881)",
+    "en": "Dining room",
+    "t": "맥킴, 미드 앤 화이트가 증축한 방으로, 코르크 타일 천장과 마호가니 벽판, 티파니 유리 벽돌 띠가 어우러진다.",
+    "items": [
+     {
+      "n": "Tiffany glass tiles",
+      "ko": "티파니 유리 벽돌",
+      "d": "Louis Comfort Tiffany",
+      "y": 1881,
+      "m": "유백색 유리",
+      "note": "벽면 띠를 이룬 반투명 유리 벽돌 — 빛이 은은하게 번지는 장식"
+     }
+    ]
+   },
+   {
+    "id": "parlor",
+    "n": "응접실",
+    "en": "Double parlors",
+    "t": "두 개의 응접실을 문으로 이어 크게 쓸 수 있게 했다."
+   },
+   {
+    "id": "stair",
+    "n": "현관 계단",
+    "en": "Front stairs",
+    "t": "현관에서 바로 보이는 계단으로, 고딕 리바이벌 디테일이 남아 있다."
+   },
+   {
+    "id": "bed",
+    "n": "2층 침실",
+    "en": "Bedroom",
+    "t": "2층 남동쪽 침실."
+   }
+  ]
  },
  "chiswick": {
   "n": "치즈윅 하우스",
@@ -491,7 +735,39 @@
   ],
   "prod": [],
   "visit": "Chiswick House & Gardens Trust가 운영, 하우스는 시즌별 개방(정원은 연중 무료)",
-  "wiki": "Chiswick House"
+  "wiki": "Chiswick House",
+  "rooms": [
+   {
+    "id": "tribune",
+    "n": "돔 홀(트리뷴)",
+    "en": "Domed Saloon",
+    "t": "팔각형 평면 위에 격자 천장의 돔을 올린 중앙 홀로, 모든 방이 이곳을 중심으로 배열된다."
+   },
+   {
+    "id": "lower",
+    "n": "아래층 트리뷴",
+    "en": "Lower Tribunal",
+    "t": "돔 홀 바로 아래층의 팔각형 공간으로, 토스카나식 기둥이 위층을 받친다."
+   },
+   {
+    "id": "gallery",
+    "n": "갤러리",
+    "en": "Gallery",
+    "t": "원형·팔각형·직사각형 방이 정원 쪽으로 이어지는 연속 공간."
+   },
+   {
+    "id": "velvet",
+    "n": "붉은 벨벳 방",
+    "en": "Red Velvet Room",
+    "t": "벽을 붉은 벨벳으로 덮은 방으로, 벽난로 장식이 특징이다."
+   },
+   {
+    "id": "closet",
+    "n": "클로짓",
+    "en": "Bedchamber closet",
+    "t": "침실 옆에 붙은 작은 개인 방으로, 천장 장식이 정교하다."
+   }
+  ]
  },
  "villa-barbaro": {
   "n": "빌라 바르바로",
@@ -516,7 +792,27 @@
   ],
   "prod": [],
   "visit": "현재도 개인 소유이나 일반 관람 운영 (방문 전 개방일 확인)",
-  "wiki": "Villa Barbaro"
+  "wiki": "Villa Barbaro",
+  "rooms": [
+   {
+    "id": "crociera",
+    "n": "십자형 홀",
+    "en": "Sala a crociera",
+    "t": "주층 중앙의 십자형 홀로, 베로네세가 그린 문과 창, 그 안에서 내다보는 인물들이 실제 건축과 겹쳐진다."
+   },
+   {
+    "id": "olimpo",
+    "n": "올림포스의 방",
+    "en": "Sala dell'Olimpo",
+    "t": "천장에 신들의 회의를, 난간 너머로 집주인 가족을 그려 넣은 방. 그림 속 난간이 실제 방의 높이를 연장한다."
+   },
+   {
+    "id": "cane",
+    "n": "개의 방",
+    "en": "Sala del Cane",
+    "t": "벽화 속 개 그림에서 이름이 붙은 방으로, 그려진 풍경 창이 실제 창과 나란히 놓인다."
+   }
+  ]
  },
  "nakagin": {
   "n": "나카긴 캡슐 타워 (캡슐 1실)",
@@ -545,7 +841,26 @@
    "붙박이 가전 벽(스토브·냉장고·TV·릴 테이프 데크) — 캡슐 기본 장비"
   ],
   "visit": "건물은 2022년 해체. 캡슐 일부가 박물관(예: 일본 각지·해외 미술관)에 보존·전시",
-  "wiki": "Nakagin Capsule Tower"
+  "wiki": "Nakagin Capsule Tower",
+  "rooms": [
+   {
+    "id": "capsule",
+    "n": "캡슐 1실",
+    "en": "Capsule",
+    "area": 10,
+    "t": "2.5 × 4.0 m 바닥에 침상, 붙박이 가전·수납 벽, 일체형 욕실을 모두 넣은 한 칸짜리 주거다. 지름 약 1.3 m의 원형 창이 유일한 창이다.",
+    "items": [
+     {
+      "n": "Built-in appliance wall",
+      "ko": "붙박이 가전·수납 벽",
+      "d": "Kisho Kurokawa",
+      "y": 1972,
+      "m": "FRP·스틸 패널",
+      "note": "스토브·냉장고·TV·릴 테이프 데크를 한 벽에 집약한 모듈 — 사진에서 접이식 책상판과 함께 볼 수 있다"
+     }
+    ]
+   }
+  ]
  },
  "marmalade-lane": {
   "era": "recent",
