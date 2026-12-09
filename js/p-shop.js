@@ -34,8 +34,19 @@ function shopCat(id, c) {
     (arr.length ? `<div class="pgrid">${arr.map(pcard).join("")}</div>` : empty("shop", "이 국가에서 확인된 제품이 없어요", "다른 국가를 골라보세요."));
 }
 
-P.p = id => {
+// where to buy: the product's own shop page per country, else the brand's Korean shop page
+const shopName = u => { try { const h = new URL(u).hostname.replace(/^www\./, ""); return { "connox.de": "Connox", "connox.at": "Connox", "hpix.co.kr": "에이치픽스", "innometsa.com": "이노메싸" }[h] || h; } catch { return ""; } };
+function buyBlock(p) {
+  const b = p.buy || {}, bi = brandInfo(p.b) || {};
+  const rows = [["KR", b.kr || bi.ku?.[0], bi.kr], ["DE", b.de, bi.de], ["AT", b.at, bi.at]].filter(r => r[1] || r[2]);
+  if (!rows.length) return "";
+  return `<div class="buy"><h3>어디서 사나</h3>${rows.map(([c, u, note]) => u
+    ? `<a class="buy-row" href="${esc(u)}" target="_blank" rel="noopener"><span class="flag ${c}">${c}</span><b>${esc(shopName(u))}</b><span class="muted">${b[c.toLowerCase()] ? "제품 페이지" : "브랜드 판매 페이지"}</span>${ico("out", 15)}</a>`
+    : `<div class="buy-row"><span class="flag ${c}">${c}</span><span class="muted">${esc(note)}</span></div>`).join("")}</div>`;
+}
+P.p =id => {
   const p = prodById[id]; if (!p) return P.shop();
+  const imgHost = u => { try { return new URL(u).hostname.replace(/^(www|cdn|media\d?|assets|dam)\./, ""); } catch { return p.b; } };
   const cat = catById[p.c] || {}, bi = brandInfo(p.b), br = brandRow(p.b), av = brandAvail(p.b);
   const des = p.d ? desOfText(p.d) : [];
   const commons = p.img && cpath(p.img);
@@ -45,11 +56,12 @@ P.p = id => {
   S.last = { h: location.hash, t: p.ko || p.n }; save();
   const big = p.img ? `<button class="fr contain" style="aspect-ratio:1;border-radius:var(--r-lg);width:100%;cursor:zoom-in" data-full="${esc(src(p.img, 960))}" data-file="${esc(commons ? fileOf(p.img) : "")}" data-desc="${esc(p.n + " — " + p.b)}" data-cap="${esc(cat.n || "")}" aria-label="이미지 크게 보기"><img class="ld" src="${esc(commons ? src(p.img, 960) : p.img)}" alt="${esc(p.n)}" referrerpolicy="no-referrer" onload="imgOk(this)" onerror="imgRetry(this)"></button>` : `<span class="fr ok" style="aspect-ratio:1;border-radius:var(--r-lg)">${typo(p.n, p.b)}</span>`;
   return `<nav class="crumb" aria-label="위치"><a href="#/shop">제품</a>${ico("chev", 14)}<a href="#/shop/${enc(cat.g || "")}">${esc(cat.g || "")}</a>${ico("chev", 14)}<a href="#/shop/${p.c}">${esc(cat.n || "")}</a></nav>
-  <section class="pdetail fade"><div data-lbset>${big}<p class="muted small" style="margin-top:10px">${p.img ? (commons ? `이미지: <a class="ext" href="https://commons.wikimedia.org/wiki/File:${enc(fileOf(p.img))}" target="_blank" rel="noopener">Wikimedia Commons</a>` : `이미지: ${esc(p.b)} 공식 사이트`) : "공개 라이선스 이미지가 없어 이름 카드로 대신했어요."}</p></div>
+  <section class="pdetail fade"><div data-lbset>${big}<p class="muted small" style="margin-top:10px">${p.img ? (commons ? `이미지: <a class="ext" href="https://commons.wikimedia.org/wiki/File:${enc(fileOf(p.img))}" target="_blank" rel="noopener">Wikimedia Commons</a>` : `이미지: <a class="ext" href="${esc(p.u || p.img)}" target="_blank" rel="noopener">${esc(imgHost(p.img))}</a>`) : "공개 라이선스 이미지가 없어 이름 카드로 대신했어요."}</p></div>
   <div><a class="brand-n eyebrow" href="#/brand/${enc(p.b)}">${esc(p.b)}</a>
     <h1>${esc(p.n)}</h1>${p.ko && p.ko !== p.n ? `<div class="sub">${esc(p.ko)}</div>` : ""}
     ${p.t ? `<p class="desc">${esc(p.t)}</p>` : ""}
     <div class="row">${p.u ? `<a class="btn" href="${esc(p.u)}" target="_blank" rel="noopener">${p.uh ? "브랜드 사이트" : "공식 제품 페이지"} ${ico("out", 16)}</a>` : ""}${bmWide("p:" + p.id)}</div>
+    ${buyBlock(p)}
     <dl class="spec">
       ${p.d ? `<dt>디자이너</dt><dd>${des.length ? des.map(d => `<a class="ext" href="#/designer/${d.id}">${esc(p.d)}</a>`)[0] : esc(p.d)}</dd>` : ""}
       ${p.y ? `<dt>디자인 연도</dt><dd>${p.y}</dd>` : ""}

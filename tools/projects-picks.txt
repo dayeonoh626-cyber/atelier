@@ -208,14 +208,46 @@ I|Sala_del_Cane_Hund.jpg|개의 방(Sala del Cane)
 I|Paolo_Veronese_-_Illusory_Door_-_WGA24887.jpg|그려진 문: 실제 문처럼 보이는 눈속임 벽화
 I|Paolo_Veronese_-_Sala_dell'Olimpo_-_WGA24894.jpg|올림포스의 방 천장화
 #nakagin
-P|Nakagin_floor_plan.svg|?
-P|Nakagin_capsule_arrangement_(typ2).svg|?
-I|Capsule_from_Nakagin_Capsule_Tower_Building_DSCN0161.jpg|?
-I|Capsule_from_Nakagin_Capsule_Tower_Building_DSCN0159.jpg|?
-I|Nakagin_Capsule_Tower_(51474240608).jpg|?
-I|Nakagin_Capsule_Tower_(51473145737).jpg|?
-I|Nakagin_Capsule_Tower_(51474207983).jpg|?
-I|Nakagin_Capsule_Tower_(51473197217).jpg|?
-I|Nakagin_Capsule_Tower_(51474190998).jpg|?
-I|Nakagin_Capsule_Tower_(51473997551).jpg|?
-I|Nakagin_Capsule_Tower_03.jpg|?
+P|Nakagin_capsule_arrangement_(typ2).svg|기준층 캡슐 배치도: 두 코어(계단·엘리베이터) 둘레에 캡슐이 매달린다
+I|Capsule_from_Nakagin_Capsule_Tower_Building_DSCN0161.jpg|원형 창으로 들여다본 전시 캡슐 내부
+I|Capsule_from_Nakagin_Capsule_Tower_Building_DSCN0159.jpg|보존·전시된 캡슐: 왼쪽 욕실 유닛, 오른쪽 붙박이 가전·수납 벽
+I|Nakagin_Capsule_Tower_(51474240608).jpg|붙박이 수납·가전 벽과 원형 창 (2021년)
+I|Nakagin_Capsule_Tower_(51474207983).jpg|원형 창 밖 긴자 풍경
+I|Nakagin_Capsule_Tower_(51474190998).jpg|비워진 캡슐 내부: 원형 창과 붙박이 벽 (2021년)
+I|Nakagin_Capsule_Tower_(51473997551).jpg|복도에서 본 캡슐 출입문
+I|Nakagin_Capsule_Tower_03.jpg|캡슐 내부: 붙박이 침상, 가전·수납 벽, 원형 창 (견본 캡슐)
+#marmalade-lane
+I|Marmalade Lane 01.jpg|?
+I|Marmalade Lane 02.jpg|?
+I|Marmalade Lane 03.jpg|?
+I|Marmalade Lane 04.jpg|?
+I|Marmalade Lane 05.jpg|?
+I|Marmalade Lane 06.jpg|?
+I|Marmalade Lane 07.jpg|?
+#goldsmith-street
+I|Goldsmith Street, Norwich - geograph.org.uk - 6357512.jpg|?
+I|Goldsmith Street, Norwich - geograph.org.uk - 6357537.jpg|?
+I|Housing off Goldsmiths Street - geograph.org.uk - 6715501.jpg|?
+I|Goldsmiths Street - Greyhound Opening - geograph.org.uk - 6715490.jpg|?
+I|Goldsmiths Street - Haslips Close - geograph.org.uk - 6715504.jpg|?
+#gasholders
+I|King's Cross Central development Coal Drops Yard and Gasholders, London England 01.jpg|?
+I|King's Cross Central development Coal Drops Yard and Gasholders, London England 02.jpg|?
+I|Gasholders, King's Cross, London - 2023-06-25.jpg|?
+I|King's Cross , Gasholder apartments - geograph.org.uk - 7361077.jpg|?
+I|Gasholders London, Kings Cross (47936373452).jpg|?
+I|Gasholder Park, King's Cross, Gasholders from Gasholder No 8 park.jpg|?
+#the-silo
+I|The Silo (Copenhagen) 01.jpg|?
+I|The Silo (Copenhagen) 02.jpg|?
+I|The Silo (Copenhagen).jpg|?
+I|PHOTO THE SILO Copenhagen 2017 COBE 4.jpg|?
+I|TheSilo 20161025 750A0389 (31354361572).jpg|?
+I|The Silo construction.jpg|?
+#via57
+I|VIA 57 West - exterior.jpg|?
+I|Via 57 West 003.jpg|?
+I|Via 57 West 004.jpg|?
+I|Via 57 West 005.jpg|?
+I|Via 57 West 008.jpg|?
+I|Via 57 West 012.jpg|?
