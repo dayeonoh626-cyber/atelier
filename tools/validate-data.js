@@ -4,7 +4,7 @@
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, "..");
 const ctx = { window: {} }; ctx.window = ctx; vm.createContext(ctx);
-for (const f of ["data-styles", "data-learn", "data-details", "data-brands", "data-deep", "data-people", "x-moves", "covers", "data-products", "data-projects", "data-recent", "data-designers"]) {
+for (const f of ["data-styles", "data-learn", "data-details", "data-brands", "data-deep", "data-people", "x-moves", "covers", "data-products", "data-projects", "data-recent", "data-designers", "data-sites", "data-boards", "data-weekly"]) {
   const p = path.join(root, "js", f + ".js");
   if (fs.existsSync(p)) vm.runInContext(fs.readFileSync(p, "utf8"), ctx, { filename: f });
   else console.log(`(missing js/${f}.js)`);
@@ -44,6 +44,19 @@ for (const d of DS) {
   for (const v of d.vid || []) if (!/^[\w-]{11}$/.test(v[0])) E(`designer ${d.id}: bad video id ${v[0]}`);
 }
 for (const [k, v] of Object.entries(ctx.COVERS || {})) img(v, `cover ${k}`);
+// weekly issues, sites, brands, reference boards
+const ids = new Set(PJ.map(j => j.id)), bset = new Set((ctx.BOARDS || []).map(b => b.p)), sites = (ctx.SITES || []).flatMap(g => g[2]), bn = new Set((ctx.BRANDS || []).map(b => b[0]));
+const twice = (a, what) => a.filter((x, i) => a.indexOf(x) !== i).forEach(x => E(`${what} listed twice: ${x}`));
+twice(sites.map(s => s[1].replace(/\/$/, "")), "site url"); twice((ctx.BRANDS || []).map(b => b[0]), "brand");
+for (const s of sites) if (!/^https?:\/\//.test(s[1]) || !s[2]) E(`site ${s[0]}: url or description missing`);
+for (const b of ctx.BRANDS || []) if (!(ctx.BRAND_CATS || []).includes(b[1]) || !/^https?:\/\//.test(b[5])) E(`brand ${b[0]}: category or url`);
+for (const b of ctx.BOARDS || []) if (!ids.has(b.p) || b.det.length !== 2 || b.real.length < 4 || b.chips.length !== 3 || b.pal.length !== 5) E(`board ${b.p}: incomplete`);
+const WK = ctx.WEEKLY || []; twice(WK.map(w => w.d), "weekly issue");
+WK.forEach((w, i) => { if (!/^\d{4}-\d\d-\d\d$/.test(w.d) || (i && w.d >= WK[i - 1].d)) E(`weekly ${w.d}: date format or order (newest first)`);
+  if (!w.trends.length) E(`weekly ${w.d}: no trends`);
+  for (const t of w.trends) if (!t.t || !t.d || !(t.src || []).length || t.src.some(s => !/^https:\/\//.test(s[1]))) E(`weekly ${w.d}: "${t.t}" needs text and an https source`);
+  for (const x of w.ref) if (!ids.has(x)) E(`weekly ${w.d}: unknown project ${x}`); for (const x of w.boards) if (!bset.has(x)) E(`weekly ${w.d}: no board ${x}`);
+  for (const x of w.sites) if (!sites.some(s => s[0] === x)) E(`weekly ${w.d}: unknown site ${x}`); for (const x of w.brands) if (!bn.has(x)) E(`weekly ${w.d}: unknown brand ${x}`); });
 const vf = path.join(root, "data", "videos.json");
 if (fs.existsSync(vf)) { const j = JSON.parse(fs.readFileSync(vf, "utf8")); for (const v of j.items || []) if (!/^[\w-]{11}$/.test(v.id)) E(`videos.json: bad id ${v.id}`); }
 

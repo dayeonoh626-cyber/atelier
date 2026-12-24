@@ -87,8 +87,9 @@ const moodHead = (on, t) => `<header class="page-head fade mb-head"><div><div cl
 
 // ── 참고 무드보드: a board composed from a real, finished space next to photos of that space
 const adu = u => u.replace("@", "https://images.adsttc.com/media/images/");
-const REFB = () => (window.BOARDS || []).filter(b => projById(b.p));
-const refProducts = j => shuffle(PRODUCTS_.filter(p => p.img && p.s?.includes((j.st || [])[0]) && !FINISH_CATS().includes(p.c)), [...j.id].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % 997).slice(0, 2);
+const REFB = () => (window.BOARDS || []).filter(b => projById(b.p)).sort((a, b) => WK_NEW.has(b.p) - WK_NEW.has(a.p));
+const refPool = s => PRODUCTS_.filter(p => p.img && p.s?.includes(s) && !FINISH_CATS().includes(p.c));
+const refProducts = j => shuffle(refPool((j.st || []).find(s => refPool(s).length > 1) || "contemporary"), [...j.id].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % 997).slice(0, 2);
 function refItems(b) {
   const j = projById(b.p), ps = refProducts(j), put = (o, x, y, w, h, z) => ({ id: uid(), ...o, x, y, w, h, z });
   return [
@@ -102,10 +103,10 @@ function refItems(b) {
 const REF_G = ["웜 우드", "컬러", "콘크리트·메탈", "자연", "클래식"];
 function moodRefs(g = "all") {
   const all = REFB(), xs = all.filter(b => g === "all" || b.g === g);
-  return moodHead("ref", "실제로 완성된 공간의 재료와 컬러를 보드로 정리하고, 그 공간의 사진을 바로 옆에 두었어요. 마음에 드는 보드는 내 무드보드로 가져와 고칠 수 있어요.") +
+  return moodHead("ref", "실제로 완성된 공간의 재료와 컬러를 보드로 정리하고, 그 공간의 사진을 바로 옆에 두었어요. 마음에 드는 보드는 내 무드보드로 가져와 고칠 수 있어요.") + weeklyBar() +
     chips([["all", "전체", all.length], ...REF_G.map(x => [x, x, all.filter(b => b.g === x).length])], g, v => v === "all" ? "#/mood" : `#/mood/ref/${enc(v)}`, "rail") +
     `<div class="mbr-list">${xs.map(b => { const j = projById(b.p), cr = j.img[0]?.[3] || "", bd = { n: j.n, items: refItems(b), bg: "#F7F5F0" };
-      return `<article class="mbr"><header><div><h2><a href="#/project/${j.id}">${esc(j.n)}</a></h2><span class="muted small">${esc([j.type, j.d, j.y].filter(Boolean).join(" · "))}</span></div>
+      return `<article class="mbr" id="b-${b.p}"><header><div><h2><a href="#/project/${j.id}">${esc(j.n)}</a></h2><span class="muted small">${esc([j.type, j.d, j.y].filter(Boolean).join(" · "))}</span></div>
         <div class="row"><button class="btn sm" data-mbtake="${b.p}">${ico("board", 14)} 내 무드보드로 가져오기</button><a class="btn line sm" href="#/project/${j.id}">공간 자세히</a></div></header>
         <div class="mbr-pair"><figure><div class="mb-prev">${boardHTML(bd)}</div><figcaption>무드보드</figcaption><p class="mbr-t">${esc(j.t || "")}</p><div class="mbr-m">${b.m.map(x => `<span>${esc(x)}</span>`).join("")}</div></figure>
         <figure><div class="mbr-real" data-lbset>${b.real.map((u, n) => `<button class="fr" data-full="${esc(adu(u))}" data-desc="${esc(j.n)}" data-cap="${esc(j.type)}" data-credit="${esc(cr)}" data-srcurl="${esc(j.src)}" aria-label="${esc(j.n)} 완성 사진 ${n + 1} 크게 보기"><img class="ld" src="${esc(n ? adu(u).replace("/large_jpg/", "/medium_jpg/") : adu(u))}" alt="${esc(j.n)} 완성 사진 ${n + 1}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="imgOk(this)" onerror="imgRetry(this)"></button>`).join("")}</div>
@@ -211,7 +212,7 @@ function moodEditor(b) {
   </div></div>`;
 }
 
-P.mood = (id, g) => {
+P.mood = (id, g, at) => {
   if (!id || id === "ref") return moodRefs(g);
   if (id === "mine") return moodGallery();
   if (id && boardById(id)) { S.mood.cur = id; save(); return moodEditor(boardById(id)); }
@@ -239,7 +240,8 @@ function autoLayout(b) {
 }
 const boardPoint = e => { const R = $("#mbBoard").getBoundingClientRect(); return [(e.clientX - R.left) / R.width * 100, (e.clientY - R.top) / R.height * 100]; };
 
-AFTER.mood = () => {
+AFTER.mood = (id, g, at) => {
+  if (id === "ref" && at) setTimeout(() => { const el = document.getElementById("b-" + at); if (el) scrollTo(0, scrollY + el.getBoundingClientRect().top - 80); }, 0); // from the weekly page
   const root = $("#view"), ed = () => !!$("#mbBoard"), gal = () => !!$(".mb-head");
   root.onclick = e => {
     const t = e.target;

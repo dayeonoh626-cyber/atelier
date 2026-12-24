@@ -14,6 +14,7 @@
 | 제품 | `#/shop`, `#/shop/<cat>[/KR|DE|AT]`, `#/p/<id>`, `#/brand/<name>` | 가구 · 조명 · 오브제 · 몰딩 · 타일 · 벽지 · 바닥재 · 욕실 · 주방 · 하드웨어 |
 | 레퍼런스 | `#/ref[/<type>/<size>]`, `#/project/<id>` | 도면 + 실내 사진 + 면적(㎡/평) · 위치 · 설계자 · 쓰인 제품 |
 | 무드보드 | `#/mood[/ref/<분류>]`, `#/mood/mine`, `#/mood/<id>` | 참고 무드보드(실제 공간의 재료·컬러 보드 + 완성 사진) · 내 무드보드 · 편집기 |
+| 이번 주 업데이트 | `#/weekly[/<날짜>]` | 트렌드 · 새 레퍼런스 · 새 참고 무드보드 · 새 자재와 사이트. 피드·레퍼런스·무드보드 위쪽에서 연결 |
 | 라이브러리 | `#/library` 외 | 스타일 사전, 건축 · 미술 양식, 디자이너, 영상, 역사, 공간, 색채, 재료, 시공 디테일, 설비, 계산기, 브랜드, 답사, 용어집, 저장함, 설정, 검색 |
 
 ## 파일
@@ -23,6 +24,7 @@
 - 형제 앱 데이터: `node tools/bundle-siblings.js` → `js/x-moves.js`(../Bauwerk 건축, ../Galerie 미술), `js/x-refs-a.js` · `js/x-refs-g.js`(지연 로딩)
 - 영상 피드: `tools/channels.json` → `node tools/fetch-videos.js` → `data/videos.json`
 - 최근 레퍼런스: `node tools/fetch-more.js`(후보 수집) → `tools/recent-text.json`(글) → `node tools/build-recent.js` → `js/data-recent.js`. `mat`이 있는 프로젝트는 `python3 tools/build-boards.py <캐시 폴더>` → `js/data-boards.js`(참고 무드보드)
+- 주간 업데이트: 매주 자동으로 진행. 절차는 `tools/WEEKLY.md`, 내용은 `js/data-weekly.js`, 검사는 `node tools/check-site.js`
 - 이미지 수집: `node tools/fetch-images.js <refs.txt> <out.js> --nopeople`, 썸네일 미리 생성: `node tools/warm-thumbs.js <refs.js…>`
 
 ## 무드보드 → 인테리어 이미지 (로컬 오픈소스 모델)

@@ -5,6 +5,7 @@ const palBar = p => `<div class="pal">${p.map(c => `<span style="background:${c}
 
 // ── 라이브러리 (허브)
 const LIB = [
+  ["새 소식", [["weekly", "history", "이번 주 업데이트", "트렌드 · 새 레퍼런스 · 무드보드 · 자재", (window.WEEKLY || []).length]]],
   ["양식", [["styles", "style", "인테리어 스타일", `${STYLES.length}개 스타일 · 시대순`, STYLES.length], ["arch", "arch", "건축 양식", "고대부터 현대·한국까지", XM_.a.items.length], ["art", "art", "미술 사조", "르네상스부터 동시대 미술까지", XM_.g.items.length], ["board", "board", "레퍼런스 보드", "스타일별 이미지 모아보기"]]],
   ["사람과 영상", [["designers", "designers", "디자이너", "작품 · 영상 · 제품 · 집", DES_.length || DESIGNERS.length], ["watch", "video", "영상", "디자이너 필름과 디자인 채널"], ["history", "history", "디자인 역사", "고대부터 한국 아파트까지", HISTORY.length]]],
   ["공간과 색", [["space", "space", "공간 구성", "원칙 · 치수 · 방별 가이드 · KR vs DE/AT"], ["color", "color", "색채", "색채 이론과 배색 실험"]]],

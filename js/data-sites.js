@@ -59,6 +59,8 @@ window.SITES = [
     ["STYLEPARK", "https://www.stylepark.com/", "건축가용 제품 DB와 매거진.", "DE"],
     ["Baunetz Wissen", "https://www.baunetzwissen.de/", "벽·바닥·창호·타일 등 시공 구조와 자재 지식을 분야별로 정리한 독일어 백과.", "DE"],
     ["heinze.de", "https://www.heinze.de/", "독일 건자재 제품·제조사 정보를 부위별로 찾는 곳.", "DE"],
+    ["BAU Insights", "https://bau-muenchen.com/en/bau-insights/theme-worlds", "뮌헨 건축자재 박람회 BAU의 주제별 글. 재사용·기후 대응 자재의 흐름을 볼 수 있어요.", "DE"],
+    ["FRONT®", "https://www.front-materials.com/", "지속가능한 건축 마감재를 모아 소개하는 자재 회사."],
   ]],
   ["구매처 · 발주처", "한국·독일·오스트리아에서 실제로 사는 곳", [
     ["인노바드 Innovad", "https://innovad.co.kr/", "Vitra·Louis Poulsen 등 북유럽·유럽 디자이너 가구·조명 수입.", "KR"],
@@ -120,6 +122,8 @@ window.SITES = [
     ["Dedar", "https://dedar.com/", "이탈리아 커튼·업홀스터리·벽지 원단. 방염 원단만 따로 볼 수 있어요."],
     ["Rubelli", "https://www.rubelli.com/", "베네치아의 다마스크·벨벳·자카드 원단."],
     ["Création Baumann", "https://creationbaumann.com/", "스위스 커튼·업홀스터리 원단과 커튼 시스템. 혼용률과 용도가 제품마다 적혀 있어요."],
+    ["Heimtextil", "https://heimtextil.messefrankfurt.com/frankfurt/en.html", "프랑크푸르트 홈텍스타일 박람회. 매년 발표하는 트렌드 리포트를 볼 만해요.", "DE"],
+    ["COVER", "https://www.cover-magazine.com/", "러그·카펫과 텍스타일 디자인 전문 매거진."],
   ]],
   ["손잡이 · 스위치 · 하드웨어", "작지만 매일 만지는 디테일", [
     ["d line", "https://dline.com/", "크누드 홀셔의 스테인리스 핸들로 알려진 덴마크 건축 하드웨어."],

@@ -20,7 +20,7 @@ P.ref = (t = "all", z = "all", e = "all") => {
   const types = KINDS.filter(k => PROJECTS_.some(j => j.kind === k));
   const byE = PROJECTS_.filter(j => e === "all" || j.era === e);
   const byT = byE.filter(j => t === "all" || j.kind === t), arr = byT.filter(j => inSize(j, z));
-  return head("Plans & Interiors", "레퍼런스", `최근 5년의 집·카페·매장·오피스·호텔·뮤지엄부터 시대를 넘는 명작까지 ${PROJECTS_.length}곳. 도면과 방별 사진, 면적·위치·설계자·쓰인 가구를 나란히 보며 스타일링 아이디어를 바로 찾아보세요.`) +
+  return head("Plans & Interiors", "레퍼런스", `최근 5년의 집·카페·매장·오피스·호텔·뮤지엄부터 시대를 넘는 명작까지 ${PROJECTS_.length}곳. 도면과 방별 사진, 면적·위치·설계자·쓰인 가구를 나란히 보며 스타일링 아이디어를 바로 찾아보세요.`) + weeklyBar() +
     (PROJECTS_.some(j => j.era) ? chips(ERAS.map(([v, n]) => [v, n, v === "all" ? PROJECTS_.length : PROJECTS_.filter(j => j.era === v).length]), e, v => `#/ref/${enc(t)}/${z}/${v}`) : "") +
     chips([["all", "전체", byE.length], ...types.map(x => [x, x, byE.filter(j => j.kind === x).length])], t, v => `#/ref/${enc(v)}/${z}/${e}`, "rail") +
     chips(SIZES.map(([v, n]) => [v, n, byT.filter(j => inSize(j, v)).length]), z, v => `#/ref/${enc(t)}/${v}/${e}`) +

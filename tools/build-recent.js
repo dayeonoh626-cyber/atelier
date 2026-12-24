@@ -2,7 +2,7 @@
 // Official ArchDaily photos are hotlinked with photographer credit and a link to the project page.
 const fs = require("fs"), path = require("path");
 const R = require("./recent-raw.json"), T = require("./recent-text.json");
-const CC = { "South Korea": "KR", Germany: "DE", Austria: "AT", Japan: "JP", Mexico: "MX", Denmark: "DK", Spain: "ES", Italy: "IT", France: "FR", Taiwan: "TW", China: "CN", Portugal: "PT", Switzerland: "CH", Canada: "CA", Brazil: "BR", Georgia: "GE", Indonesia: "ID" };
+const CC = { "South Korea": "KR", Germany: "DE", Austria: "AT", Japan: "JP", Mexico: "MX", Denmark: "DK", Spain: "ES", Italy: "IT", France: "FR", Taiwan: "TW", China: "CN", Portugal: "PT", Switzerland: "CH", Canada: "CA", Brazil: "BR", Georgia: "GE", Indonesia: "ID", Greece: "GR", Philippines: "PH", "The Netherlands": "NL", Czechia: "CZ" };
 const MAIN = { 호텔: "객실 · 공용 공간", 스테이: "객실 · 공용 공간", 리조트: "객실 · 공용 공간", 게스트하우스: "객실 · 공용 공간", 오피스: "업무 공간", 베이커리: "매장", 상점: "매장", 홀: "홀 · 좌석", 찻집: "홀 · 좌석", 상업: "라운지", 아파트: "공간 전체", 단독: "공간 전체", 다세대: "공간 전체", 카페: "홀 · 좌석", 매장: "매장", 쇼룸: "매장", 바: "바", 뮤지엄: "전시 · 공용 공간", 미술관: "전시 · 공용 공간" };
 const DRAW = { "floor-plan": "평면도", plan: "평면도", section: "단면도", axonometric: "액소노메트릭", elevation: "입면도", diagram: "다이어그램", isometric: "아이소메트릭", detail: "상세도" };
 const EN = { "객실 · 공용 공간": "Rooms & lounge", "업무 공간": "Workspace", 라운지: "Lounge", "공간 전체": "Whole space", 거실: "Living room", 주방: "Kitchen", 다이닝: "Dining", 침실: "Bedroom", 욕실: "Bathroom", 드레스룸: "Closet", "서재·작업실": "Study", "현관·복도": "Hall", 계단: "Stairs", "바·카운터": "Bar", 전시실: "Gallery", "테라스·정원": "Terrace", 외관: "Exterior", "홀 · 좌석": "Seating", 매장: "Shop floor", 바: "Bar", "전시 · 공용 공간": "Galleries & public" };
@@ -10,11 +10,11 @@ const EN = { "객실 · 공용 공간": "Rooms & lounge", "업무 공간": "Work
 // drawings that ArchDaily files under photos (file name says so), and model shots
 const isDraw = i => /plan(?![a-z])|section|elevation|axon|isometric|diagram|drawing|floorplan|site-?map|_model|-model/i.test(decodeURIComponent(i.u.split("/").pop()));
 const sqm = a => { const v = parseFloat(a); return !v ? undefined : /ft/.test(a) ? Math.round(v * 0.0929) : v; };
-const GONE = /P\.P\._BAKERY_layout/; // files ArchDaily itself no longer serves (403)
+const GONE = require("./not-photos.json"); // file names to leave out: drawings filed as photos, files ArchDaily no longer serves
 const out = [];
 for (const [id, t] of Object.entries(T)) {
   const r = R.find(x => x.id === id); if (!r) { console.warn("missing", id); continue; }
-  r.items = r.items.filter(i => !GONE.test(i.u));
+  r.items = r.items.filter(i => !GONE.includes(i.u.split("/").pop().split("?")[0]));
   const by = r.credit ? `${r.credit.replace(/^©\s*/, "Photo: ")} / ArchDaily` : "ArchDaily";
   const photos = r.items.filter(i => i.kind === "photo" && !isDraw(i)), draws = r.items.filter(i => i.kind === "plan").slice(0, 14);
   const main = Object.entries(MAIN).find(([k]) => t.type.includes(k))?.[1] || "공간 전체";

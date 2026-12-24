@@ -49,6 +49,7 @@ P[""] = (f = "all") => {
     <div class="stats" aria-label="수록 현황">${[[COUNT.moves, "양식", "#/library"], [COUNT.products, "제품", "#/shop"], [COUNT.projects, "도면", "#/ref"], [COUNT.designers, "디자이너", "#/designers"]].filter(x => x[0]).map(([n, l, h]) => `<a href="${h}"><b>${n}</b><small>${l}</small></a>`).join("")}</div>
   </section>
   <div class="feed-rail">${chips(FEED_F, f, v => v === "all" ? "#/" : `#/feed/${v}`, "rail")}</div>
+  ${all ? weeklyBar() : ""}
   ${lead ? `<section class="lead fade">
     <a class="lead-main" href="${lead.href}">${fr(lead.cover, lead.n, { w: 960, eager: true })}
       <div class="meta" style="margin-top:16px">${kicker(lead.k, lead.g)}<span>${esc(lead.era)}</span></div>

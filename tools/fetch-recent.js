@@ -47,8 +47,10 @@ function parse(html) {
       room: (ROOMS.find(([, r]) => r.test(tags)) || [""])[0] });
   }
   const credit = (html.match(/<figcaption class='figcaption[^>]*>(©[^<]+)</) || [])[1] || "";
-  const body = (html.match(/<div class='afd-text[^']*'[^>]*>([\s\S]*?)<\/div>/) || html.match(/<article[\s\S]*?<\/article>/) || [""])[0]
-    .replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/g, " ").replace(/\s+/g, " ").trim().slice(0, 1600);
+  html = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ");
+  const paras = [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)].map(x => x[1]).filter(x => x.replace(/<[^>]+>/g, "").length > 120);
+  const body = paras.join(" ")
+    .replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/g, " ").replace(/\s+/g, " ").trim().replace(/^[\s\S]*?(?=Text description provided)/, "").replace(/ Project gallery See all[\s\S]*/, "").slice(0, 2600);
   return { items, credit: credit.trim(), body };
 }
 

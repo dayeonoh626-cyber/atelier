@@ -778,3 +778,15 @@ a.icard:hover { box-shadow: inset 0 0 0 1px var(--ink); }
 .mbr-t { margin: 10px 0 0; font-size: 14.5px; line-height: 1.65; }
 .mbr-m { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .mbr-m span { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; background: var(--bg-2); color: var(--ink-2); }
+
+/* ── weekly update */
+.wk-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 14px 18px; margin: 18px 0; border-radius: var(--r-lg); background: var(--bg-2); color: var(--ink); }
+.wk-bar b { font-family: var(--serif); font-size: 17px; }
+.wk-bar .ico, .wk-bar svg { margin-left: auto; }
+.wk-trends { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }
+.wk-trends h3 { font-family: var(--serif); font-size: 20px; line-height: 1.35; margin: 8px 0; }
+.wk-trends p { margin: 0 0 10px; }
+.wk-trends p a { text-decoration: underline; text-underline-offset: 3px; }
+.wk-use { font-size: 14.5px; padding-top: 10px; border-top: 1px solid var(--line); }
+.wk-boards { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+.wk-board { color: var(--ink); min-width: 0; } .wk-board b { display: block; margin-top: 8px; } .wk-board small { color: var(--muted); }
