@@ -137,6 +137,9 @@ window.BRANDS = [
 ["Staron (롯데케미칼)","타일·석재","KR DE AT","KR",3,"https://www.staron.com","인조대리석."],
 ["Fenix NTM","타일·석재","KR DE AT","IT",3,"https://www.fenixforinteriors.com","지문방지·열복원 나노 라미네이트."],
 ["Fliesen Discount / Fliesenhandel","타일·석재","DE AT","DE",1,"https://www.google.com/maps/search/Fliesenhandel","지역 타일 도매상. 'Fliesenausstellung'으로 검색해 쇼룸 방문."],
+["Golem Baukeramik","타일·석재","DE AT","DE",3,"https://www.golem-baukeramik.de","유겐트슈틸·그륀더차이트 타일 복원 제작. Altbau용."],
+["Atlas Concorde","타일·석재","DE AT","IT",2,"https://www.atlasconcorde.com","포세린 타일. 대리석·우드·테라조 룩."],
+["Mosaic Factory","타일·석재","DE AT","MA",3,"https://www.mosaicfactory.com/en","모로코 젤리주·시멘트 타일·테라조. 배송 조건 문의."],
 // 바닥재
 ["LX Z:IN 바닥재","바닥재","KR","KR",2,"https://www.lxzin.com","강마루·장판·타일."],
 ["동화자연마루","바닥재","KR","KR",2,"https://www.dongwha.com","강마루·원목마루."],
@@ -149,6 +152,8 @@ window.BRANDS = [
 ["Weitzer Parkett","바닥재","AT DE","AT",3,"https://www.weitzer-parkett.com","오스트리아 Parkett."],
 ["Scheucher","바닥재","AT","AT",3,"https://www.scheucher.at","오스트리아 Parkett."],
 ["Forbo (Marmoleum)","바닥재","KR DE AT","CH/NL",2,"https://www.forbo.com","리놀륨."],
+["Dinesen","바닥재","DE AT","DK",4,"https://www.dinesen.com","광폭 원목 플랭크."],
+["Listone Giordano","바닥재","DE AT","IT",4,"https://www.listonegiordano.com","디자이너 패턴 원목 마루."],
 // 벽지·페인트
 ["LX Z:IN 벽지","벽지·페인트","KR","KR",2,"https://www.lxzin.com","실크·합지."],
 ["신한벽지","벽지·페인트","KR","KR",2,"https://www.shinhanwall.co.kr","벽지."],
@@ -171,6 +176,13 @@ window.BRANDS = [
 ["Marburg","벽지·페인트","DE AT","DE",2,"https://www.marburg.com","독일 벽지."],
 ["Erfurt (Raufaser)","벽지·페인트","DE AT","DE",1,"https://www.erfurt.com","Raufaser·도장용 Vlies."],
 ["Cole & Son","벽지·페인트","KR DE AT","UK",4,"https://www.cole-and-son.com","디자이너 벽지."],
+["현대L&C","벽지·페인트","KR","KR",2,"https://www.hyundailnc.com","보닥 인테리어 필름, 벽지·바닥재·창호."],
+["3M DI-NOC 다이노크","벽지·페인트","KR DE AT","US",3,"https://www.3m.co.kr/3M/ko_KR/architectural-design-kr/","건축용 데코 필름. 우드·메탈·스톤 패턴."],
+["Arte","벽지·페인트","DE AT","BE",4,"https://www.arte-international.com","텍스타일·자연 소재 질감의 벽장재."],
+["Wall&decò","벽지·페인트","DE AT","IT",4,"https://www.wallanddeco.com","대형 그래픽 벽지, 욕실용 시스템."],
+["ClayTec","벽지·페인트","DE AT","DE",2,"https://claytec.de","흙미장·흙보드."],
+["Kreidezeit","벽지·페인트","DE AT","DE",2,"https://www.kreidezeit.de","석회·흙 페인트, 타델락트, 오일·왁스."],
+["AURO","벽지·페인트","DE AT","DE",2,"https://www.auro.de","천연 원료 페인트·오일·석회 제품."],
 ["Backhausen","텍스타일·러그","AT DE","AT",4,"https://www.google.com/search?q=Backhausen+Wien+textiles","1849년 빈. 빈 공방 패턴 직물 아카이브."],
 // 하드웨어·전기
 ["Blum","하드웨어·전기","KR DE AT","AT",3,"https://www.blum.com","경첩·서랍·리프트 세계 표준(오스트리아 회흐스트)."],
@@ -186,6 +198,12 @@ window.BRANDS = [
 ["Berker","하드웨어·전기","DE AT","DE",3,"https://www.berker.com","클래식 회전식 스위치(Serie 1930)."],
 ["르그랑 Legrand","하드웨어·전기","KR DE AT","FR",2,"https://www.legrand.co.kr","스위치·콘센트."],
 ["제일전기","하드웨어·전기","KR","KR",1,"https://www.cheilelec.com","스위치·콘센트."],
+["문고리닷컴","하드웨어·전기","KR","KR",1,"https://www.moongori.com","손잡이·도어록·철물·페인트·타일 셀프 인테리어몰."],
+["손잡이닷컴","하드웨어·전기","KR","KR",1,"https://www.sonjabee.com","손잡이·철물·목재·시트지 DIY몰."],
+["d line","하드웨어·전기","DE AT","DK",4,"https://dline.com","크누드 홀셔의 스테인리스 핸들."],
+["FORMANI","하드웨어·전기","DE AT","NL",4,"https://formani.com","피트 분 등 디자이너 도어 핸들."],
+["THPG","하드웨어·전기","DE AT","DE",3,"https://www.thpg.de","도자기·베이클라이트 스위치, 도어 핸들."],
+["Replicata","하드웨어·전기","DE AT","DE",3,"https://www.replicata.de","옛 건물용 스위치·철물 복각."],
 // 창호·설비
 ["LX Z:IN 창호","창호·설비","KR","KR",2,"https://www.lxzin.com","PVC 시스템창."],
 ["KCC글라스 창호","창호·설비","KR","KR",2,"https://www.kccglass.co.kr","창호·유리."],
@@ -203,6 +221,9 @@ window.BRANDS = [
 ["Jan Kath","텍스타일·러그","DE","DE",4,"https://www.jan-kath.com","보훔. 아트 러그."],
 ["Lodenfrey","텍스타일·러그","DE AT","DE",3,"https://www.lodenfrey.com","뮌헨. 로덴 원단 전통(알파인)."],
 ["데코뷰","텍스타일·러그","KR","KR",1,"https://www.decoview.co.kr","커튼·러그·패브릭."],
+["Dedar","텍스타일·러그","DE AT","IT",4,"https://dedar.com","커튼·업홀스터리·벽지 원단."],
+["Rubelli","텍스타일·러그","DE AT","IT",4,"https://www.rubelli.com","베네치아 다마스크·벨벳·자카드."],
+["Création Baumann","텍스타일·러그","DE AT","CH",3,"https://creationbaumann.com","커튼·업홀스터리 원단과 커튼 시스템."],
 // 오브제·테이블웨어
 ["광주요","오브제·테이블웨어","KR","KR",3,"https://www.google.com/search?q=광주요","한국 도자 테이블웨어."],
 ["이도 YIDO","오브제·테이블웨어","KR","KR",3,"https://www.google.com/search?q=이도+YIDO+도자","한국 도자 라이프스타일."],
@@ -223,6 +244,8 @@ window.BRANDS = [
 ["Lichterloh","빈티지·중고","AT","AT",3,"https://www.lichterloh.com","빈 20세기 디자인 빈티지 갤러리."],
 ["당근","빈티지·중고","KR","KR",1,"https://www.daangn.com","동네 중고 — 디자인 가구도 자주 등장."],
 ["번개장터","빈티지·중고","KR","KR",1,"https://www.bunjang.co.kr","중고 거래."],
+["Unternehmerverband Historische Baustoffe","빈티지·중고","DE","DE",2,"https://www.historische-baustoffe.de","고재·앤티크 건축 자재상 연합."],
+["bauteilnetz","빈티지·중고","DE","DE",1,"http://www.bauteilnetz.de","중고 건축 부재 검색 네트워크."],
 // 건자재·DIY
 ["OBI","건자재·DIY","DE AT","DE",1,"https://www.obi.de","Baumarkt(AT: obi.at)."],
 ["Hornbach","건자재·DIY","DE AT","DE",1,"https://www.hornbach.de","Baumarkt, 프로젝트 영상 튜토리얼 우수(AT: hornbach.at)."],
@@ -234,7 +257,11 @@ window.BRANDS = [
 ["Mapei","건자재·DIY","KR DE AT","IT",2,"https://www.mapei.com","케라폭시 줄눈, 방수·접착제(한국 법인)."],
 ["쌍곰","건자재·DIY","KR","KR",1,"https://www.google.com/search?q=쌍곰+타일+접착제","타일 접착제·줄눈·방수(국내 표준)."],
 ["을지로 철물·자재","건자재·DIY","KR","KR",1,"https://map.naver.com/p/search/을지로%20철물","철물·하드웨어·소량 자재."],
-["Osmo","건자재·DIY","KR DE AT","DE",2,"https://www.osmo.de","하드왁스오일 — 원목 마감 표준."]
+["Osmo","건자재·DIY","KR DE AT","DE",2,"https://www.osmo.de","하드왁스오일 — 원목 마감 표준."],
+["EGGER","건자재·DIY","DE AT","AT",2,"https://www.egger.com","가구·붙박이장용 데코 판재와 엣지."],
+["Pfleiderer","건자재·DIY","DE AT","DE",2,"https://www.pfleiderer.com","멜라민 보드·HPL 데코 판재."],
+["BAUX","건자재·DIY","DE AT","SE",3,"https://www.baux.com","목모·재활용 PET 흡음 패널."],
+["Troldtekt","건자재·DIY","DE AT","DK",3,"https://www.troldtekt.com","목모 시멘트 흡음 패널."],
 ];
 
 // 아이코닉 가구 & 오브제
