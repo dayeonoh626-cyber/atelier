@@ -4,7 +4,7 @@
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, "..");
 const ctx = { window: {} }; ctx.window = ctx; vm.createContext(ctx);
-for (const f of ["data-styles", "data-learn", "data-details", "data-brands", "data-deep", "data-people", "x-moves", "covers", "data-products", "data-projects", "data-recent", "data-designers", "data-sites", "data-boards", "data-weekly"]) {
+for (const f of ["data-styles", "data-learn", "data-details", "data-brands", "data-deep", "data-people", "x-moves", "covers", "data-products", "data-projects", "data-recent", "data-designers", "data-sites", "data-boards", "data-textures", "data-weekly"]) {
   const p = path.join(root, "js", f + ".js");
   if (fs.existsSync(p)) vm.runInContext(fs.readFileSync(p, "utf8"), ctx, { filename: f });
   else console.log(`(missing js/${f}.js)`);
@@ -51,6 +51,13 @@ twice(sites.map(s => s[1].replace(/\/$/, "")), "site url"); twice((ctx.BRANDS ||
 for (const s of sites) if (!/^https?:\/\//.test(s[1]) || !s[2]) E(`site ${s[0]}: url or description missing`);
 for (const b of ctx.BRANDS || []) if (!(ctx.BRAND_CATS || []).includes(b[1]) || !/^https?:\/\//.test(b[5])) E(`brand ${b[0]}: category or url`);
 for (const b of ctx.BOARDS || []) if (!ids.has(b.p) || b.det.length !== 2 || b.real.length < 4 || b.chips.length !== 3 || b.pal.length !== 5) E(`board ${b.p}: incomplete`);
+const tex = new Set((ctx.TEXTURES || []).map(t => t.id)), mat = ctx.MAT_TEX || {};
+for (const t of tex) if (!fs.existsSync(path.join(root, "data/tx", t + ".jpg"))) E(`texture ${t}: no image`);
+for (const [k, v] of Object.entries(mat)) if (v && !tex.has(v)) E(`material ${k}: unknown texture ${v}`);
+for (const b of ctx.BOARDS || []) {
+  for (const m of b.m) if (!(m in mat)) E(`board ${b.p}: material "${m}" has no texture (MAT_TEX in tools/build-textures.py)`);
+  if (b.m.filter(m => mat[m]).length < 2) E(`board ${b.p}: fewer than 2 material swatches`);
+}
 const WK = ctx.WEEKLY || []; twice(WK.map(w => w.d), "weekly issue");
 WK.forEach((w, i) => { if (!/^\d{4}-\d\d-\d\d$/.test(w.d) || (i && w.d >= WK[i - 1].d)) E(`weekly ${w.d}: date format or order (newest first)`);
   if (!w.trends.length) E(`weekly ${w.d}: no trends`);

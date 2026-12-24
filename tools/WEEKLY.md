@@ -11,7 +11,7 @@
 |---|---|---|
 | 트렌드 · 신제품 · 전시 | 4–6개 | `js/data-weekly.js` |
 | 새 공간 레퍼런스 | 6–10곳 | `tools/recent-raw.json`, `tools/recent-text.json` → `js/data-recent.js` |
-| 새 참고 무드보드 | 그중 4–8개 | `tools/boards-fix.json` → `js/data-boards.js` |
+| 새 참고 무드보드 | 그중 4–8개 | `tools/boards-fix.json` → `js/data-boards.js`, 재질 샘플 `js/data-textures.js` · `data/tx/` |
 | 새 자재 · 사이트 · 브랜드 | 3–8개 | `js/data-sites.js`, `js/data-brands.js` |
 
 좋은 것이 없으면 적게 싣는다. 분량을 채우려고 약한 항목을 넣지 않는다.
@@ -27,6 +27,7 @@
 5. **글 쓰기**: `tools/recent-text.json` 끝에 id로 추가. 기존 항목과 같은 모양과 말투.
    `n` 한국어 이름 · `type` 기존에 쓰던 유형 · `st` 스타일 id(`js/data-styles.js`) · `t` 두 문장 · `pts` 따라 할 점 3개. 원문(`body`)과 사진에서 확인되는 것만 쓴다.
    무드보드로 만들 공간에는 `mat` 재료 4개와 `mood`(웜 우드 / 컬러 / 콘크리트·메탈 / 클래식 / 자연)도 넣는다.
+   `mat`의 이름마다 보드에 재질 샘플이 붙는다. `js/data-textures.js`의 `MAT_TEX`에 있는 이름을 그대로 쓰는 것이 가장 좋다. 새 이름은 `tools/build-textures.py`의 목록에서 가장 비슷한 재질 줄에 더하고, 맞는 재질이 없으면 재질도 한 줄 추가한 뒤 `python3 tools/build-textures.py $W/tex`로 다시 만들어 `data/tx/` 그림을 확인한다. 의자·조명·식물이 아니라 표면 재료를 4개 적는다.
 6. **만들기**: `node tools/build-recent.js` → `python3 tools/build-boards.py $W/cache` (새 보드만 만든다)
    → `python3 tools/photo-sheet.py boards $W/cache $W/b.png ad<id> …` 를 열어 본다.
    외관·도면·간판이 보드에 들어갔으면 시트 번호로 `tools/boards-fix.json`에 `det` 2장, `real` 6장을 정하고 `python3 tools/build-boards.py $W/cache ad<id> …`. 도면이 사진으로 섞였으면 파일 이름을 `tools/not-photos.json`에 넣고 6번을 다시.

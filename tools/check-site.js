@@ -25,6 +25,12 @@ const W = ctx.WEEKLY[0], bad = [];
     if (shots) { await p.evaluate(() => document.querySelector(".wk-boards")?.scrollIntoView()); await p.waitForTimeout(2500); await p.screenshot({ path: path.join(shots, `weekly2-${w}.png`) }); }
     await need("#/ref", "#refGrid > *", 36, "ref");
     await need("#/mood", ".mbr", ctx.BOARDS.length, "mood");
+    const tx = await p.evaluate(async () => {
+      const u = [...new Set([...document.querySelectorAll(".mb-tx img")].map(i => i.src))];
+      const ok = await Promise.all(u.map(s => new Promise(f => { const i = new Image(); i.onload = () => f(true); i.onerror = () => f(false); i.src = s; })));
+      return [u.length, ok.filter(x => !x).length]; });
+    if (!tx[0] || tx[1]) bad.push(`${w} material swatches: ${tx[1]} of ${tx[0]} did not load`);
+    console.log(w, "swatches", tx[0]);
     await need("#/mood/mine", ".mb-head", 1, "mine");
     if (W.ref[0]) await need("#/project/" + W.ref[0], ".gal", 6, "project");
     if (W.boards.length) { const id = W.boards[W.boards.length - 1], g = ctx.BOARDS.find(x => x.p === id).g;

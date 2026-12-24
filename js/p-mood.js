@@ -19,8 +19,10 @@ function newBoard(n, items = []) {
   const b = { id: uid(), n, t: Date.now(), ar: "4:3", bg: "#F7F5F0", items };
   S.mood.boards.unshift(b); S.mood.cur = b.id; save(); return b;
 }
+// item kind "m" = material swatch (id in js/data-textures.js; n = the name printed under it)
 const FINISH_CATS = () => PCATS_.filter(c => c.g === "마감재").map(c => c.id);
-const imgOf = it => it.k === "p" ? prodImg(prodById[it.r] || {}) : it.r;
+const TEX = Object.fromEntries((window.TEXTURES || []).map(t => [t.id, t])), texSrc = id => TEX[id] ? `data/tx/${id}.jpg` : "";
+const imgOf = it => it.k === "m" ? texSrc(it.r) : it.k === "p" ? prodImg(prodById[it.r] || {}) : it.r;
 const shown = u => !u ? "" : cpath(u) ? src(u, 640) : u;
 const dark = hex => { const h = hex.replace("#", ""); const [r, g, b] = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); return (r * 299 + g * 587 + b * 114) / 1000 < 110; };
 
@@ -39,7 +41,7 @@ function mbStatus() { const el = $("#mbSaved"); if (el) { el.innerHTML = `${ico(
 // default size per kind; new items cascade so they never land exactly on top of each other
 function addItem(k, r, at) {
   const b = curBoard(), n = b.items.length, [aw, ah] = ARS[b.ar || "4:3"];
-  const base = { p: [22, 22 * aw / ah], i: [32, 24 * aw / ah], c: [10, 10 * aw / ah], t: [28, 9] }[k];
+  const base = { p: [22, 22 * aw / ah], i: [32, 24 * aw / ah], c: [10, 10 * aw / ah], m: [20, 22 * aw / ah], t: [28, 9] }[k];
   const it = { id: uid(), k, r, w: base[0], h: Math.min(60, base[1]), z: Math.max(0, ...b.items.map(i => i.z)) + 1 };
   it.x = at ? Math.max(0, Math.min(100 - it.w, at[0] - it.w / 2)) : 5 + (n * 8) % 58;
   it.y = at ? Math.max(0, Math.min(100 - it.h, at[1] - it.h / 2)) : 6 + (n * 11) % 50;
@@ -61,6 +63,7 @@ const itemHTML = (it, live, b) => {
   const p = it.k === "p" && prodById[it.r];
   const body = it.k === "c" ? `<span class="sw" style="background:${esc(it.r)}"></span><small>${esc(it.r)}</small>`
     : it.k === "t" ? `<span class="mb-note"${live ? ` contenteditable="true" spellcheck="false" data-mbtext` : ""}>${esc(it.r)}</span>`
+    : it.k === "m" ? `<span class="mb-tx"><img src="${esc(imgOf(it))}" alt="${esc(it.n || TEX[it.r]?.n || "재질")}" draggable="false" loading="lazy"></span><small>${esc(it.n || TEX[it.r]?.n || "")}</small>`
     : it.crop ? `<span class="mb-crop"><img src="${esc(shown(it.r))}" style="${cropCSS(it.crop, itemRatio(it, b))}" alt="재료 조각" draggable="false" loading="lazy" referrerpolicy="no-referrer" onerror="imgRetry(this)"></span>`
     : `<img src="${esc(shown(imgOf(it)))}" alt="${esc(p ? p.n : "")}" draggable="false" loading="lazy" referrerpolicy="no-referrer" onerror="imgRetry(this)">${p && live ? `<small>${esc(p.b)} · ${esc(p.n)}</small>` : ""}`;
   return `<div class="mb-it k-${it.k}${live && MB.sel === it.id ? " sel" : ""}" ${live ? `data-it="${it.id}" tabindex="0"` : ""} style="left:${it.x}%;top:${it.y}%;width:${it.w}%;height:${it.h}%;z-index:${it.z}">${body}${live ? `<span class="mb-rs" data-rs aria-hidden="true"></span>` : ""}</div>`;
@@ -90,20 +93,23 @@ const adu = u => u.replace("@", "https://images.adsttc.com/media/images/");
 const REFB = () => (window.BOARDS || []).filter(b => projById(b.p)).sort((a, b) => WK_NEW.has(b.p) - WK_NEW.has(a.p));
 const refPool = s => PRODUCTS_.filter(p => p.img && p.s?.includes(s) && !FINISH_CATS().includes(p.c));
 const refProducts = j => shuffle(refPool((j.st || []).find(s => refPool(s).length > 1) || "contemporary"), [...j.id].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % 997).slice(0, 2);
+// the materials of a space → swatches of the closest texture (MAT_TEX in js/data-textures.js)
+const refMats = b => b.m.filter(x => TEX[(window.MAT_TEX || {})[x]]).slice(0, 4);
 function refItems(b) {
-  const j = projById(b.p), ps = refProducts(j), put = (o, x, y, w, h, z) => ({ id: uid(), ...o, x, y, w, h, z });
+  const j = projById(b.p), ps = refProducts(j), ms = refMats(b), put = (o, x, y, w, h, z) => ({ id: uid(), ...o, x, y, w, h, z });
+  const mw = (94 - 1.6 * (ms.length - 1)) / ms.length;
   return [
-    put({ k: "i", r: adu(b.det[0]) }, 3, 4, 31, 58, 1), put({ k: "i", r: adu(b.det[1]) }, 36, 4, 25, 40, 2),
-    ...b.chips.map(([u, x, y, s, ar], n) => put({ k: "i", r: adu(u), crop: [x, y, s, ar] }, ...[[36, 47, 15, 20], [53, 47, 15, 20], [63, 24, 15, 20]][n], 3 + n)),
-    ...ps.map((p, n) => put({ k: "p", r: p.id }, ...[[80, 4, 17, 30], [71, 47, 26, 34]][n], 7 + n)),
-    ...b.pal.map((c, n) => put({ k: "c", r: c }, 3 + n * 9, 71, 8, 17, 10 + n)),
-    put({ k: "t", r: b.m.join(" · ") }, 49, 84, 48, 9, 20),
+    put({ k: "i", r: adu(b.det[0]) }, 3, 4, 28, 45, 1), put({ k: "i", r: adu(b.det[1]) }, 32.6, 4, 23, 28, 2),
+    ...b.chips.map(([u, x, y, s, ar], n) => put({ k: "i", r: adu(u), crop: [x, y, s, ar] }, 32.6 + n * 7.9, 34, 7.2, 15, 3 + n)),
+    ...ps.map((p, n) => put({ k: "p", r: p.id }, ...[[57.4, 4, 18, 45], [77, 4, 20, 45]][n], 7 + n)),
+    ...ms.map((n, i) => put({ k: "m", r: MAT_TEX[n], n }, 3 + i * (mw + 1.6), 51.5, mw, 33, 10 + i)),
+    ...b.pal.map((c, n) => put({ k: "c", r: c }, 3 + n * 19.12, 87, 17.5, 6, 20 + n)),
   ];
 }
 const REF_G = ["웜 우드", "컬러", "콘크리트·메탈", "자연", "클래식"];
 function moodRefs(g = "all") {
   const all = REFB(), xs = all.filter(b => g === "all" || b.g === g);
-  return moodHead("ref", "실제로 완성된 공간의 재료와 컬러를 보드로 정리하고, 그 공간의 사진을 바로 옆에 두었어요. 마음에 드는 보드는 내 무드보드로 가져와 고칠 수 있어요.") + weeklyBar() +
+  return moodHead("ref", "실제로 완성된 공간의 재질과 컬러를 보드로 정리하고, 그 공간의 사진을 바로 옆에 두었어요. 마음에 드는 보드는 내 무드보드로 가져와 고칠 수 있어요.") + weeklyBar() +
     chips([["all", "전체", all.length], ...REF_G.map(x => [x, x, all.filter(b => b.g === x).length])], g, v => v === "all" ? "#/mood" : `#/mood/ref/${enc(v)}`, "rail") +
     `<div class="mbr-list">${xs.map(b => { const j = projById(b.p), cr = j.img[0]?.[3] || "", bd = { n: j.n, items: refItems(b), bg: "#F7F5F0" };
       return `<article class="mbr" id="b-${b.p}"><header><div><h2><a href="#/project/${j.id}">${esc(j.n)}</a></h2><span class="muted small">${esc([j.type, j.d, j.y].filter(Boolean).join(" · "))}</span></div>
@@ -111,7 +117,7 @@ function moodRefs(g = "all") {
         <div class="mbr-pair"><figure><div class="mb-prev">${boardHTML(bd)}</div><figcaption>무드보드</figcaption><p class="mbr-t">${esc(j.t || "")}</p><div class="mbr-m">${b.m.map(x => `<span>${esc(x)}</span>`).join("")}</div></figure>
         <figure><div class="mbr-real" data-lbset>${b.real.map((u, n) => `<button class="fr" data-full="${esc(adu(u))}" data-desc="${esc(j.n)}" data-cap="${esc(j.type)}" data-credit="${esc(cr)}" data-srcurl="${esc(j.src)}" aria-label="${esc(j.n)} 완성 사진 ${n + 1} 크게 보기"><img class="ld" src="${esc(n ? adu(u).replace("/large_jpg/", "/medium_jpg/") : adu(u))}" alt="${esc(j.n)} 완성 사진 ${n + 1}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="imgOk(this)" onerror="imgRetry(this)"></button>`).join("")}</div>
           <figcaption>완성된 공간 · <a href="${esc(j.src)}" target="_blank" rel="noopener">${esc(cr)}</a></figcaption></figure></div></article>`; }).join("")}</div>
-    <p class="muted small mbr-note">보드는 완성된 공간의 공식 사진에서 컬러와 재료 조각을 뽑아 Atelier가 구성한 것으로, 설계자가 만든 원본 무드보드는 아니에요. 함께 놓인 제품은 비슷한 스타일의 추천이고, 그 공간에 실제로 쓰인 제품은 아닐 수 있어요.</p>`;
+    <p class="muted small mbr-note">보드는 완성된 공간의 공식 사진에서 컬러와 재료를 읽어 Atelier가 구성한 것으로, 설계자가 만든 원본 무드보드는 아니에요. 재질 샘플은 그 공간의 재료와 가장 비슷한 질감을 고른 것이고, 실제로 시공된 제품은 아니에요 (질감 사진: <a href="https://polyhaven.com/textures" target="_blank" rel="noopener">Poly Haven</a> CC0, 금속·유리·타일 일부는 직접 그린 그림). 함께 놓인 제품은 비슷한 스타일의 추천이고, 그 공간에 실제로 쓰인 제품은 아닐 수 있어요.</p>`;
 }
 function takeRef(id) {
   const b = REFB().find(x => x.p === id), j = projById(id); if (!b) return;
@@ -120,7 +126,7 @@ function takeRef(id) {
 
 function moodGallery() {
   const bs = S.mood.boards;
-  return moodHead("mine", "제품·마감재·컬러·실제 공간 사진을 한 장에 조합해 저장해 두고, 언제든 다시 열어 고치거나 이미지로 만들어요.") + `
+  return moodHead("mine", "제품·재질·마감재·컬러·실제 공간 사진을 한 장에 조합해 저장해 두고, 언제든 다시 열어 고치거나 이미지로 만들어요.") + `
   <section class="section"><div class="section-head"><h2>저장한 보드 <span class="muted small">${bs.length}</span></h2>
     <div class="row"><button class="btn line sm" data-mbexport>${ico("out", 14)} 백업 파일로 저장</button><label class="btn line sm">불러오기<input type="file" accept="application/json" data-mbimport hidden></label></div></div>
     ${bs.length ? `<div class="mb-gal">${bs.map(b => `<article class="mb-card">
@@ -133,7 +139,7 @@ function moodGallery() {
 }
 
 // ── 편집기
-const MB_TABS = [["p", "제품", "furniture"], ["f", "마감재", "materials"], ["c", "컬러", "color"], ["i", "사진", "space"], ["s", "저장함", "bookmark"]];
+const MB_TABS = [["p", "제품", "furniture"], ["m", "재질", "style"], ["f", "마감재", "materials"], ["c", "컬러", "color"], ["i", "사진", "space"], ["s", "저장함", "bookmark"]];
 function library() {
   const q = fold(MB.q), match = p => !q || fold([p.n, p.ko, p.b, p.d].join(" ")).includes(q);
   let body = "";
@@ -144,6 +150,9 @@ function library() {
     body = `<input class="mb-q" type="search" placeholder="이름 · 브랜드 · 디자이너" value="${esc(MB.q)}" data-mbq aria-label="재료 검색">
       <div class="mb-cats">${[["all", "전체"], ...cats.map(c => [c.id, c.n])].map(([v, n]) => `<button class="${MB.cat === v ? "on" : ""}" data-mbcat="${v}">${esc(n)}</button>`).join("")}</div>
       <div class="mb-src">${xs.map(p => `<button draggable="true" data-mbp="${p.id}" title="${esc(p.b + " · " + p.n)}">${fr(prodImg(p), p.n, { cls: "contain", empty: typo(p.n, p.b) })}<small>${esc(p.ko || p.n)}</small></button>`).join("") || `<p class="muted small">맞는 제품이 없어요.</p>`}</div>`;
+  } else if (MB.tab === "m") {
+    const gs = [...new Set((window.TEXTURES || []).map(t => t.g))];
+    body = `<p class="muted small" style="margin:0 0 10px">나무 · 돌 · 패브릭 같은 재질 샘플이에요. 눌러서 보드에 담아 보세요.</p>${gs.map(g => `<h4 class="mb-tg">${esc(g)}</h4><div class="mb-src">${TEXTURES.filter(t => t.g === g).map(t => `<button draggable="true" data-mbm="${t.id}" title="${esc(t.n)}"><span class="fr ok"><img src="${texSrc(t.id)}" alt="" loading="lazy"></span><small>${esc(t.n)}</small></button>`).join("")}</div>`).join("")}`;
   } else if (MB.tab === "c") {
     const pals = [...(window.PALETTES || []).map(p => [p.n, p.c]), ...STYLES.filter(s => s.pal).map(s => [s.n, s.pal])];
     body = `<label class="mb-pick"><span>직접 고르기</span><input type="color" value="#C8B79E" data-mbcolor></label>
@@ -171,6 +180,7 @@ function inspector(b) {
     const title = p ? `<span class="eyebrow">${esc(p.b)}</span><h3>${esc(p.ko || p.n)}</h3><p class="muted small">${esc([p.d, p.y].filter(Boolean).join(", "))}</p><a class="ext small" href="#/p/${p.id}">제품 정보 · 구매처 →</a>`
       : it.k === "c" ? `<span class="eyebrow">컬러</span><h3>${esc(it.r)}</h3><label class="mb-pick"><span>색 바꾸기</span><input type="color" value="${esc(it.r)}" data-mbrecolor></label>`
       : it.k === "t" ? `<span class="eyebrow">메모</span><p class="muted small">보드 위 글자를 눌러 바로 고칠 수 있어요.</p>`
+      : it.k === "m" ? `<span class="eyebrow">재질</span><p style="margin:2px 0 4px"><b>${esc(it.n || TEX[it.r]?.n || "")}</b></p><p class="muted small">비슷한 재질 샘플${TEX[it.r]?.src ? ` · <a href="${esc(TEX[it.r].src)}" target="_blank" rel="noopener">Poly Haven</a>` : ""}</p>`
       : `<span class="eyebrow">사진</span><p class="muted small">${esc(fileOf(it.r) || "이미지")}</p>`;
     return `<div class="mb-insp"><div class="mb-insp-h">${title}</div>
       <div class="mb-ctl"><span class="small muted">순서</span><div><button data-mbz="top" title="맨 앞">맨 앞</button><button data-mbz="up">앞으로</button><button data-mbz="down">뒤로</button><button data-mbz="bottom">맨 뒤</button></div></div>
@@ -229,7 +239,7 @@ function mbRender(what = "all") {
 const select = id => { MB.sel = id; $$(".mb-it").forEach(x => x.classList.toggle("sel", x.dataset.it === id)); mbRender("side"); };
 function autoLayout(b) {
   // photos and products in a loose grid, colours as a strip along the bottom, notes beside the strip
-  const big = b.items.filter(i => i.k === "p" || i.k === "i"), cs = b.items.filter(i => i.k === "c"), ts = b.items.filter(i => i.k === "t");
+  const big = b.items.filter(i => i.k === "p" || i.k === "i" || i.k === "m"), cs = b.items.filter(i => i.k === "c"), ts = b.items.filter(i => i.k === "t");
   const cols = Math.max(2, Math.ceil(Math.sqrt(big.length * 1.4))), rows = Math.max(1, Math.ceil(big.length / cols)), H = cs.length || ts.length ? 78 : 94;
   big.forEach((it, n) => { const c = n % cols, r = Math.floor(n / cols), w = 96 / cols, h = (H - 3) / rows;
     Object.assign(it, { x: 2 + c * w + 0.6, y: 3 + r * h + 0.6, w: w - 1.2, h: h - 1.2, z: n + 1 }); });
@@ -259,6 +269,7 @@ AFTER.mood = (id, g, at) => {
     const tab = t.closest("[data-mbtab]"); if (tab) { MB.tab = tab.dataset.mbtab; MB.cat = "all"; MB.q = ""; mbRender("lib"); return; }
     const cat = t.closest("[data-mbcat]"); if (cat) { MB.cat = cat.dataset.mbcat; mbRender("lib"); return; }
     const p = t.closest("[data-mbp]"); if (p) { addItem("p", p.dataset.mbp); mbRender(); return; }
+    const mt = t.closest("[data-mbm]"); if (mt) { addItem("m", mt.dataset.mbm); mbRender(); return; }
     const im = t.closest("[data-mbi]"); if (im) { e.preventDefault(); e.stopPropagation(); addItem("i", im.dataset.mbi); mbRender(); return; }
     const c = t.closest("[data-mbc]"); if (c) { addItem("c", c.dataset.mbc); mbRender(); return; }
     const pal = t.closest("[data-mbpal]"); if (pal) { pal.dataset.mbpal.split(",").forEach(x => addItem("c", x)); mbRender(); return; }
@@ -301,8 +312,8 @@ AFTER.mood = (id, g, at) => {
     if (t.matches("[data-mbrecolor]")) { const it = b.items.find(i => i.id === MB.sel); if (it) { change(b, () => it.r = t.value.toUpperCase()); mbRender(); } }
   };
   // drag from the library onto the board
-  root.ondragstart = e => { const s = e.target.closest("[data-mbp], [data-mbi], [data-mbc]"); if (!s) return;
-    const k = s.dataset.mbp ? "p" : s.dataset.mbi ? "i" : "c"; e.dataTransfer.setData("text/atelier", k + "|" + (s.dataset.mbp || s.dataset.mbi || s.dataset.mbc)); e.dataTransfer.effectAllowed = "copy"; };
+  root.ondragstart = e => { const s = e.target.closest("[data-mbp], [data-mbi], [data-mbc], [data-mbm]"); if (!s) return;
+    const k = s.dataset.mbp ? "p" : s.dataset.mbi ? "i" : s.dataset.mbm ? "m" : "c"; e.dataTransfer.setData("text/atelier", k + "|" + (s.dataset.mbp || s.dataset.mbi || s.dataset.mbm || s.dataset.mbc)); e.dataTransfer.effectAllowed = "copy"; };
   root.ondragover = e => { if (e.target.closest("#mbBoard")) { e.preventDefault(); $("#mbBoard").classList.add("drop"); } };
   root.ondragleave = e => { if (!e.relatedTarget?.closest?.("#mbBoard")) $("#mbBoard")?.classList.remove("drop"); };
   root.ondrop = e => { const d = e.dataTransfer.getData("text/atelier"); if (!d || !e.target.closest("#mbBoard")) return; e.preventDefault();
@@ -354,9 +365,12 @@ async function boardCanvas(b) {
   const g = cv.getContext("2d"), bg = b.bg || "#F7F5F0", ink = dark(bg) ? "#F2EEE6" : "#17140F"; g.fillStyle = bg; g.fillRect(0, 0, W, H);
   for (const it of [...b.items].sort((x, y) => x.z - y.z)) {
     const x = it.x / 100 * W, y = it.y / 100 * H, w = it.w / 100 * W, h = it.h / 100 * H;
-    if (it.k === "c") { g.fillStyle = it.r; g.fillRect(x, y, w, h * .8); g.fillStyle = ink; g.font = "600 20px Pretendard, sans-serif"; g.fillText(it.r, x, y + h - 4); continue; }
+    if (it.k === "c") { g.fillStyle = it.r; g.fillRect(x, y, w, Math.min(h * .8, h - 25)); g.fillStyle = ink; g.font = "600 20px Pretendard, sans-serif"; g.fillText(it.r, x, y + h - 4); continue; }
     if (it.k === "t") { g.fillStyle = ink; g.font = "500 28px 'Noto Serif KR', serif"; g.fillText(it.r, x + 6, y + h / 2 + 10, w - 12); continue; }
-    const u = shown(imgOf(it)), im = u && await loadImg(u);
+    const u = it.k === "m" ? imgOf(it) : shown(imgOf(it)), im = u && await loadImg(u);
+    if (it.k === "m") { const ch = Math.min(30, h * .2), s = im && Math.max(w / im.width, (h - ch) / im.height); // the swatch, its name under it
+      if (im) { const sw = w / s, sh = (h - ch) / s; g.drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, x, y, w, h - ch); }
+      g.fillStyle = ink; g.font = "600 20px Pretendard, sans-serif"; g.fillText(it.n || TEX[it.r]?.n || "", x, y + h - 5, w); continue; }
     if (im && it.crop) { const [cx, cy, cs, ar] = it.crop, k = w / h, sw = k >= 1 ? cs : cs * k, sh = sw * ar / k, at = (c, z) => Math.max(0, Math.min(1 - z, c / 100 - z / 2));
       g.drawImage(im, at(cx, sw) * im.width, at(cy, sh) * im.height, sw * im.width, sh * im.height, x, y, w, h); continue; }
     if (it.k === "p") { g.fillStyle = "#FFFFFF"; g.fillRect(x, y, w, h); }
