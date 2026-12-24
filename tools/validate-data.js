@@ -4,7 +4,7 @@
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, "..");
 const ctx = { window: {} }; ctx.window = ctx; vm.createContext(ctx);
-for (const f of ["data-styles", "data-learn", "data-details", "data-brands", "data-deep", "data-people", "x-moves", "covers", "data-products", "data-projects", "data-designers"]) {
+for (const f of ["data-styles", "data-learn", "data-details", "data-brands", "data-deep", "data-people", "x-moves", "covers", "data-products", "data-projects", "data-recent", "data-designers"]) {
   const p = path.join(root, "js", f + ".js");
   if (fs.existsSync(p)) vm.runInContext(fs.readFileSync(p, "utf8"), ctx, { filename: f });
   else console.log(`(missing js/${f}.js)`);
@@ -27,13 +27,13 @@ for (const p of PR) {
   if (p.u && !/^https:\/\//.test(p.u)) W(`product ${p.id}: non-https url`);
   img(p.img, `product ${p.id}`);
 }
-const PJ = ctx.PROJECTS || [];
+const PJ = [...(ctx.PROJECTS || []), ...(ctx.RECENT || [])];
 dup(PJ, "project");
 for (const j of PJ) {
   for (const s of j.st || []) if (!STY.has(s)) E(`project ${j.id}: unknown style ${s}`);
   if (j.ar && !ARCH.has(j.ar)) E(`project ${j.id}: unknown architecture style ${j.ar}`);
   if (!(j.plan || []).length) W(`project ${j.id}: no plan`);
-  if (j.area != null && !(j.area > 5 && j.area < 20000)) E(`project ${j.id}: implausible area ${j.area}`);
+  if (j.area != null && !(j.area > 5 && j.area < 50000)) E(`project ${j.id}: implausible area ${j.area}`);
   (j.plan || []).forEach(x => img(x[0], `project ${j.id} plan`)); (j.img || []).forEach(x => img(x[0], `project ${j.id} img`));
 }
 const DS = ctx.DES || [];

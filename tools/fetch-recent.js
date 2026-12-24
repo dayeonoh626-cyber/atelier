@@ -52,7 +52,7 @@ function parse(html) {
   return { items, credit: credit.trim(), body };
 }
 
-(async () => {
+if (require.main === module) (async () => {
   const seen = new Set(), out = [];
   for (const [type, cat, countries, keep] of PLAN) {
     const pool = [];
@@ -87,3 +87,4 @@ function parse(html) {
   fs.writeFileSync(OUT, JSON.stringify(out, null, 1));
   console.log(out.length, "projects →", OUT);
 })();
+module.exports = { get, parse, sleep, API, MIN_YEAR };

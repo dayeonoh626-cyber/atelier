@@ -1,8 +1,9 @@
 /* Atelier — 무드보드
-   #/mood            내 무드보드: 저장한 보드 갤러리 (새로 만들기 · 스타일로 시작 · 복제 · 삭제 · 백업/불러오기)
+   #/mood[/ref/<g>]  참고 무드보드: 실제 공간의 재료·컬러 보드 + 같은 공간의 완성 사진 (js/data-boards.js)
+   #/mood/mine       내 무드보드: 저장한 보드 갤러리 (새로 만들기 · 스타일로 시작 · 복제 · 삭제 · 백업/불러오기)
    #/mood/<id>       편집기: 왼쪽 재료함 · 가운데 보드 · 오른쪽 선택 항목/보드 정보, 위 도구 막대
    State: S.mood = { boards: [{ id, n, t, ar, bg, items: [{ id, k, r, x, y, w, h, z }] }], cur }
-   k: "p" product id · "i" image (Commons path or URL) · "c" colour hex · "t" text. x/y/w/h are % of the board. */
+   k: "p" product id · "i" image (Commons path or URL; crop: [x%, y%, share of width, photo ratio] shows one close-up piece of it) · "c" colour hex · "t" text. x/y/w/h are % of the board. */
 S.mood = S.mood || { boards: [], cur: null };
 const MB = { tab: "p", q: "", cat: "all", sel: null, undo: [], redo: [], saved: 0 };
 const uid = () => Math.random().toString(36).slice(2, 9);
@@ -50,15 +51,21 @@ function addToBoard(k, r, label) {
   if (label) $$(`[data-mbadd="${CSS.escape(label)}"]`).forEach(x => x.classList.add("on"));
 }
 
+// a material crop: the photo is scaled up so that a square piece around (x, y) fills the item. The box ratio is k = w/h.
+const cropCSS = ([x, y, s, ar], k) => { const sw = k >= 1 ? s : s * k, sh = sw * ar / k, W = 1 / sw, H = 1 / sh, cl = v => Math.max(0, Math.min(1, v)); // share of photo width / height shown
+  return `position:absolute;object-fit:fill;max-width:none;flex:none;width:${(W * 100).toFixed(1)}%;height:${(H * 100).toFixed(1)}%;left:${(-cl((x / 100 - sw / 2) / Math.max(1e-6, 1 - sw)) * (W - 1) * 100).toFixed(1)}%;top:${(-cl((y / 100 - sh / 2) / Math.max(1e-6, 1 - sh)) * (H - 1) * 100).toFixed(1)}%`; };
+const itemRatio = (it, b) => { const [aw, ah] = ARS[b?.ar || "4:3"]; return it.w * aw / (it.h * ah); };
+
 // ── a board, rendered. `live` adds ids/handles for the editor; previews are plain.
-const itemHTML = (it, live) => {
+const itemHTML = (it, live, b) => {
   const p = it.k === "p" && prodById[it.r];
   const body = it.k === "c" ? `<span class="sw" style="background:${esc(it.r)}"></span><small>${esc(it.r)}</small>`
     : it.k === "t" ? `<span class="mb-note"${live ? ` contenteditable="true" spellcheck="false" data-mbtext` : ""}>${esc(it.r)}</span>`
+    : it.crop ? `<span class="mb-crop"><img src="${esc(shown(it.r))}" style="${cropCSS(it.crop, itemRatio(it, b))}" alt="재료 조각" draggable="false" loading="lazy" referrerpolicy="no-referrer" onerror="imgRetry(this)"></span>`
     : `<img src="${esc(shown(imgOf(it)))}" alt="${esc(p ? p.n : "")}" draggable="false" loading="lazy" referrerpolicy="no-referrer" onerror="imgRetry(this)">${p && live ? `<small>${esc(p.b)} · ${esc(p.n)}</small>` : ""}`;
   return `<div class="mb-it k-${it.k}${live && MB.sel === it.id ? " sel" : ""}" ${live ? `data-it="${it.id}" tabindex="0"` : ""} style="left:${it.x}%;top:${it.y}%;width:${it.w}%;height:${it.h}%;z-index:${it.z}">${body}${live ? `<span class="mb-rs" data-rs aria-hidden="true"></span>` : ""}</div>`;
 };
-const boardHTML = (b, live) => `<div class="mb-board${dark(b.bg || "#F7F5F0") ? " on-dark" : ""}"${live ? ` id="mbBoard"` : ""} style="--arw:${ARS[b.ar || "4:3"][0]};--arh:${ARS[b.ar || "4:3"][1]};aspect-ratio:${(b.ar || "4:3").replace(":", " / ")};background:${esc(b.bg || "#F7F5F0")}">${b.items.length ? b.items.map(it => itemHTML(it, live)).join("") : live ? `<div class="mb-empty">${ico("board", 30)}<p><b>왼쪽 재료함에서 눌러 담거나 끌어다 놓으세요</b>옮기기: 끌기 · 크기: 모서리 · 지우기: Delete · 되돌리기: Ctrl+Z</p></div>` : ""}</div>`;
+const boardHTML = (b, live) => `<div class="mb-board${dark(b.bg || "#F7F5F0") ? " on-dark" : ""}"${live ? ` id="mbBoard"` : ""} style="--arw:${ARS[b.ar || "4:3"][0]};--arh:${ARS[b.ar || "4:3"][1]};aspect-ratio:${(b.ar || "4:3").replace(":", " / ")};background:${esc(b.bg || "#F7F5F0")}">${b.items.length ? b.items.map(it => itemHTML(it, live, b)).join("") : live ? `<div class="mb-empty">${ico("board", 30)}<p><b>왼쪽 재료함에서 눌러 담거나 끌어다 놓으세요</b>옮기기: 끌기 · 크기: 모서리 · 지우기: Delete · 되돌리기: Ctrl+Z</p></div>` : ""}</div>`;
 
 // ── 내 무드보드 (gallery)
 const STARTERS = () => STYLES.filter(s => s.pal && PRODUCTS_.filter(p => (p.s || []).includes(s.id) && p.img).length >= 3).slice(0, 12);
@@ -74,12 +81,46 @@ function fromStyle(id) {
   b.items = items.map((x, n) => ({ id: uid(), ...x, x: 0, y: 0, w: 20, h: 20, z: n + 1 }));
   autoLayout(b); save(); location.hash = "#/mood/" + b.id;
 }
+const moodHead = (on, t) => `<header class="page-head fade mb-head"><div><div class="eyebrow">Moodboards</div><h1>${on === "mine" ? "내 무드보드" : "무드보드"}</h1><p>${t}</p></div>
+    <div class="row"><button class="btn" data-mbnew>${ico("board", 16)} 새 무드보드</button><a class="btn line" href="#/render">인테리어 이미지 만들기</a></div></header>
+  <nav class="chips mb-switch" aria-label="무드보드 종류"><a class="chip ${on === "ref" ? "on" : ""}" href="#/mood"${on === "ref" ? ` aria-current="page"` : ""}>참고 무드보드 <span class="n">${REFB().length}</span></a><a class="chip ${on === "mine" ? "on" : ""}" href="#/mood/mine"${on === "mine" ? ` aria-current="page"` : ""}>내 무드보드 <span class="n">${S.mood.boards.length}</span></a></nav>`;
+
+// ── 참고 무드보드: a board composed from a real, finished space next to photos of that space
+const adu = u => u.replace("@", "https://images.adsttc.com/media/images/");
+const REFB = () => (window.BOARDS || []).filter(b => projById(b.p));
+const refProducts = j => shuffle(PRODUCTS_.filter(p => p.img && p.s?.includes((j.st || [])[0]) && !FINISH_CATS().includes(p.c)), [...j.id].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % 997).slice(0, 2);
+function refItems(b) {
+  const j = projById(b.p), ps = refProducts(j), put = (o, x, y, w, h, z) => ({ id: uid(), ...o, x, y, w, h, z });
+  return [
+    put({ k: "i", r: adu(b.det[0]) }, 3, 4, 31, 58, 1), put({ k: "i", r: adu(b.det[1]) }, 36, 4, 25, 40, 2),
+    ...b.chips.map(([u, x, y, s, ar], n) => put({ k: "i", r: adu(u), crop: [x, y, s, ar] }, ...[[36, 47, 15, 20], [53, 47, 15, 20], [63, 24, 15, 20]][n], 3 + n)),
+    ...ps.map((p, n) => put({ k: "p", r: p.id }, ...[[80, 4, 17, 30], [71, 47, 26, 34]][n], 7 + n)),
+    ...b.pal.map((c, n) => put({ k: "c", r: c }, 3 + n * 9, 71, 8, 17, 10 + n)),
+    put({ k: "t", r: b.m.join(" · ") }, 49, 84, 48, 9, 20),
+  ];
+}
+const REF_G = ["웜 우드", "컬러", "콘크리트·메탈", "자연", "클래식"];
+function moodRefs(g = "all") {
+  const all = REFB(), xs = all.filter(b => g === "all" || b.g === g);
+  return moodHead("ref", "실제로 완성된 공간의 재료와 컬러를 보드로 정리하고, 그 공간의 사진을 바로 옆에 두었어요. 마음에 드는 보드는 내 무드보드로 가져와 고칠 수 있어요.") +
+    chips([["all", "전체", all.length], ...REF_G.map(x => [x, x, all.filter(b => b.g === x).length])], g, v => v === "all" ? "#/mood" : `#/mood/ref/${enc(v)}`, "rail") +
+    `<div class="mbr-list">${xs.map(b => { const j = projById(b.p), cr = j.img[0]?.[3] || "", bd = { n: j.n, items: refItems(b), bg: "#F7F5F0" };
+      return `<article class="mbr"><header><div><h2><a href="#/project/${j.id}">${esc(j.n)}</a></h2><span class="muted small">${esc([j.type, j.d, j.y].filter(Boolean).join(" · "))}</span></div>
+        <div class="row"><button class="btn sm" data-mbtake="${b.p}">${ico("board", 14)} 내 무드보드로 가져오기</button><a class="btn line sm" href="#/project/${j.id}">공간 자세히</a></div></header>
+        <div class="mbr-pair"><figure><div class="mb-prev">${boardHTML(bd)}</div><figcaption>무드보드</figcaption><p class="mbr-t">${esc(j.t || "")}</p><div class="mbr-m">${b.m.map(x => `<span>${esc(x)}</span>`).join("")}</div></figure>
+        <figure><div class="mbr-real" data-lbset>${b.real.map((u, n) => `<button class="fr" data-full="${esc(adu(u))}" data-desc="${esc(j.n)}" data-cap="${esc(j.type)}" data-credit="${esc(cr)}" data-srcurl="${esc(j.src)}" aria-label="${esc(j.n)} 완성 사진 ${n + 1} 크게 보기"><img class="ld" src="${esc(n ? adu(u).replace("/large_jpg/", "/medium_jpg/") : adu(u))}" alt="${esc(j.n)} 완성 사진 ${n + 1}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="imgOk(this)" onerror="imgRetry(this)"></button>`).join("")}</div>
+          <figcaption>완성된 공간 · <a href="${esc(j.src)}" target="_blank" rel="noopener">${esc(cr)}</a></figcaption></figure></div></article>`; }).join("")}</div>
+    <p class="muted small mbr-note">보드는 완성된 공간의 공식 사진에서 컬러와 재료 조각을 뽑아 Atelier가 구성한 것으로, 설계자가 만든 원본 무드보드는 아니에요. 함께 놓인 제품은 비슷한 스타일의 추천이고, 그 공간에 실제로 쓰인 제품은 아닐 수 있어요.</p>`;
+}
+function takeRef(id) {
+  const b = REFB().find(x => x.p === id), j = projById(id); if (!b) return;
+  const nb = newBoard(j.n + " 참고 보드", refItems(b)); location.hash = "#/mood/" + nb.id; toast("내 무드보드에 복사했어요. 자유롭게 고쳐 보세요");
+}
+
 function moodGallery() {
   const bs = S.mood.boards;
-  return `<header class="page-head fade mb-head"><div><div class="eyebrow">Moodboards</div><h1>무드보드</h1>
-    <p>제품·마감재·컬러·실제 공간 사진을 한 장에 조합해 저장해 두고, 언제든 다시 열어 고치거나 이미지로 만들어요.</p></div>
-    <div class="row"><button class="btn" data-mbnew>${ico("board", 16)} 새 무드보드</button><a class="btn line" href="#/render">인테리어 이미지 만들기</a></div></header>
-  <section class="section"><div class="section-head"><h2>내 무드보드 <span class="muted small">${bs.length}</span></h2>
+  return moodHead("mine", "제품·마감재·컬러·실제 공간 사진을 한 장에 조합해 저장해 두고, 언제든 다시 열어 고치거나 이미지로 만들어요.") + `
+  <section class="section"><div class="section-head"><h2>저장한 보드 <span class="muted small">${bs.length}</span></h2>
     <div class="row"><button class="btn line sm" data-mbexport>${ico("out", 14)} 백업 파일로 저장</button><label class="btn line sm">불러오기<input type="file" accept="application/json" data-mbimport hidden></label></div></div>
     ${bs.length ? `<div class="mb-gal">${bs.map(b => `<article class="mb-card">
       <a href="#/mood/${b.id}" class="mb-prev" aria-label="${esc(b.n)} 열기">${boardHTML(b)}</a>
@@ -151,7 +192,7 @@ function inspector(b) {
 function moodEditor(b) {
   return `<div class="mb-ed">
   <div class="mb-top">
-    <a class="mb-back" href="#/mood" aria-label="내 무드보드로">${ico("back", 18)}<span>내 무드보드</span></a>
+    <a class="mb-back" href="#/mood/mine" aria-label="내 무드보드로">${ico("back", 18)}<span>내 무드보드</span></a>
     <input class="mb-name" value="${esc(b.n)}" data-mbname aria-label="보드 이름">
     <span class="mb-saved" id="mbSaved">${ico("check", 14)} 저장됨 · ${when(b.t)}</span>
     <span class="sp"></span>
@@ -170,10 +211,11 @@ function moodEditor(b) {
   </div></div>`;
 }
 
-P.mood = id => {
+P.mood = (id, g) => {
+  if (!id || id === "ref") return moodRefs(g);
+  if (id === "mine") return moodGallery();
   if (id && boardById(id)) { S.mood.cur = id; save(); return moodEditor(boardById(id)); }
-  if (id) return empty("board", "이 무드보드를 찾을 수 없어요", "") + `<p style="text-align:center"><a class="btn" href="#/mood">내 무드보드</a></p>`;
-  return moodGallery();
+  return empty("board", "이 무드보드를 찾을 수 없어요", "") + `<p style="text-align:center"><a class="btn" href="#/mood/mine">내 무드보드</a></p>`;
 };
 
 // ── editor plumbing
@@ -203,6 +245,7 @@ AFTER.mood = () => {
     const t = e.target;
     if (gal()) {
       if (t.closest("[data-mbnew]")) { const b = newBoard("새 무드보드 " + (S.mood.boards.length)); location.hash = "#/mood/" + b.id; return; }
+      const tk = t.closest("[data-mbtake]"); if (tk) { takeRef(tk.dataset.mbtake); return; }
       const st = t.closest("[data-mbstyle]"); if (st) { fromStyle(st.dataset.mbstyle); return; }
       const du = t.closest("[data-mbdupid]"); if (du) { const o = boardById(du.dataset.mbdupid); newBoard(o.n + " 복사본", o.items.map(i => ({ ...i, id: uid() }))); Object.assign(curBoard(), { ar: o.ar, bg: o.bg }); save(); rerender(); toast("복제했어요"); return; }
       const de = t.closest("[data-mbdelid]"); if (de) { const o = boardById(de.dataset.mbdelid); if (confirm(`“${o.n}” 무드보드를 지울까요?`)) { S.mood.boards = S.mood.boards.filter(x => x !== o); if (S.mood.cur === o.id) S.mood.cur = null; save(); rerender(); } return; }
@@ -300,7 +343,9 @@ AFTER.mood = () => {
 // ── PNG export. Images that refuse CORS go through a public image proxy so the canvas stays exportable.
 const loadImg = u => new Promise(res => {
   const tryOne = (url, next) => { const im = new Image(); im.crossOrigin = "anonymous"; im.referrerPolicy = "no-referrer"; im.onload = () => res(im); im.onerror = next; im.src = url; };
-  tryOne(u, () => tryOne("https://images.weserv.nl/?url=" + encodeURIComponent(u.replace(/^https?:\/\//, "")), () => res(null)));
+  // ArchDaily's copies come with CORS headers only sometimes (browser and CDN caches keep whichever arrived first): try twice, then the proxy
+  const own = n => /images\.adsttc\.com/.test(u) ? u + (u.includes("?") ? "&" : "?") + "x=" + n : u;
+  tryOne(own(1), () => tryOne(own(2), () => tryOne("https://images.weserv.nl/?url=" + encodeURIComponent(u.replace(/^https?:\/\//, "")), () => res(null))));
 });
 async function boardCanvas(b) {
   const [aw, ah] = ARS[b.ar || "4:3"], W = 1600, H = Math.round(1600 * ah / aw), cv = document.createElement("canvas"); cv.width = W; cv.height = H;
@@ -310,6 +355,8 @@ async function boardCanvas(b) {
     if (it.k === "c") { g.fillStyle = it.r; g.fillRect(x, y, w, h * .8); g.fillStyle = ink; g.font = "600 20px Pretendard, sans-serif"; g.fillText(it.r, x, y + h - 4); continue; }
     if (it.k === "t") { g.fillStyle = ink; g.font = "500 28px 'Noto Serif KR', serif"; g.fillText(it.r, x + 6, y + h / 2 + 10, w - 12); continue; }
     const u = shown(imgOf(it)), im = u && await loadImg(u);
+    if (im && it.crop) { const [cx, cy, cs, ar] = it.crop, k = w / h, sw = k >= 1 ? cs : cs * k, sh = sw * ar / k, at = (c, z) => Math.max(0, Math.min(1 - z, c / 100 - z / 2));
+      g.drawImage(im, at(cx, sw) * im.width, at(cy, sh) * im.height, sw * im.width, sh * im.height, x, y, w, h); continue; }
     if (it.k === "p") { g.fillStyle = "#FFFFFF"; g.fillRect(x, y, w, h); }
     if (im) { const pad = it.k === "p" ? .06 : 0, s = it.k === "p" ? Math.min(w * (1 - 2 * pad) / im.width, h * (1 - 2 * pad) / im.height) : Math.max(w / im.width, h / im.height), iw = im.width * s, ih = im.height * s;
       g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.drawImage(im, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih); g.restore(); }
@@ -339,7 +386,7 @@ P.render = () => {
   <div class="rn-grid">
     <section class="rn-form">
       <label>무드보드<select data-rnboard>${S.mood.boards.map(x => `<option value="${x.id}"${x.id === b.id ? " selected" : ""}>${esc(x.n)} (${x.items.length})</option>`).join("")}</select></label>
-      <div class="rn-board">${b.items.length ? boardHTML(b) : `<p class="muted small">이 보드가 비어 있어요. <a class="ext" href="#/mood">무드보드</a>에서 먼저 담아 주세요.</p>`}</div>
+      <div class="rn-board">${b.items.length ? boardHTML(b) : `<p class="muted small">이 보드가 비어 있어요. <a class="ext" href="#/mood/mine">무드보드</a>에서 먼저 담아 주세요.</p>`}</div>
       <fieldset><legend>만들 이미지</legend>
         <label class="rn-opt"><input type="radio" name="rnmode" value="topdown"${RN.mode === "topdown" ? " checked" : ""}> <b>평면 렌더</b><span>도면의 벽·문·가구 배치를 그대로 따라가는 위에서 본 3D 이미지</span></label>
         <label class="rn-opt"><input type="radio" name="rnmode" value="room"${RN.mode === "room" ? " checked" : ""}> <b>방 이미지</b><span>눈높이에서 본 한 방의 사진. 도면은 방 종류·비율 참고용이에요</span></label>

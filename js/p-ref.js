@@ -5,17 +5,27 @@ const inSize = (j, z) => { if (z === "all") return true; const s = SIZES.find(x 
 const mapUrl = q => `https://www.google.com/maps/search/?api=1&query=${enc(q)}`;
 
 const ERAS = [["all", "전체 시대"], ["recent", "최근 5년 (2021–)"], ["modern", "현대 (2000–2020)"], ["classic", "클래식·타임리스"]];
-const KINDS = ["주거", "카페", "상업", "뮤지엄·공공", "기타"];
+const KINDS = ["주거", "카페", "상업", "오피스", "숙박", "뮤지엄·공공", "기타"];
+const REF_STEP = 36;
+const refList = (t, z, e) => PROJECTS_.filter(j => (e === "all" || j.era === e) && (t === "all" || j.kind === t) && inSize(j, z));
+AFTER.ref = () => { $("#view").onclick = ev => {
+  if (ev.target.closest("[data-tosites]")) { $("#sites").scrollIntoView(); return; }
+  const m = ev.target.closest("[data-refmore]"); if (!m) return;
+  const arr = refList(...m.dataset.refmore.split("|")), g = $("#refGrid"), n = g.children.length;
+  g.insertAdjacentHTML("beforeend", arr.slice(n, n + REF_STEP).map(jcard).join(""));
+  if (g.children.length >= arr.length) m.parentElement.remove(); else m.querySelector("span").textContent = arr.length - g.children.length;
+}; };
 P.ref = (t = "all", z = "all", e = "all") => {
   if (!PROJECTS_.length) return head("References", "레퍼런스", "") + empty("plan", "레퍼런스를 준비하고 있어요", "");
   const types = KINDS.filter(k => PROJECTS_.some(j => j.kind === k));
   const byE = PROJECTS_.filter(j => e === "all" || j.era === e);
   const byT = byE.filter(j => t === "all" || j.kind === t), arr = byT.filter(j => inSize(j, z));
-  return head("Plans & Interiors", "레퍼런스", `최근 5년의 집·카페·매장·뮤지엄부터 시대를 넘는 명작까지 ${PROJECTS_.length}곳. 도면과 방별 사진, 면적·위치·설계자·쓰인 가구를 나란히 보며 스타일링 아이디어를 바로 찾아보세요.`) +
+  return head("Plans & Interiors", "레퍼런스", `최근 5년의 집·카페·매장·오피스·호텔·뮤지엄부터 시대를 넘는 명작까지 ${PROJECTS_.length}곳. 도면과 방별 사진, 면적·위치·설계자·쓰인 가구를 나란히 보며 스타일링 아이디어를 바로 찾아보세요.`) +
     (PROJECTS_.some(j => j.era) ? chips(ERAS.map(([v, n]) => [v, n, v === "all" ? PROJECTS_.length : PROJECTS_.filter(j => j.era === v).length]), e, v => `#/ref/${enc(t)}/${z}/${v}`) : "") +
     chips([["all", "전체", byE.length], ...types.map(x => [x, x, byE.filter(j => j.kind === x).length])], t, v => `#/ref/${enc(v)}/${z}/${e}`, "rail") +
     chips(SIZES.map(([v, n]) => [v, n, byT.filter(j => inSize(j, v)).length]), z, v => `#/ref/${enc(t)}/${v}/${e}`) +
-    (arr.length ? `<div class="jgrid">${arr.map(jcard).join("")}</div>` : empty("plan", "조건에 맞는 집이 없어요", "면적이 공개되지 않은 집은 ‘전체 면적’에서만 보여요.")) +
+    `<p class="small"><button class="btn line sm" data-tosites>레퍼런스 사이트 ${(window.SITES || []).reduce((n, g) => n + g[2].length, 0)}곳 바로 보기 ${ico("arrow", 14)}</button></p>` +
+    (arr.length ? `<div class="jgrid" id="refGrid">${arr.slice(0, REF_STEP).map(jcard).join("")}</div>${arr.length > REF_STEP ? `<div class="ref-more"><button class="btn line" data-refmore="${esc([t, z, e].join("|"))}">더 보기 <span class="muted">${arr.length - REF_STEP}</span></button></div>` : ""}` : empty("plan", "조건에 맞는 집이 없어요", "면적이 공개되지 않은 집은 ‘전체 면적’에서만 보여요.")) +
     sitesBlock();
 };
 // 레퍼런스 사이트: where to research, look up products and buy (js/data-sites.js)
