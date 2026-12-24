@@ -117,7 +117,7 @@ function moodRefs(g = "all") {
         <div class="mbr-pair"><figure><div class="mb-prev">${boardHTML(bd)}</div><figcaption>무드보드</figcaption><p class="mbr-t">${esc(j.t || "")}</p><div class="mbr-m">${b.m.map(x => `<span>${esc(x)}</span>`).join("")}</div></figure>
         <figure><div class="mbr-real" data-lbset>${b.real.map((u, n) => `<button class="fr" data-full="${esc(adu(u))}" data-desc="${esc(j.n)}" data-cap="${esc(j.type)}" data-credit="${esc(cr)}" data-srcurl="${esc(j.src)}" aria-label="${esc(j.n)} 완성 사진 ${n + 1} 크게 보기"><img class="ld" src="${esc(n ? adu(u).replace("/large_jpg/", "/medium_jpg/") : adu(u))}" alt="${esc(j.n)} 완성 사진 ${n + 1}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="imgOk(this)" onerror="imgRetry(this)"></button>`).join("")}</div>
           <figcaption>완성된 공간 · <a href="${esc(j.src)}" target="_blank" rel="noopener">${esc(cr)}</a></figcaption></figure></div></article>`; }).join("")}</div>
-    <p class="muted small mbr-note">보드는 완성된 공간의 공식 사진에서 컬러와 재료를 읽어 Atelier가 구성한 것으로, 설계자가 만든 원본 무드보드는 아니에요. 재질 샘플은 그 공간의 재료와 가장 비슷한 질감을 고른 것이고, 실제로 시공된 제품은 아니에요 (질감 사진: <a href="https://polyhaven.com/textures" target="_blank" rel="noopener">Poly Haven</a> CC0, 금속·유리·타일 일부는 직접 그린 그림). 함께 놓인 제품은 비슷한 스타일의 추천이고, 그 공간에 실제로 쓰인 제품은 아닐 수 있어요.</p>`;
+    <p class="muted small mbr-note">보드는 완성된 공간의 공식 사진에서 컬러와 재료를 읽어 Atelier가 구성한 것으로, 설계자가 만든 원본 무드보드는 아니에요. 재질 샘플은 그 공간의 재료와 가장 비슷한 질감을 고른 것이고, 실제로 시공된 제품은 아니에요 (3D 렌더링, 표면 스캔: <a href="https://polyhaven.com/textures" target="_blank" rel="noopener">Poly Haven</a> · <a href="https://ambientcg.com" target="_blank" rel="noopener">ambientCG</a>, CC0). 함께 놓인 제품은 비슷한 스타일의 추천이고, 그 공간에 실제로 쓰인 제품은 아닐 수 있어요.</p>`;
 }
 function takeRef(id) {
   const b = REFB().find(x => x.p === id), j = projById(id); if (!b) return;
@@ -180,7 +180,7 @@ function inspector(b) {
     const title = p ? `<span class="eyebrow">${esc(p.b)}</span><h3>${esc(p.ko || p.n)}</h3><p class="muted small">${esc([p.d, p.y].filter(Boolean).join(", "))}</p><a class="ext small" href="#/p/${p.id}">제품 정보 · 구매처 →</a>`
       : it.k === "c" ? `<span class="eyebrow">컬러</span><h3>${esc(it.r)}</h3><label class="mb-pick"><span>색 바꾸기</span><input type="color" value="${esc(it.r)}" data-mbrecolor></label>`
       : it.k === "t" ? `<span class="eyebrow">메모</span><p class="muted small">보드 위 글자를 눌러 바로 고칠 수 있어요.</p>`
-      : it.k === "m" ? `<span class="eyebrow">재질</span><p style="margin:2px 0 4px"><b>${esc(it.n || TEX[it.r]?.n || "")}</b></p><p class="muted small">비슷한 재질 샘플${TEX[it.r]?.src ? ` · <a href="${esc(TEX[it.r].src)}" target="_blank" rel="noopener">Poly Haven</a>` : ""}</p>`
+      : it.k === "m" ? `<span class="eyebrow">재질</span><p style="margin:2px 0 4px"><b>${esc(it.n || TEX[it.r]?.n || "")}</b></p><p class="muted small">비슷한 재질 샘플${TEX[it.r]?.src ? ` · <a href="${esc(TEX[it.r].src)}" target="_blank" rel="noopener">표면 스캔 출처</a>` : ""}</p>`
       : `<span class="eyebrow">사진</span><p class="muted small">${esc(fileOf(it.r) || "이미지")}</p>`;
     return `<div class="mb-insp"><div class="mb-insp-h">${title}</div>
       <div class="mb-ctl"><span class="small muted">순서</span><div><button data-mbz="top" title="맨 앞">맨 앞</button><button data-mbz="up">앞으로</button><button data-mbz="down">뒤로</button><button data-mbz="bottom">맨 뒤</button></div></div>
