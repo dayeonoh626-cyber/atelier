@@ -7,7 +7,8 @@
 S.mood = S.mood || { boards: [], cur: null };
 const MB = { tab: "p", q: "", cat: "all", sel: null, undo: [], redo: [], saved: 0 };
 const uid = () => Math.random().toString(36).slice(2, 9);
-const ARS = { "4:3": [4, 3], "1:1": [1, 1], "3:4": [3, 4] };
+const ARS = { "4:3": [4, 3], "1:1": [1, 1], "4:5": [4, 5], "3:4": [3, 4] };
+const GROUNDS = [["white", "흰 회벽"], ["grey", "콘크리트"], ["warm", "따뜻한 미장"], ["sand", "리넨"], ["dark", "짙은 미장"]], groundSrc = g => `data/cut/ground-${g}.jpg`;
 const BGS = [["#F7F5F0", "종이"], ["#FFFFFF", "흰색"], ["#E9E4DA", "웜그레이"], ["#D8D2C6", "리넨"], ["#26231F", "차콜"]];
 const boardById = id => S.mood.boards.find(x => x.id === id);
 const curBoard = () => {
@@ -21,13 +22,14 @@ function newBoard(n, items = []) {
 }
 // item kind "m" = material swatch (id in js/data-textures.js; n = the name printed under it)
 const FINISH_CATS = () => PCATS_.filter(c => c.g === "마감재").map(c => c.id);
-const TEX = Object.fromEntries((window.TEXTURES || []).map(t => [t.id, t])), texSrc = id => TEX[id] ? `data/tx/${id}.jpg` : "";
-const imgOf = it => it.k === "m" ? texSrc(it.r) : it.k === "p" ? prodImg(prodById[it.r] || {}) : it.r;
+const TEX = Object.fromEntries((window.TEXTURES || []).map(t => [t.id, t])), texSrc = id => TEX[id] ? `data/tx/${id}.jpg` : cutSrc(id);
+const cutSrc = id => window.CUTS?.[id] ? `data/cut/${id}.webp` : "", matName = it => it.n || TEX[it.r]?.n || window.PROPS?.[it.r] || "재질";
+const imgOf = it => it.k === "m" ? cutSrc(it.r) || texSrc(it.r) : it.k === "p" ? prodImg(prodById[it.r] || {}) : it.r;
 const shown = u => !u ? "" : cpath(u) ? src(u, 640) : u;
 const dark = hex => { const h = hex.replace("#", ""); const [r, g, b] = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); return (r * 299 + g * 587 + b * 114) / 1000 < 110; };
 
 // ── history + saving. Every change is kept in localStorage at once; the status shows when.
-const snap = b => JSON.stringify({ items: b.items, bg: b.bg, ar: b.ar });
+const snap = b => JSON.stringify({ items: b.items, bg: b.bg, ar: b.ar, bgi: b.bgi || "" });
 function change(b, fn) {
   MB.undo.push(snap(b)); if (MB.undo.length > 60) MB.undo.shift(); MB.redo = [];
   fn(); b.t = Date.now(); save(); MB.saved = Date.now(); mbStatus();
@@ -41,7 +43,8 @@ function mbStatus() { const el = $("#mbSaved"); if (el) { el.innerHTML = `${ico(
 // default size per kind; new items cascade so they never land exactly on top of each other
 function addItem(k, r, at) {
   const b = curBoard(), n = b.items.length, [aw, ah] = ARS[b.ar || "4:3"];
-  const base = { p: [22, 22 * aw / ah], i: [32, 24 * aw / ah], c: [10, 10 * aw / ah], m: [20, 22 * aw / ah], t: [28, 9] }[k];
+  const base = { p: [22, 22 * aw / ah], i: [32, 24 * aw / ah], c: [10, 10 * aw / ah], m: [30, 30 / (window.CUTS?.[r] || 1) * aw / ah], t: [28, 9] }[k];
+  if (k === "m" && base[1] > 46) { base[0] *= 46 / base[1]; base[1] = 46; }
   const it = { id: uid(), k, r, w: base[0], h: Math.min(60, base[1]), z: Math.max(0, ...b.items.map(i => i.z)) + 1 };
   it.x = at ? Math.max(0, Math.min(100 - it.w, at[0] - it.w / 2)) : 5 + (n * 8) % 58;
   it.y = at ? Math.max(0, Math.min(100 - it.h, at[1] - it.h / 2)) : 6 + (n * 11) % 50;
@@ -61,14 +64,14 @@ const itemRatio = (it, b) => { const [aw, ah] = ARS[b?.ar || "4:3"]; return it.w
 // ── a board, rendered. `live` adds ids/handles for the editor; previews are plain.
 const itemHTML = (it, live, b) => {
   const p = it.k === "p" && prodById[it.r];
-  const body = it.k === "c" ? `<span class="sw" style="background:${esc(it.r)}"></span><small>${esc(it.r)}</small>`
+  const body = it.k === "c" ? it.f ? `<span class="mb-chip"><i style="background:${esc(it.r)}"></i><img src="data/cut/chip.webp" alt="" draggable="false"></span>` : `<span class="sw${it.o ? " disc" : ""}" style="background:${esc(it.r)}"></span>${it.o ? "" : `<small>${esc(it.r)}</small>`}`
     : it.k === "t" ? `<span class="mb-note"${live ? ` contenteditable="true" spellcheck="false" data-mbtext` : ""}>${esc(it.r)}</span>`
-    : it.k === "m" ? `<span class="mb-tx"><img src="${esc(imgOf(it))}" alt="${esc(it.n || TEX[it.r]?.n || "재질")}" draggable="false" loading="lazy"></span><small>${esc(it.n || TEX[it.r]?.n || "")}</small>`
+    : it.k === "m" ? `<img class="cut" src="${esc(imgOf(it))}" alt="${esc(matName(it))}" draggable="false" loading="lazy"${it.a ? ` style="transform:rotate(${+it.a}deg)"` : ""}>`
     : it.crop ? `<span class="mb-crop"><img src="${esc(shown(it.r))}" style="${cropCSS(it.crop, itemRatio(it, b))}" alt="재료 조각" draggable="false" loading="lazy" referrerpolicy="no-referrer" onerror="imgRetry(this)"></span>`
     : `<img src="${esc(shown(imgOf(it)))}" alt="${esc(p ? p.n : "")}" draggable="false" loading="lazy" referrerpolicy="no-referrer" onerror="imgRetry(this)">${p && live ? `<small>${esc(p.b)} · ${esc(p.n)}</small>` : ""}`;
-  return `<div class="mb-it k-${it.k}${live && MB.sel === it.id ? " sel" : ""}" ${live ? `data-it="${it.id}" tabindex="0"` : ""} style="left:${it.x}%;top:${it.y}%;width:${it.w}%;height:${it.h}%;z-index:${it.z}">${body}${live ? `<span class="mb-rs" data-rs aria-hidden="true"></span>` : ""}</div>`;
+  return `<div class="mb-it k-${it.k}${it.f ? " chip" : it.o ? " round" : ""}${live && MB.sel === it.id ? " sel" : ""}" ${live ? `data-it="${it.id}" tabindex="0"` : ""} style="left:${it.x}%;top:${it.y}%;width:${it.w}%;height:${it.h}%;z-index:${it.z}">${body}${live ? `<span class="mb-rs" data-rs aria-hidden="true"></span>` : ""}</div>`;
 };
-const boardHTML = (b, live) => `<div class="mb-board${dark(b.bg || "#F7F5F0") ? " on-dark" : ""}"${live ? ` id="mbBoard"` : ""} style="--arw:${ARS[b.ar || "4:3"][0]};--arh:${ARS[b.ar || "4:3"][1]};aspect-ratio:${(b.ar || "4:3").replace(":", " / ")};background:${esc(b.bg || "#F7F5F0")}">${b.items.length ? b.items.map(it => itemHTML(it, live, b)).join("") : live ? `<div class="mb-empty">${ico("board", 30)}<p><b>왼쪽 재료함에서 눌러 담거나 끌어다 놓으세요</b>옮기기: 끌기 · 크기: 모서리 · 지우기: Delete · 되돌리기: Ctrl+Z</p></div>` : ""}</div>`;
+const boardHTML = (b, live) => `<div class="mb-board${(b.bgi ? b.bgi === "dark" : dark(b.bg || "#F7F5F0")) ? " on-dark" : ""}"${live ? ` id="mbBoard"` : ""} style="--arw:${ARS[b.ar || "4:3"][0]};--arh:${ARS[b.ar || "4:3"][1]};aspect-ratio:${(b.ar || "4:3").replace(":", " / ")};background:${esc(b.bg || "#F7F5F0")}${b.bgi ? ` url(${groundSrc(b.bgi)}) center / cover` : ""}">${b.items.length ? b.items.map(it => itemHTML(it, live, b)).join("") : live ? `<div class="mb-empty">${ico("board", 30)}<p><b>왼쪽 재료함에서 눌러 담거나 끌어다 놓으세요</b>옮기기: 끌기 · 크기: 모서리 · 지우기: Delete · 되돌리기: Ctrl+Z</p></div>` : ""}</div>`;
 
 // ── 내 무드보드 (gallery)
 const STARTERS = () => STYLES.filter(s => s.pal && PRODUCTS_.filter(p => (p.s || []).includes(s.id) && p.img).length >= 3).slice(0, 12);
@@ -93,35 +96,59 @@ const adu = u => u.replace("@", "https://images.adsttc.com/media/images/");
 const REFB = () => (window.BOARDS || []).filter(b => projById(b.p)).sort((a, b) => WK_NEW.has(b.p) - WK_NEW.has(a.p));
 const refPool = s => PRODUCTS_.filter(p => p.img && p.s?.includes(s) && !FINISH_CATS().includes(p.c));
 const refProducts = j => shuffle(refPool((j.st || []).find(s => refPool(s).length > 1) || "contemporary"), [...j.id].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % 997).slice(0, 2);
-// the materials of a space → swatches of the closest texture (MAT_TEX in js/data-textures.js)
-const refMats = b => b.m.filter(x => TEX[(window.MAT_TEX || {})[x]]).slice(0, 4);
+// ── collage: samples of the space's materials laid over each other on a plaster or linen ground, with a photo of the space, a dried
+// branch, frayed cloth chips in its colours. Pieces keep their own proportions: a slot is a centre, a width, a turn (deg) and an order.
+const refMats = b => [...new Map(b.m.filter(x => TEX[(window.MAT_TEX || {})[x]]).map(x => [MAT_TEX[x], x])).values()].slice(0, 4);
+const lum = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); return (r * 299 + g * 587 + b * 114) / 1000; };
+const sat = h => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); return (Math.max(...c) - Math.min(...c)) / Math.max(1, Math.max(...c)); };
+const SOFT = /^(fabric|linen|carpet|leather|tatami|rattan)/, FLAT = /^(plaster|concrete|paint|floor|wood|oak|walnut|ash|ply|timber|parquet|slats)/;
+// photo [x, y, w, h]; mats [cx, cy, w, turn] back to front; leaf / prop [cx, cy, w, turn]; chips [x, y, w, columns]; disc [cx, cy, w]
+const COLLAGE = [
+  { photo: [40, 5, 36, 44], mats: [[29, 40, 47, 0], [69, 66, 46, 0], [38, 63, 34, 0], [62, 47, 27, 0]], leaf: [80, 33, 38, 14], prop: [15, 83, 10, 0], chips: [84, 58, 11, 1], disc: [71, 27, 38] },
+  { photo: [8, 22, 34, 50], mats: [[63, 30, 50, 0], [66, 68, 46, 0], [42, 74, 32, 0], [49, 44, 25, 0]], leaf: [29, 32, 40, -20], prop: [83, 17, 11, 0], chips: [87, 47, 9, 1], disc: [80, 76, 34] },
+  { photo: [50, 40, 42, 34], mats: [[34, 31, 48, 0], [31, 72, 42, 0], [68, 27, 34, 0], [47, 53, 27, 0]], leaf: [73, 61, 40, 24], prop: [89, 12, 9, 0], chips: [58, 85, 7.4, 5], disc: [27, 79, 32] },
+  { photo: [22, 8, 31, 41], mats: [[68, 36, 48, 0], [32, 65, 48, 0], [71, 70, 36, 0], [52, 52, 27, 0]], leaf: [21, 40, 38, -10], prop: [88, 87, 11, 0], chips: [4.5, 47, 9, 1], disc: [82, 22, 30] },
+];
 function refItems(b) {
-  const j = projById(b.p), ps = refProducts(j), ms = refMats(b), put = (o, x, y, w, h, z) => ({ id: uid(), ...o, x, y, w, h, z });
-  const mw = (94 - 1.6 * (ms.length - 1)) / ms.length;
-  return [
-    put({ k: "i", r: adu(b.det[0]) }, 3, 4, 28, 45, 1), put({ k: "i", r: adu(b.det[1]) }, 32.6, 4, 23, 28, 2),
-    ...b.chips.map(([u, x, y, s, ar], n) => put({ k: "i", r: adu(u), crop: [x, y, s, ar] }, 32.6 + n * 7.9, 34, 7.2, 15, 3 + n)),
-    ...ps.map((p, n) => put({ k: "p", r: p.id }, ...[[57.4, 4, 18, 45], [77, 4, 20, 45]][n], 7 + n)),
-    ...ms.map((n, i) => put({ k: "m", r: MAT_TEX[n], n }, 3 + i * (mw + 1.6), 51.5, mw, 33, 10 + i)),
-    ...b.pal.map((c, n) => put({ k: "c", r: c }, 3 + n * 19.12, 87, 17.5, 6, 20 + n)),
-  ];
+  const j = projById(b.p), seed = [...b.p].reduce((a, c) => a * 33 + c.charCodeAt(0) >>> 0, 11), L = COLLAGE[seed % COLLAGE.length], R = window.CUTS || {};
+  const put = (o, x, y, w, h, z) => ({ id: uid(), ...o, x: +x.toFixed(2), y: +y.toFixed(2), w: +w.toFixed(2), h: +h.toFixed(2), z });
+  const [aw, ah] = ARS["4:5"], fit = (o, [cx, cy, w, a = 0], z) => { const h = w / (R[o.r] || 1) * aw / ah, k = Math.min(1, (w * 1.22) / h); return put({ ...o, ...(a ? { a } : {}) }, cx - w * k / 2, cy - h * k / 2, w * k, h * k, z); };
+  // cloth and carpet lie at the back, hard samples on top, the most colourful one last
+  const ms = refMats(b).sort((p, q) => SOFT.test(MAT_TEX[q]) - SOFT.test(MAT_TEX[p]) || FLAT.test(MAT_TEX[q]) - FLAT.test(MAT_TEX[p]));
+  const warm = b.pal.reduce((t, c) => t + parseInt(c.slice(1, 3), 16) - parseInt(c.slice(5, 7), 16), 0) / b.pal.length, dk = b.pal.reduce((t, c) => t + lum(c), 0) / b.pal.length;
+  const green = b.m.some(x => /식물|식재|초록|녹색|세이지|연두|올리브/.test(x)), leaf = green ? ["euc-sage", "olive"][seed % 2] : warm > 34 ? ["euc-rust", "olive-dry", "thistle-dry"][seed % 3] : ["thistle-blue", "olive", "euc-sage"][seed % 3];
+  const metal = b.m.some(x => /황동|금빛/.test(x)) ? "ball-brass" : b.m.some(x => /조명|펜던트|유리/.test(x)) ? "ball-opal" : warm > 48 ? "ball-brass" : "ball-steel";
+  const main = [...b.pal].sort((p, q) => sat(q) * (lum(q) > 40) - sat(p) * (lum(p) > 40))[0], chips = b.pal.slice(0, 5), [px, py, pw, n] = L.chips, ph = pw * aw / ah;
+  return { bgi: dk < 84 ? "dark" : warm > 60 ? "sand" : warm > 26 ? "warm" : seed % 2 ? "grey" : "white", items: [
+    put({ k: "c", r: main, o: 1 }, L.disc[0] - L.disc[2] / 2, L.disc[1] - L.disc[2] * aw / ah / 2, L.disc[2], L.disc[2] * aw / ah, 1),
+    ...(ms[0] ? [fit({ k: "m", r: MAT_TEX[ms[0]], n: ms[0] }, L.mats[0], 2)] : []),
+    put({ k: "i", r: adu(b.det[0]) }, ...L.photo, 3),
+    ...ms.slice(1).map((n, i) => fit({ k: "m", r: MAT_TEX[n], n }, L.mats[i + 1], 4 + i)),
+    ...chips.map((c, i) => put({ k: "c", r: c, f: 1 }, px + (n > 1 ? i * pw * .9 : i % 2 * .5), py + (n > 1 ? i % 2 * .6 : i * ph * .9), pw, ph, 8 + i)),
+    fit({ k: "m", r: metal }, L.prop, 14), fit({ k: "m", r: leaf }, L.leaf, 15),
+  ] };
 }
+const refBoard = b => ({ n: projById(b.p).n, ar: "4:5", bg: "#E4DFD6", ...refItems(b) });
 const REF_G = ["웜 우드", "컬러", "콘크리트·메탈", "자연", "클래식"];
 function moodRefs(g = "all") {
   const all = REFB(), xs = all.filter(b => g === "all" || b.g === g);
   return moodHead("ref", "실제로 완성된 공간의 재질과 컬러를 보드로 정리하고, 그 공간의 사진을 바로 옆에 두었어요. 마음에 드는 보드는 내 무드보드로 가져와 고칠 수 있어요.") + weeklyBar() +
     chips([["all", "전체", all.length], ...REF_G.map(x => [x, x, all.filter(b => b.g === x).length])], g, v => v === "all" ? "#/mood" : `#/mood/ref/${enc(v)}`, "rail") +
-    `<div class="mbr-list">${xs.map(b => { const j = projById(b.p), cr = j.img[0]?.[3] || "", bd = { n: j.n, items: refItems(b), bg: "#F7F5F0" };
+    `<div class="mbr-list">${xs.map(b => { const j = projById(b.p), cr = j.img[0]?.[3] || "", ps = refProducts(j);
       return `<article class="mbr" id="b-${b.p}"><header><div><h2><a href="#/project/${j.id}">${esc(j.n)}</a></h2><span class="muted small">${esc([j.type, j.d, j.y].filter(Boolean).join(" · "))}</span></div>
         <div class="row"><button class="btn sm" data-mbtake="${b.p}">${ico("board", 14)} 내 무드보드로 가져오기</button><a class="btn line sm" href="#/project/${j.id}">공간 자세히</a></div></header>
-        <div class="mbr-pair"><figure><div class="mb-prev">${boardHTML(bd)}</div><figcaption>무드보드</figcaption><p class="mbr-t">${esc(j.t || "")}</p><div class="mbr-m">${b.m.map(x => `<span>${esc(x)}</span>`).join("")}</div></figure>
+        <div class="mbr-pair"><figure><div class="mb-prev bare">${boardHTML(refBoard(b))}</div></figure>
         <figure><div class="mbr-real" data-lbset>${b.real.map((u, n) => `<button class="fr" data-full="${esc(adu(u))}" data-desc="${esc(j.n)}" data-cap="${esc(j.type)}" data-credit="${esc(cr)}" data-srcurl="${esc(j.src)}" aria-label="${esc(j.n)} 완성 사진 ${n + 1} 크게 보기"><img class="ld" src="${esc(n ? adu(u).replace("/large_jpg/", "/medium_jpg/") : adu(u))}" alt="${esc(j.n)} 완성 사진 ${n + 1}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="imgOk(this)" onerror="imgRetry(this)"></button>`).join("")}</div>
-          <figcaption>완성된 공간 · <a href="${esc(j.src)}" target="_blank" rel="noopener">${esc(cr)}</a></figcaption></figure></div></article>`; }).join("")}</div>
-    <p class="muted small mbr-note">보드는 완성된 공간의 공식 사진에서 컬러와 재료를 읽어 Atelier가 구성한 것으로, 설계자가 만든 원본 무드보드는 아니에요. 재질 샘플은 그 공간의 재료와 가장 비슷한 질감을 고른 것이고, 실제로 시공된 제품은 아니에요 (3D 렌더링, 표면 스캔: <a href="https://polyhaven.com/textures" target="_blank" rel="noopener">Poly Haven</a> · <a href="https://ambientcg.com" target="_blank" rel="noopener">ambientCG</a>, CC0). 함께 놓인 제품은 비슷한 스타일의 추천이고, 그 공간에 실제로 쓰인 제품은 아닐 수 있어요.</p>`;
+          <figcaption>완성된 공간 · <a href="${esc(j.src)}" target="_blank" rel="noopener">${esc(cr)}</a></figcaption>
+          <p class="mbr-t">${esc(j.t || "")}</p>
+          <div class="mbr-m">${b.m.map(x => { const t = texSrc((window.MAT_TEX || {})[x]); return `<span>${t ? `<img src="${esc(t)}" alt="" loading="lazy">` : ""}${esc(x)}</span>`; }).join("")}</div>
+          <div class="mbr-pal" aria-label="컬러">${b.pal.map(c => `<button data-copy="${esc(c)}" title="${esc(c)} 복사" style="background:${esc(c)}"></button>`).join("")}</div>
+          <div class="mbr-p"><span class="muted small">비슷한 스타일의 제품</span>${ps.map(p => `<a href="#/p/${p.id}">${esc(p.b)} · ${esc(p.ko || p.n)}</a>`).join("")}</div></figure></div></article>`; }).join("")}</div>
+    <p class="muted small mbr-note">보드는 완성된 공간의 공식 사진에서 컬러와 재료를 읽어 Atelier가 구성한 것으로, 설계자가 만든 원본 무드보드는 아니에요. 재질 샘플은 그 공간의 재료와 가장 비슷한 질감을 고른 것이고, 마른 가지와 소품은 분위기를 위해 더한 것이며, 실제로 시공된 제품은 아니에요 (3D 렌더링, 표면 스캔: <a href="https://polyhaven.com/textures" target="_blank" rel="noopener">Poly Haven</a> · <a href="https://ambientcg.com" target="_blank" rel="noopener">ambientCG</a>, CC0). 함께 적은 제품은 비슷한 스타일의 추천이고, 그 공간에 실제로 쓰인 제품은 아닐 수 있어요.</p>`;
 }
 function takeRef(id) {
   const b = REFB().find(x => x.p === id), j = projById(id); if (!b) return;
-  const nb = newBoard(j.n + " 참고 보드", refItems(b)); location.hash = "#/mood/" + nb.id; toast("내 무드보드에 복사했어요. 자유롭게 고쳐 보세요");
+  const nb = newBoard(j.n + " 참고 보드"); Object.assign(nb, refBoard(b), { n: j.n + " 참고 보드" }); save(); location.hash = "#/mood/" + nb.id; toast("내 무드보드에 복사했어요. 자유롭게 고쳐 보세요");
 }
 
 function moodGallery() {
@@ -151,8 +178,8 @@ function library() {
       <div class="mb-cats">${[["all", "전체"], ...cats.map(c => [c.id, c.n])].map(([v, n]) => `<button class="${MB.cat === v ? "on" : ""}" data-mbcat="${v}">${esc(n)}</button>`).join("")}</div>
       <div class="mb-src">${xs.map(p => `<button draggable="true" data-mbp="${p.id}" title="${esc(p.b + " · " + p.n)}">${fr(prodImg(p), p.n, { cls: "contain", empty: typo(p.n, p.b) })}<small>${esc(p.ko || p.n)}</small></button>`).join("") || `<p class="muted small">맞는 제품이 없어요.</p>`}</div>`;
   } else if (MB.tab === "m") {
-    const gs = [...new Set((window.TEXTURES || []).map(t => t.g))];
-    body = `<p class="muted small" style="margin:0 0 10px">나무 · 돌 · 패브릭 같은 재질 샘플이에요. 눌러서 보드에 담아 보세요.</p>${gs.map(g => `<h4 class="mb-tg">${esc(g)}</h4><div class="mb-src">${TEXTURES.filter(t => t.g === g).map(t => `<button draggable="true" data-mbm="${t.id}" title="${esc(t.n)}"><span class="fr ok"><img src="${texSrc(t.id)}" alt="" loading="lazy"></span><small>${esc(t.n)}</small></button>`).join("")}</div>`).join("")}`;
+    const all = [...(window.TEXTURES || []), ...Object.entries(window.PROPS || {}).map(([id, n]) => ({ id, n, g: "식물 · 소품" }))], gs = [...new Set(all.map(t => t.g))];
+    body = `<p class="muted small" style="margin:0 0 10px">나무 · 돌 · 천 샘플과 마른 가지, 소품이에요. 눌러서 담고 겹쳐 놓으면 콜라주가 돼요.</p>${gs.map(g => `<h4 class="mb-tg">${esc(g)}</h4><div class="mb-src">${all.filter(t => t.g === g).map(t => `<button draggable="true" data-mbm="${t.id}" title="${esc(t.n)}"><span class="fr ok${cutSrc(t.id) ? " cutout" : ""}"><img src="${cutSrc(t.id) || texSrc(t.id)}" alt="" loading="lazy"></span><small>${esc(t.n)}</small></button>`).join("")}</div>`).join("")}`;
   } else if (MB.tab === "c") {
     const pals = [...(window.PALETTES || []).map(p => [p.n, p.c]), ...STYLES.filter(s => s.pal).map(s => [s.n, s.pal])];
     body = `<label class="mb-pick"><span>직접 고르기</span><input type="color" value="#C8B79E" data-mbcolor></label>
@@ -180,11 +207,13 @@ function inspector(b) {
     const title = p ? `<span class="eyebrow">${esc(p.b)}</span><h3>${esc(p.ko || p.n)}</h3><p class="muted small">${esc([p.d, p.y].filter(Boolean).join(", "))}</p><a class="ext small" href="#/p/${p.id}">제품 정보 · 구매처 →</a>`
       : it.k === "c" ? `<span class="eyebrow">컬러</span><h3>${esc(it.r)}</h3><label class="mb-pick"><span>색 바꾸기</span><input type="color" value="${esc(it.r)}" data-mbrecolor></label>`
       : it.k === "t" ? `<span class="eyebrow">메모</span><p class="muted small">보드 위 글자를 눌러 바로 고칠 수 있어요.</p>`
-      : it.k === "m" ? `<span class="eyebrow">재질</span><p style="margin:2px 0 4px"><b>${esc(it.n || TEX[it.r]?.n || "")}</b></p><p class="muted small">비슷한 재질 샘플${TEX[it.r]?.src ? ` · <a href="${esc(TEX[it.r].src)}" target="_blank" rel="noopener">표면 스캔 출처</a>` : ""}</p>`
+      : it.k === "m" ? `<span class="eyebrow">재질</span><p style="margin:2px 0 4px"><b>${esc(matName(it))}</b></p><p class="muted small">${TEX[it.r] ? "비슷한 재질 샘플" : "콜라주 소품"}${TEX[it.r]?.src ? ` · <a href="${esc(TEX[it.r].src)}" target="_blank" rel="noopener">표면 스캔 출처</a>` : ""}</p>`
       : `<span class="eyebrow">사진</span><p class="muted small">${esc(fileOf(it.r) || "이미지")}</p>`;
     return `<div class="mb-insp"><div class="mb-insp-h">${title}</div>
       <div class="mb-ctl"><span class="small muted">순서</span><div><button data-mbz="top" title="맨 앞">맨 앞</button><button data-mbz="up">앞으로</button><button data-mbz="down">뒤로</button><button data-mbz="bottom">맨 뒤</button></div></div>
       <div class="mb-ctl"><span class="small muted">크기</span><div><button data-mbsize="0.85">작게</button><button data-mbsize="1.18">크게</button></div></div>
+      ${it.k === "m" ? `<div class="mb-ctl"><span class="small muted">돌리기</span><div><button data-mbturn="-15">왼쪽으로</button><button data-mbturn="15">오른쪽으로</button></div></div>` : ""}
+      ${it.k === "c" ? `<div class="mb-ctl"><span class="small muted">모양</span><div>${[["", "색 칸"], ["f", "천 조각"], ["o", "원"]].map(([v, n]) => `<button class="${(it.f ? "f" : it.o ? "o" : "") === v ? "on" : ""}" data-mbform="${v}">${n}</button>`).join("")}</div></div>` : ""}
       <div class="row"><button class="btn line sm" data-mbdupit>복제</button><button class="btn line sm danger" data-mbdel>삭제</button></div>
       <button class="mb-desel small" data-mbdesel>선택 해제 · 보드 정보 보기</button></div>`;
   }
@@ -192,7 +221,7 @@ function inspector(b) {
   const cs = [...new Set(b.items.filter(i => i.k === "c").map(i => i.r))];
   return `<div class="mb-insp"><span class="eyebrow">보드 정보</span>
     <div class="mb-ctl"><span class="small muted">비율</span><div>${Object.keys(ARS).map(a => `<button class="${(b.ar || "4:3") === a ? "on" : ""}" data-mbar="${a}">${a}</button>`).join("")}</div></div>
-    <div class="mb-ctl"><span class="small muted">배경</span><div class="bgs">${BGS.map(([c, n]) => `<button class="${(b.bg || "#F7F5F0") === c ? "on" : ""}" data-mbbg="${c}" style="background:${c}" title="${n}" aria-label="배경 ${n}"></button>`).join("")}</div></div>
+    <div class="mb-ctl"><span class="small muted">배경</span><div class="bgs">${BGS.map(([c, n]) => `<button class="${!b.bgi && (b.bg || "#F7F5F0") === c ? "on" : ""}" data-mbbg="${c}" style="background:${c}" title="${n}" aria-label="배경 ${n}"></button>`).join("")}</div><div class="bgs">${GROUNDS.map(([g, n]) => `<button class="${b.bgi === g ? "on" : ""}" data-mbground="${g}" style="background:url(${groundSrc(g)}) center / 160%" title="${n}" aria-label="배경 ${n}"></button>`).join("")}</div></div>
     <h4>제품 <span class="muted">${ps.length}</span></h4>
     ${ps.length ? `<ul class="mb-plist">${ps.map(p => `<li><a href="#/p/${p.id}">${fr(prodImg(p), p.n, { cls: "contain", empty: typo(p.n, p.b) })}<span><b>${esc(p.ko || p.n)}</b><small>${esc(p.b)}${p.pr ? " · " + "€".repeat(p.pr) : ""}</small><small>${flags(brandAvail(p.b))}</small></span></a></li>`).join("")}</ul>
       <button class="btn line sm" data-mbcopylist>제품 목록 복사</button>` : `<p class="muted small">보드에 담은 제품이 브랜드·가격대·구매 가능 국가와 함께 여기 정리돼요.</p>`}
@@ -269,6 +298,10 @@ AFTER.mood = (id, g, at) => {
     const tab = t.closest("[data-mbtab]"); if (tab) { MB.tab = tab.dataset.mbtab; MB.cat = "all"; MB.q = ""; mbRender("lib"); return; }
     const cat = t.closest("[data-mbcat]"); if (cat) { MB.cat = cat.dataset.mbcat; mbRender("lib"); return; }
     const p = t.closest("[data-mbp]"); if (p) { addItem("p", p.dataset.mbp); mbRender(); return; }
+    const tn = t.closest("[data-mbturn]"), fm = t.closest("[data-mbform]"), gd = t.closest("[data-mbground]"), cur = b.items.find(i => i.id === MB.sel);
+    if (tn && cur) { change(b, () => { cur.a = ((cur.a || 0) + +tn.dataset.mbturn) % 360; }); mbRender(); return; }
+    if (fm && cur) { change(b, () => { delete cur.f; delete cur.o; if (fm.dataset.mbform) cur[fm.dataset.mbform] = 1; }); mbRender(); return; }
+    if (gd) { change(b, () => { b.bgi = gd.dataset.mbground; }); mbRender(); return; }
     const mt = t.closest("[data-mbm]"); if (mt) { addItem("m", mt.dataset.mbm); mbRender(); return; }
     const im = t.closest("[data-mbi]"); if (im) { e.preventDefault(); e.stopPropagation(); addItem("i", im.dataset.mbi); mbRender(); return; }
     const c = t.closest("[data-mbc]"); if (c) { addItem("c", c.dataset.mbc); mbRender(); return; }
@@ -280,7 +313,7 @@ AFTER.mood = (id, g, at) => {
     if (t.closest("[data-mbsave]")) { b.t = Date.now(); save(); MB.saved = Date.now(); mbStatus(); toast(`“${b.n}” 저장했어요`); return; }
     if (t.closest("[data-mbpng]")) { exportPNG(b); return; }
     const ar = t.closest("[data-mbar]"); if (ar) { change(b, () => b.ar = ar.dataset.mbar); mbRender(); return; }
-    const bg = t.closest("[data-mbbg]"); if (bg) { change(b, () => b.bg = bg.dataset.mbbg); mbRender(); return; }
+    const bg = t.closest("[data-mbbg]"); if (bg) { change(b, () => { b.bg = bg.dataset.mbbg; b.bgi = ""; }); mbRender(); return; }
     if (t.closest("[data-mbcopylist]")) { const ps = [...new Set(b.items.filter(i => i.k === "p").map(i => i.r))].map(id => prodById[id]).filter(Boolean);
       navigator.clipboard?.writeText(ps.map(p => `${p.b} — ${p.n}${p.d ? " (" + p.d + ")" : ""}`).join("\n")); toast("제품 목록을 복사했어요"); return; }
     const it = b.items.find(i => i.id === MB.sel);
@@ -362,15 +395,21 @@ const loadImg = u => new Promise(res => {
 });
 async function boardCanvas(b) {
   const [aw, ah] = ARS[b.ar || "4:3"], W = 1600, H = Math.round(1600 * ah / aw), cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-  const g = cv.getContext("2d"), bg = b.bg || "#F7F5F0", ink = dark(bg) ? "#F2EEE6" : "#17140F"; g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const g = cv.getContext("2d"), bg = b.bg || "#F7F5F0", onDark = b.bgi ? b.bgi === "dark" : dark(bg), ink = onDark ? "#F2EEE6" : "#17140F"; g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const cu = W / 100, drop = (x, y, r, a) => { g.shadowColor = `rgba(24,18,10,${a})`; g.shadowOffsetX = x * cu; g.shadowOffsetY = y * cu; g.shadowBlur = r * 2 * cu; }, still = () => { g.shadowColor = "transparent"; g.shadowBlur = g.shadowOffsetX = g.shadowOffsetY = 0; };
+  const gr = b.bgi && await loadImg(groundSrc(b.bgi)); if (gr) { const s = Math.max(W / gr.width, H / gr.height); g.drawImage(gr, (W - gr.width * s) / 2, (H - gr.height * s) / 2, gr.width * s, gr.height * s); }
+  const chip = b.items.some(i => i.f) && await loadImg("data/cut/chip.webp");
   for (const it of [...b.items].sort((x, y) => x.z - y.z)) {
     const x = it.x / 100 * W, y = it.y / 100 * H, w = it.w / 100 * W, h = it.h / 100 * H;
+    if (it.k === "c" && it.f && chip) { // tinted cloth: colour × weave, cut out by the chip's own outline
+      const c = document.createElement("canvas"); c.width = Math.ceil(w); c.height = Math.ceil(h); const q = c.getContext("2d"), p = v => q.drawImage(chip, 0, 0, c.width, c.height);
+      q.fillStyle = it.r; q.fillRect(0, 0, c.width, c.height); q.globalCompositeOperation = "multiply"; p(); q.globalCompositeOperation = "destination-in"; p(); drop(.3, .4, .35, .4); g.drawImage(c, x, y); still(); continue; }
+    if (it.k === "c" && it.o) { g.save(); g.globalAlpha = onDark ? .7 : .82; if (!onDark) g.globalCompositeOperation = "multiply"; g.fillStyle = it.r; g.beginPath(); g.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, 7); g.fill(); g.restore(); continue; }
     if (it.k === "c") { g.fillStyle = it.r; g.fillRect(x, y, w, Math.min(h * .8, h - 25)); g.fillStyle = ink; g.font = "600 20px Pretendard, sans-serif"; g.fillText(it.r, x, y + h - 4); continue; }
     if (it.k === "t") { g.fillStyle = ink; g.font = "500 28px 'Noto Serif KR', serif"; g.fillText(it.r, x + 6, y + h / 2 + 10, w - 12); continue; }
     const u = it.k === "m" ? imgOf(it) : shown(imgOf(it)), im = u && await loadImg(u);
-    if (it.k === "m") { const ch = Math.min(30, h * .2), s = im && Math.max(w / im.width, (h - ch) / im.height); // the swatch, its name under it
-      if (im) { const sw = w / s, sh = (h - ch) / s; g.drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, x, y, w, h - ch); }
-      g.fillStyle = ink; g.font = "600 20px Pretendard, sans-serif"; g.fillText(it.n || TEX[it.r]?.n || "", x, y + h - 5, w); continue; }
+    if (it.k === "m") { if (!im) continue; const s = Math.min(w / im.width, h / im.height), iw = im.width * s, ih = im.height * s; // sample: long soft shadow, then a short one
+      for (const d of [[1, 1.25, 1.1, .36], [.25, .3, .25, .5]]) { g.save(); drop(...d); g.translate(x + w / 2, y + h / 2); g.rotate((it.a || 0) * Math.PI / 180); g.drawImage(im, -iw / 2, -ih / 2, iw, ih); g.restore(); } still(); continue; }
     if (im && it.crop) { const [cx, cy, cs, ar] = it.crop, k = w / h, sw = k >= 1 ? cs : cs * k, sh = sw * ar / k, at = (c, z) => Math.max(0, Math.min(1 - z, c / 100 - z / 2));
       g.drawImage(im, at(cx, sw) * im.width, at(cy, sh) * im.height, sw * im.width, sh * im.height, x, y, w, h); continue; }
     if (it.k === "p") { g.fillStyle = "#FFFFFF"; g.fillRect(x, y, w, h); }
@@ -378,7 +417,7 @@ async function boardCanvas(b) {
       g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.drawImage(im, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih); g.restore(); }
     else { g.fillStyle = "#17140F"; g.font = "600 22px Pretendard, sans-serif"; g.fillText((prodById[it.r] || {}).n || "이미지", x + 12, y + 34, w - 24); }
   }
-  g.fillStyle = dark(bg) ? "rgba(242,238,230,.6)" : "rgba(23,20,15,.55)"; g.font = "italic 24px 'Instrument Serif', serif"; g.fillText("Atelier · " + b.n, 28, H - 24);
+  g.fillStyle = onDark ? "rgba(242,238,230,.6)" : "rgba(23,20,15,.55)"; g.font = "italic 24px 'Instrument Serif', serif"; g.fillText("Atelier · " + b.n, 28, H - 24);
   return cv;
 }
 async function exportPNG(b) {

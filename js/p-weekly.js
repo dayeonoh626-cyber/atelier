@@ -1,7 +1,7 @@
 /* Atelier — 이번 주 업데이트: 트렌드 · 새 레퍼런스 · 새 참고 무드보드 · 새 자재와 사이트 (js/data-weekly.js) */
 "use strict";
 const wkDate = d => { const [y, m, n] = d.split("-"); return `${y}년 ${+m}월 ${+n}일`; };
-const wkBoard = id => { const b = REFB().find(x => x.p === id), j = projById(id); return b && j ? `<a class="wk-board" href="#/mood/ref/${enc(b.g)}/${id}"><div class="mb-prev">${boardHTML({ n: j.n, items: refItems(b), bg: "#F7F5F0" })}</div><b>${esc(j.n)}</b><small>${esc(b.g)}</small></a>` : ""; };
+const wkBoard = id => { const b = REFB().find(x => x.p === id), j = projById(id); return b && j ? `<a class="wk-board" href="#/mood/ref/${enc(b.g)}/${id}"><div class="mb-prev bare">${boardHTML(refBoard(b))}</div><b>${esc(j.n)}</b><small>${esc(b.g)}</small></a>` : ""; };
 P.weekly = d => {
   const all = window.WEEKLY || [], w = all.find(x => x.d === d) || all[0]; if (!w) return head("Weekly", "이번 주 업데이트", "") + empty("history", "첫 소식을 준비하고 있어요", "");
   const rows = (SITES || []).flatMap(g => g[2]).filter(s => w.sites.includes(s[0])).map(s => [s[0], s[1], s[2]])
