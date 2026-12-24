@@ -74,7 +74,7 @@ window.TEXTURES = [
 {"id":"steel","n":"스테인리스","g":"금속 · 유리","src":"https://ambientcg.com/a/Metal009"},
 {"id":"aluminium","n":"브러시드 알루미늄","g":"금속 · 유리","src":"https://ambientcg.com/a/Metal009"},
 {"id":"zinc","n":"아연빛 금속","g":"금속 · 유리","src":"https://ambientcg.com/a/Metal038"},
-{"id":"metal-dark","n":"검은 금속","g":"금속 · 유리","src":"https://ambientcg.com/a/Metal046B"},
+{"id":"metal-dark","n":"검은 금속","g":"금속 · 유리","src":"https://ambientcg.com/a/Metal009"},
 {"id":"brass","n":"황동","g":"금속 · 유리","src":"https://ambientcg.com/a/Metal048C"},
 {"id":"steel-blue","n":"파란 도장 철","g":"금속 · 유리","src":""},
 {"id":"glass-reed","n":"물결 유리","g":"금속 · 유리","src":""},

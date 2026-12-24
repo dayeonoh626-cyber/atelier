@@ -1,12 +1,12 @@
 # Material swatches for the moodboards → data/tx/<id>.jpg + js/data-textures.js
 #   python3.13 -m venv v && v/bin/pip install bpy pillow numpy        (Blender as a module, ~430 MB)
-#   v/bin/python tools/build-textures.py <cache-dir> [new | all | id id …]     new (default) = only swatches without an image
+#   v/bin/python tools/build-textures.py <cache-dir> [new | all | develop | id id …]     new (default) = only swatches without an image; develop = only redo the white balance
 # Every swatch is a Blender/Cycles render lit by a window and a real interior HDRI. Surfaces are CC0 scans from Poly Haven ("p:") and
 # ambientCG ("a:"); tiles, lacquer and glass have modelled thickness, bevels, joints and reflections. Nothing here is a flat drawing.
 # MAT_TEX says which swatch stands for each material name used on a board; null = not a surface material (plants, chairs, lamps).
 import json, os, subprocess, sys, zipfile, zlib
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); C = os.path.abspath(sys.argv[1]); os.makedirs(C, exist_ok=True)
 OUT = os.path.join(ROOT, "data/tx"); os.makedirs(OUT, exist_ok=True); N = 480; EXT = 1.6; M = 1100
 rgb = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], float)
@@ -74,7 +74,7 @@ metal-corr|골판 금속|금속 · 유리|p:corrugated_iron|.4|#B4B7B9|.05|metal
 steel|스테인리스|금속 · 유리|a:Metal009|.6|#C4C5C5|0|metal bend
 aluminium|브러시드 알루미늄|금속 · 유리|a:Metal009|.4|#E0E1E1|0|metal bend rough=1.5
 zinc|아연빛 금속|금속 · 유리|a:Metal038|.7|#A3A9AC|0|metal bend rough=1.4
-metal-dark|검은 금속|금속 · 유리|a:Metal046B|.6|#4A4846|0|metal bend
+metal-dark|검은 금속|금속 · 유리|a:Metal009|.5|#55534F|0|metal bend rough=1.6
 brass|황동|금속 · 유리|a:Metal048C|.6|#D2A860|0|metal bend
 paint-yellow|노란 도장|도장 · 상판|a:Plaster002|.35|#E4B92F|.004|
 paint-mustard|머스터드 도장|도장 · 상판|a:Plaster002|.35|#C1912F|.004|
@@ -249,7 +249,7 @@ def tint(a, h, vein):  # keep the scan's light and dark, take the colour from h
     L = a @ np.array([.299, .587, .114]); t = rgb(h)
     if vein: m = np.clip((L - np.percentile(L, 50)) / 150, 0, 1)[..., None]; return t * (.75 + .5 * (L / 255))[..., None] * (1 - m) + rgb("#C9D8CC") * m
     r = L / max(1, L.mean()); own = a / np.maximum(1, L)[..., None]; own = own / own.mean((0, 1))
-    return t * (1 + (r - 1) * .85)[..., None] * (1 + (own - 1) * .3)
+    return t * (1 + (r - 1) * (1.7 if t.mean() < 85 else .85))[..., None] * (1 + (own - 1) * .3)
 def part(f, share, mode="RGB"):  # the middle of the scan, wrapped where the plane reaches past it
     im = Image.open(f); im = Image.fromarray((np.asarray(im) / 257).astype("uint8")) if im.mode.startswith("I") else im
     a = np.asarray(im.convert(mode)); w = a.shape[0]; n = int(w * float(share) * EXT); i = (np.arange(n) + (w - n) // 2) % w
@@ -274,8 +274,8 @@ def maps(r):  # one swatch → colour, roughness, height, metal mask, normal sca
         return c, ro, z, float("metal" in opt), part(f["normal"], share) if "normal" in f else None, "cloth" if "fold" in opt or "carpet" in r[0] or "fabric" in r[0] else "solid"
     _, _, _, kind, h, h2 = r; g = np.random.default_rng(sd)
     if kind in ("reed", "frost"):
-        z = .02 * np.abs(np.sin(X * np.pi * 11)) ** .8 if kind == "reed" else .0006 * noise(sd, 90, 1)
-        return np.full((M, M, 3), 238.), np.full((M, M), .02 if kind == "reed" else .32), z, 0., None, "glass"
+        z = .012 * np.abs(np.sin(X * np.pi * 17)) ** .8 if kind == "reed" else .0006 * noise(sd, 90, 1)
+        return np.full((M, M, 3), 238.), np.full((M, M), .12 if kind == "reed" else .4), z, 0., None, "glass"
     n, jw, bev = dict(tile=(3.6, .012, .012), check=(3.6, .009, .01), mosaic=(13, .006, .005), panel=(1.25, .006, .012), block=(2.4, .03, .03))[kind]
     ox, oy = (.33, .21) if kind == "panel" else (.13, .17); u, v = (X + ox) * n, (Y + oy) * n; iu, iv = u.astype(int), v.astype(int); u, v = (u % 1) / n, (v % 1) / n; s = 1 / n
     # distance to the tile's edge, a hand-cut wobble included → rounded profile, tilt and a slightly uneven glaze
@@ -287,7 +287,7 @@ def maps(r):  # one swatch → colour, roughness, height, metal mask, normal sca
     if kind == "tile": z = z + .0011 * noise(sd, 9, 2)
     if kind == "check": z = z + .0005 * noise(sd, 9, 2)
     if kind == "panel": z = z + .00025 * noise(sd, 7, 2)
-    if kind == "block": z = z + .010 * np.sin(u / s * 9 + 1.6 * np.sin(v / s * 7 + q[..., 2])) * np.clip(d / .05, 0, 1)
+    if kind == "block": z = z + .006 * np.sin(u / s * 6 + 1.2 * np.sin(v / s * 5 + q[..., 2])) * np.clip(d / .05, 0, 1)
     z = np.where(on, z, -.002 + .0012 * noise(sd + 1, 160, 1))
     c = np.broadcast_to(rgb(h or "#EAF0EE"), (M, M, 3)) * (1 + dict(tile=.05, check=.02, mosaic=.14).get(kind, 0) * q[..., 3] )[..., None]
     if kind == "tile": c = c * (1 + .035 * noise(sd + 2, 6, 3))[..., None] * (.86 + .14 * np.clip(d / .02, 0, 1))[..., None]
@@ -350,18 +350,25 @@ def render(s, r):
     for o in [ob] + extra: d = o.data; bpy.data.objects.remove(o); bpy.data.meshes.remove(d)
     for i in list(bpy.data.images):
         if i.filepath.startswith(tmp): bpy.data.images.remove(i)
-    Image.open(f).convert("RGB").save(os.path.join(OUT, r[0] + ".jpg"), quality=84, optimize=True, progressive=True)
+    develop(f, r[0])
+
+def develop(f, i):  # white balance and exposure, so that the white plaster (plaster-white) comes out neutral and bright; soft highlights
+    x = (np.asarray(Image.open(f).convert("RGB"), float) / 255) ** 2.2 * np.array([1.32, 1.42, 1.62]); k = .72
+    x = np.where(x > k, k + (1 - k) * np.tanh((x - k) / (1 - k) * .8), x) ** (1 / 2.2)
+    Image.fromarray((np.clip(x, 0, 1) * 255).astype("uint8")).save(os.path.join(OUT, i + ".jpg"), quality=84, optimize=True, progressive=True)
 
 def backdrop():  # a bright café (Poly Haven, CC0), for what glass lets through
     f = os.path.join(C, "cafe.png")
     if not os.path.exists(f): subprocess.run(UA + [f, "https://cdn.polyhaven.com/asset_img/primary/comfy_cafe.png?height=1000"], check=True)
-    o = os.path.join(C, "back.png"); i = Image.open(f).convert("RGB"); w, h = i.size; i.crop((int(w * .43), int(h * .27), int(w * .43) + int(h * .5), int(h * .77))).save(o); return o
+    o = os.path.join(C, "back.png"); i = Image.open(f).convert("RGB"); w, h = i.size; i.crop((int(w * .43), int(h * .27), int(w * .43) + int(h * .5), int(h * .77))); i = i.resize((600, 600)).filter(ImageFilter.GaussianBlur(26)); Image.blend(i, Image.new("RGB", i.size, "#DCE3E0"), .35).save(o); return o
 
 EXPO = 0.0
 if __name__ == "__main__":
     want = sys.argv[2:] or ["new"]; allr = SCAN + MODEL
     todo = allr if want == ["all"] else [r for r in allr if not os.path.exists(os.path.join(OUT, r[0] + ".jpg"))] if want == ["new"] else [r for r in allr if r[0] in want]
     bad = []
+    if want == ["develop"]:
+        for r in allr: develop(os.path.join(C, "tmp", r[0] + ".png"), r[0])
     if todo:
         s = scene()
         for r in todo:
