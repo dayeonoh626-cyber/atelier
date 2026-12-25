@@ -146,7 +146,7 @@ function moodRefs(g = "all") {
           <div class="mbr-m">${b.m.map(x => { const t = texSrc((window.MAT_TEX || {})[x]); return `<span>${t ? `<img src="${esc(t)}" alt="" loading="lazy">` : ""}${esc(x)}</span>`; }).join("")}</div>
           <div class="mbr-pal" aria-label="컬러">${b.pal.map(c => `<button data-copy="${esc(c)}" title="${esc(c)} 복사" style="background:${esc(c)}"></button>`).join("")}</div>
           <div class="mbr-p"><span class="muted small">비슷한 스타일의 제품</span>${ps.map(p => `<a href="#/p/${p.id}">${esc(p.b)} · ${esc(p.ko || p.n)}</a>`).join("")}</div></figure></div></article>`; }).join("")}</div>
-    <p class="muted small mbr-note">보드는 완성된 공간의 공식 사진에서 컬러와 재료를 읽어 Atelier가 구성한 것으로, 설계자가 만든 원본 무드보드는 아니에요. 재질 샘플은 그 공간의 재료와 가장 비슷한 질감을 고른 것이고, 마른 가지와 소품은 분위기를 위해 더한 것이며, 실제로 시공된 제품은 아니에요 (3D 렌더링, 표면 스캔: <a href="https://polyhaven.com/textures" target="_blank" rel="noopener">Poly Haven</a> · <a href="https://ambientcg.com" target="_blank" rel="noopener">ambientCG</a>, CC0). 함께 적은 제품은 비슷한 스타일의 추천이고, 그 공간에 실제로 쓰인 제품은 아닐 수 있어요.</p>`;
+    <p class="muted small mbr-note">보드는 완성된 공간의 공식 사진에서 컬러와 재료를 읽어 Atelier가 구성한 것으로, 설계자가 만든 원본 무드보드는 아니에요. 재질 샘플은 그 공간의 재료와 가장 비슷한 질감을 고른 것이고, 마른 가지와 소품, 재료 목록에 없는 천은 분위기를 위해 더한 것이며, 실제로 시공된 제품은 아니에요 (3D 렌더링, 표면 스캔: <a href="https://polyhaven.com/textures" target="_blank" rel="noopener">Poly Haven</a> · <a href="https://ambientcg.com" target="_blank" rel="noopener">ambientCG</a>, CC0). 함께 적은 제품은 비슷한 스타일의 추천이고, 그 공간에 실제로 쓰인 제품은 아닐 수 있어요.</p>`;
 }
 function takeRef(id) {
   const b = REFB().find(x => x.p === id), j = projById(id); if (!b) return;
