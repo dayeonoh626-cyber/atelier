@@ -12,9 +12,9 @@ const pcard = p => { const k = "p:" + p.id, on = isBm(k); return `<div class="pc
   <span class="brand-n">${esc(p.b)}</span><b>${esc(p.ko || p.n)}</b><small>${esc([p.d, p.y].filter(Boolean).join(", "))}</small></a>
   <button class="pbm${on ? " on" : ""}" data-bm="${k}" aria-pressed="${on}" aria-label="${esc(p.ko || p.n)} 저장">${ico("bookmark", 17)}</button></div>`; };
 
-const jcard = j => `<a class="jcard" href="#/project/${j.id}"><div class="pair">${fr(j.plan?.[0]?.[0], "평면도", { cls: "plan" })}${fr(j.img?.[0]?.[0], j.n)}</div>
+const jcard = j => `<a class="jcard" href="#/project/${j.id}"><div class="pair">${j.plan?.[0] || !j.img?.[1] ? fr(j.plan?.[0]?.[0], "평면도", { cls: "plan" }) : fr(j.img[1][0], j.n)}${fr(j.img?.[0]?.[0], j.n)}</div>
   <div class="meta">${kicker("ref", j.type)}<span>${esc(j.loc)}</span></div>
-  <h3>${esc(j.n)}</h3><div class="meta"><span class="latin">${esc(j.en)}</span><span>${esc(j.d)}</span><span>${esc(j.y)}</span>${j.area ? `<span class="area">${j.area}㎡ · ${pyeong(j.area)}평</span>` : ""}</div></a>`;
+  <h3>${esc(j.n)}</h3><div class="meta"><span class="latin">${esc(j.en)}</span><span>${esc(j.d)}</span><span>${esc(j.y)}</span>${j.area ? `<span class="area">${j.area}㎡ · ${pyeong(j.area)}평</span>` : ""}</div>${(j.tags || []).length ? `<div class="kw-line">${j.tags.slice(0, 4).map(k => `<span>#${esc(k)}</span>`).join("")}</div>` : ""}</a>`;
 
 const vcard = v => `<button class="vcard" data-video="${esc(v.id)}">${fr(vthumb(v), v.t, { inner: `<span class="play">${ico("play", 18)}</span>` })}
   <b>${esc(v.t)}</b>${v.ko ? `<span class="ko">${esc(v.ko)}</span>` : ""}<small>${esc(v.ch || "")}${v.ts ? ` · ${ago(v.ts)}` : ""}</small></button>`;

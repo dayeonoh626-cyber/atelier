@@ -247,7 +247,7 @@ let IDX = null;
 const buildIdx = () => IDX = [
   ...MOVES.map(m => ({ t: m.n, s: `${m.en} ${m.era} ${m.g} ${m.sum}`, k: DOM[m.k][0], h: m.href, img: m.cover })),
   ...PRODUCTS_.map(p => ({ t: p.ko || p.n, s: `${p.n} ${p.b} ${p.d || ""} ${p.m || ""} ${catById[p.c]?.n || ""} ${p.t || ""}`, k: `제품 · ${p.b}`, h: `#/p/${p.id}`, img: p.img, c: "contain" })),
-  ...PROJECTS_.map(j => ({ t: j.n, s: `${j.en} ${j.d} ${j.loc} ${j.type} ${j.t}`, k: "레퍼런스", h: `#/project/${j.id}`, img: projCover(j) })),
+  ...PROJECTS_.map(j => ({ t: j.n, s: j.find, k: "레퍼런스", h: `#/project/${j.id}`, img: projCover(j) })),
   ...DES_.map(d => ({ t: d.n, s: `${d.en} ${d.role || ""} ${d.mv || ""} ${d.t}`, k: "디자이너", h: `#/designer/${d.id}`, img: desCover(d) })),
   ...[...new Set([...PBRANDS_.map(b => b.n), ...BRANDS.map(b => b[0])])].map(n => ({ t: n, s: `${brandRow(n)?.[1] || ""} ${brandRow(n)?.[6] || ""} ${brandInfo(n)?.t || ""}`, k: "브랜드", h: `#/brand/${enc(n)}` })),
   ...VIDS.map(v => ({ t: v.t, s: `${v.ch} ${v.ko || ""}`, k: "영상", v: v.id, img: vthumb(v) })),

@@ -24,6 +24,8 @@ const W = ctx.WEEKLY[0], bad = [];
     for (const [s, n] of [[".jcard", W.ref.length], [".wk-board", W.boards.length]]) { const c = await p.locator(s).count(); if (c !== n) bad.push(`${w} weekly ${s}: ${c} of ${n}`); }
     if (shots) { await p.evaluate(() => document.querySelector(".wk-boards")?.scrollIntoView()); await p.waitForTimeout(2500); await p.screenshot({ path: path.join(shots, `weekly2-${w}.png`) }); }
     await need("#/ref", "#refGrid > *", 36, "ref");
+    await need("#/ref/all/all/all/" + encodeURIComponent("glass block"), "#refGrid > *", 3, "ref-search");
+    await need("#/ref/all/all/all/" + encodeURIComponent("해외 트렌드"), "#refGrid > *", 36, "ref-keyword");
     await need("#/mood", ".mbr", ctx.BOARDS.length, "mood");
     const tx = await p.evaluate(async () => {
       const u = [...new Set([...document.querySelectorAll(".mb-board .cut, .mbr-m img")].map(i => i.src))];

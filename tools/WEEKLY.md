@@ -26,6 +26,7 @@
 4. **눈으로 보기**: `python3 tools/photo-sheet.py raw $W/cache $W/s.png $W/1.json` 이미지를 열어 본다. 실내 사진이 적거나 대형 몰·공장처럼 스타일링에 쓸모없는 곳은 뺀다. 고른 것만 새 json 파일에 담아 `node tools/fetch-more.js --merge <파일>`.
 5. **글 쓰기**: `tools/recent-text.json` 끝에 id로 추가. 기존 항목과 같은 모양과 말투.
    `n` 한국어 이름 · `type` 기존에 쓰던 유형 · `st` 스타일 id(`js/data-styles.js`) · `t` 두 문장 · `pts` 따라 할 점 3개. 원문(`body`)과 사진에서 확인되는 것만 쓴다.
+   `kw` 검색 키워드: 재료·색·나라·연도는 글에서 저절로 붙으니(`js/keywords.js`), 사진에서 보이지만 글에 없는 것만 그 파일의 키워드 이름 그대로 1–3개 적는다(예: 웜 미니멀, 컬러 드렌칭, 곡선·아치). 새 유행이 생기면 `KW_RULES`에 한 줄 더한다.
    무드보드로 만들 공간에는 `mat` 재료 4개와 `mood`(웜 우드 / 컬러 / 콘크리트·메탈 / 클래식 / 자연)도 넣는다.
    `mat`의 이름마다 보드에 재질 샘플이 붙는다. `js/data-textures.js`의 `MAT_TEX`에 있는 이름을 그대로 쓰는 것이 가장 좋다. 새 이름은 `tools/build-textures.py`의 목록에서 가장 비슷한 재질 줄에 더하고, 맞는 재질이 없으면 재질도 한 줄 추가한다. 샘플은 그림이 아니라 실제 스캔을 쓴 3D 렌더링이어야 한다. `python3.13 -m venv $W/bv && $W/bv/bin/pip install bpy pillow numpy`(약 430MB)를 한 번 하고 `$W/bv/bin/python tools/build-textures.py $W/tex`를 돌리면 이미지가 없는 재질만 새로 렌더링한다(한 장 약 10초). 이어서 `$W/bv/bin/python tools/build-cutouts.py $W/tex`로 콜라주 조각도 만든다(한 장 약 15초). `data/tx/`와 `data/cut/` 이미지를 눈으로 확인한다. 보드 배치는 `js/p-mood.js`의 `COLLAGE`가 자동으로 고르니 새 보드마다 화면에서 한 번 본다. 의자·조명·식물이 아니라 표면 재료를 4개 적는다.
 6. **만들기**: `node tools/build-recent.js` → `python3 tools/build-boards.py $W/cache` (새 보드만 만든다)

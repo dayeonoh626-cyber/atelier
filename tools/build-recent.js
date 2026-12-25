@@ -2,8 +2,8 @@
 // Official ArchDaily photos are hotlinked with photographer credit and a link to the project page.
 const fs = require("fs"), path = require("path");
 const R = require("./recent-raw.json"), T = require("./recent-text.json");
-const CC = { "South Korea": "KR", Germany: "DE", Austria: "AT", Japan: "JP", Mexico: "MX", Denmark: "DK", Spain: "ES", Italy: "IT", France: "FR", Taiwan: "TW", China: "CN", Portugal: "PT", Switzerland: "CH", Canada: "CA", Brazil: "BR", Georgia: "GE", Indonesia: "ID", Greece: "GR", Philippines: "PH", "The Netherlands": "NL", Czechia: "CZ", Sweden: "SE", Australia: "AU", India: "IN", Thailand: "TH", "United Kingdom": "GB" };
-const MAIN = { 호텔: "객실 · 공용 공간", 스테이: "객실 · 공용 공간", 리조트: "객실 · 공용 공간", 게스트하우스: "객실 · 공용 공간", 오피스: "업무 공간", 베이커리: "매장", 상점: "매장", 홀: "홀 · 좌석", 찻집: "홀 · 좌석", 상업: "라운지", 아파트: "공간 전체", 단독: "공간 전체", 다세대: "공간 전체", 카페: "홀 · 좌석", 매장: "매장", 쇼룸: "매장", 바: "바", 뮤지엄: "전시 · 공용 공간", 미술관: "전시 · 공용 공간" };
+const CC = { "South Korea": "KR", Germany: "DE", Austria: "AT", Japan: "JP", Mexico: "MX", Denmark: "DK", Spain: "ES", Italy: "IT", France: "FR", Taiwan: "TW", China: "CN", Portugal: "PT", Switzerland: "CH", Canada: "CA", Brazil: "BR", Georgia: "GE", Indonesia: "ID", Greece: "GR", Philippines: "PH", "The Netherlands": "NL", Czechia: "CZ", Sweden: "SE", Australia: "AU", India: "IN", Thailand: "TH", "United Kingdom": "GB", "United States": "US", Belgium: "BE", Poland: "PL", Ukraine: "UA", Argentina: "AR", "Saudi Arabia": "SA", "United Arab Emirates": "AE" };
+const MAIN = { 호텔: "객실 · 공용 공간", 스테이: "객실 · 공용 공간", 리조트: "객실 · 공용 공간", 게스트하우스: "객실 · 공용 공간", 오피스: "업무 공간", 베이커리: "매장", 상점: "매장", 홀: "홀 · 좌석", 찻집: "홀 · 좌석", 상업: "라운지", 아파트: "공간 전체", 단독: "공간 전체", 다세대: "공간 전체", 카페: "홀 · 좌석", 레스토랑: "홀 · 좌석", 매장: "매장", 쇼룸: "매장", 바: "바", 뮤지엄: "전시 · 공용 공간", 미술관: "전시 · 공용 공간" };
 const DRAW = { "floor-plan": "평면도", plan: "평면도", section: "단면도", axonometric: "액소노메트릭", elevation: "입면도", diagram: "다이어그램", isometric: "아이소메트릭", detail: "상세도" };
 const EN = { "객실 · 공용 공간": "Rooms & lounge", "업무 공간": "Workspace", 라운지: "Lounge", "공간 전체": "Whole space", 거실: "Living room", 주방: "Kitchen", 다이닝: "Dining", 침실: "Bedroom", 욕실: "Bathroom", 드레스룸: "Closet", "서재·작업실": "Study", "현관·복도": "Hall", 계단: "Stairs", "바·카운터": "Bar", 전시실: "Gallery", "테라스·정원": "Terrace", 외관: "Exterior", "홀 · 좌석": "Seating", 매장: "Shop floor", 바: "Bar", "전시 · 공용 공간": "Galleries & public" };
 
@@ -28,7 +28,7 @@ for (const [id, t] of Object.entries(T)) {
   const [name, office] = r.n.split(" / ");
   out.push({
     id: "ad" + id, n: t.n, en: name.trim(), d: (office || r.off).trim(), y: String(r.y), loc: String(r.loc || "").trim(), cc: CC[String(r.loc).split(",").pop().trim()] || "",
-    type: t.type, era: "recent", st: t.st, ar: undefined, area, t: t.t, pts: t.pts, src: r.src,
+    type: t.type, era: "recent", st: t.st, ar: undefined, area, t: t.t, pts: t.pts, kw: t.kw, src: r.src,
     plan: draws.map(i => [i.u, DRAW[i.draw] || "도면", "", "Drawing: " + (office || r.off).trim() + " / ArchDaily"]),
     img: photos.filter(i => roomOf(i) !== "외관").slice(0, 12).map(i => [i.u, i.tags.replace(/Interior Photography,?\s*/g, "").trim(), "", by]),
     rooms,
