@@ -799,13 +799,15 @@ a.icard:hover { box-shadow: inset 0 0 0 1px var(--ink); }
 .mb-it .sw.disc { border-radius: 50%; box-shadow: none; }
 .mb-it.round { opacity: .82; mix-blend-mode: multiply; }
 .on-dark .mb-it.round { mix-blend-mode: normal; opacity: .7; }
-.mb-it.chip { filter: drop-shadow(.3cqw .4cqw .35cqw rgba(24,18,10,.4)); }
+.mb-it.frayed { filter: drop-shadow(.3cqw .4cqw .35cqw rgba(24,18,10,.4)); }
 .mb-chip { position: relative; display: block; width: 100%; height: 100%; isolation: isolate; -webkit-mask: url(../data/cut/chip.webp) center / 100% 100%; mask: url(../data/cut/chip.webp) center / 100% 100%; }
 .mb-chip i { position: absolute; inset: 0; }
 .mb-chip img { position: absolute; inset: 0; mix-blend-mode: multiply; object-fit: fill; border-radius: 0; }
 .mb-prev.bare { padding: 0; background: none; }
 .mb-prev.bare .mb-board { border-radius: var(--r-md); }
-.mbr { content-visibility: auto; contain-intrinsic-size: auto 820px; }
+.mbr { content-visibility: auto; contain-intrinsic-height: auto 820px; min-width: 0; }
+.mbr-list, .mbr-pair { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .mbr-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .mbr-m span { display: inline-flex; align-items: center; gap: 7px; }
 .mbr-m img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; margin-left: -5px; }
 .mbr-pal { display: flex; gap: 5px; margin-top: 12px; }

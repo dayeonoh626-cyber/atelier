@@ -10,11 +10,11 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sp = importlib.util.spec_from
 CUT = os.path.join(B.ROOT, "data/cut"); os.makedirs(CUT, exist_ok=True); TMP = os.path.join(B.C, "cut"); os.makedirs(TMP, exist_ok=True)
 M, X, Y, EXT = B.M, B.X - B.EXT / 2, B.Y - B.EXT / 2, B.EXT; R = 800
 ROW = {r[0]: r for r in B.SCAN + B.MODEL}
-GAIN = np.array([1.0, 1.02, 1.07])
+GAIN = np.array([.99, 1.04, 1.17])
 
 def shape(i):  # → name, width, height (1 = the picture)
     if i == "slats": return "slats", .66, .94
-    if i.startswith("fabric") and i != "fabric-ivory" or i == "linen": return "cloth", .8, .94
+    if i.startswith(("fabric", "cloth-")) and i != "fabric-ivory" or i == "linen": return "cloth", .8, .94
     if i.startswith("carpet") or i in ("fabric-ivory", "rattan"): return "soft", .84, .74
     if i == "leather": return "hide", .9, .9
     if i in ("terrazzo", "brass", "travertine", "gravel"): return "round", .84, .84
@@ -49,7 +49,7 @@ def flat(i):  # heightfield piece → colour, roughness, height, metal, normal s
         if i == "tile-check": c = np.where(((iu + iv) % 2 == 1)[..., None], h2 * (1 + .03 * q[..., 3])[..., None], c)
         if mo: c = np.where((q[..., 2] > .6)[..., None], h2 * (1 + .1 * q[..., 3])[..., None], c)
         j = B.rgb("#C9C5BC" if i == "tile-check" else "#5F452A" if mo else r[5]); on = d > 0; c = np.where(on[..., None], c, j * (1 + .05 * B.noise(sd + 5, 200, 1))[..., None])
-        return c, np.where(on, .22 if mo else .1, .9), np.where(on, z, .004), on * 1. if mo else 0., None, "solid", np.where(ins, np.where(on, .02, rect(nx * s - jw, ny * s - jw)), -1)
+        return c, np.where(on, .22 if mo else .1, .9), np.where(on, z, .004), on * .45 if mo else 0., None, "solid", np.where(ins, np.where(on, .02, rect(nx * s - jw, ny * s - jw)), -1)
     if sh == "cloth":  # laid flat on one side, swept into long folds that fan out from a corner on the other
         r = [*r[:7], ""]; B.SCAN.append(r); c, ro, z, me, nm, _ = B.maps(r); B.SCAN.pop(); g = np.random.default_rng(sd % 997); sg = 1 if sd % 2 else -1; x = X * sg
         px, py = -.30 + .04 * g.normal(), -.95; t = np.arctan2(x - px, Y - py); rr = np.hypot(x - px, Y - py); t = t + .035 * np.sin(rr * 5 + g.random() * 6) + .012 * B.noise(sd, 3, 2)
@@ -65,10 +65,11 @@ def flat(i):  # heightfield piece → colour, roughness, height, metal, normal s
         d = rect(w, h); k = i.split("-")[1]
         if k == "block":
             c, ro, z, me, nm, kd = B.maps(r); s = 1 / 2.4; ox, oy = .13, .17; w2 = 2 * s - .03; cx, cy = (np.floor((.8 + ox) / s) + 0) * s - ox - .8, (np.floor((.8 + oy) / s)) * s - oy - .8; q = np.maximum(np.abs(X - cx) - w2 / 2, np.abs(Y - cy) - w2 / 2); return c, ro, z, me, nm, kd, -q
-        z = {"reed": .014 * np.abs(np.sin(X * np.pi * 21)) ** .8}.get(k, .0007 * B.noise(sd, 90, 1)); return np.full((M, M, 3), 236.), np.full((M, M), .1 if k == "reed" else .38), z + .02 * roll(d, .012), 0., None, "glass", d
+        z = {"reed": .022 * np.abs(np.sin(X * np.pi * 17)) ** .7}.get(k, .0007 * B.noise(sd, 90, 1)); return np.full((M, M, 3), 236.), np.full((M, M), .1 if k == "reed" else .38), z + .02 * roll(d, .012), 0., None, "glass", d
     c, ro, z, me, nm, kind = B.maps(r)
     if sh == "sheet": z = z + .055 * np.sin(Y * 5.2 + .7 + X * .9) + .02 * np.sin(Y * 11 + 2 - X); return c, ro, z, me, nm, kind, rect(w, h, .012)
-    if sh == "hide": d = outline(11, .40, .05); return c, ro, z + .016 * B.noise(sd, 3, 2) * np.clip(d / .1, 0, 1) + .008 * roll(d, .01), me, nm, "solid", d
+    if sh == "hide": d = np.minimum(outline(23, .47, .055), np.minimum(X + .36, .40 - Y)); return c, ro, z + .016 * B.noise(sd, 3, 2) * np.clip(d / .1, 0, 1) + .008 * roll(d, .01), me, nm, "solid", d
+    if i == "brass": me = .55; c = c * 1.25
     if sh == "round": d = outline(5, w / 2 - .02, .02) if i == "gravel" else w / 2 - np.hypot(X, Y); return c, ro, z + (0 if i == "gravel" else .02 * roll(d, .007)), me, nm, kind, d
     if sh == "soft": d = rect(w, h, .012) + .0035 * B.noise(sd, 110, 1); return c, ro, z * 1.4 + .035 * roll(d, .03), me, nm, kind, d
     rough = .004 if i.startswith(("brick", "stone-wall", "concrete-rough")) else .0012 if i.startswith(("concrete", "plaster")) else 0
@@ -195,10 +196,12 @@ EXTRA = {  # id: name, how to make it
     "olive": ("올리브 가지", lambda s, i: sprig(s, i, "#7F8B5C", .03, .115, "#6A5B48", "olive", 6)), "olive-dry": ("마른 잎가지", lambda s, i: sprig(s, i, "#C9A878", .03, .115, "#8A6B4A", "olive", 12)),
     "thistle-blue": ("푸른 엉겅퀴", lambda s, i: thistle(s, i, "#33507E", "#5A7096", 3)), "thistle-dry": ("마른 엉겅퀴", lambda s, i: thistle(s, i, "#B08A5A", "#A8895E", 8)),
     "ball-steel": ("금속 구", lambda s, i: ball(s, i, "steel")), "ball-brass": ("황동 구", lambda s, i: ball(s, i, "brass")), "ball-opal": ("오팔 유리 조명", lambda s, i: ball(s, i, "opal"))}
-GROUND = {"ground-grey": ("a:Concrete034", 1, "#B9B4AC", .003), "ground-warm": ("a:Plaster001", .8, "#D9CDB9", .005), "ground-white": ("a:Plaster001", .9, "#F0EDE7", .003), "ground-dark": ("a:Concrete031", 1, "#4B4A4A", .003), "ground-sand": ("p:rough_linen", 1, "#CDBFA8", .004)}
+for _i, _n, _h, _s in (("cloth-navy", "남색 천", "#2B3550", ".5"), ("cloth-sage", "세이지 천", "#8C9880", ".5"), ("cloth-brown", "갈색 천", "#6A4A38", ".5"), ("cloth-ochre", "황토색 천", "#B98A4A", ".5"), ("cloth-char", "먹색 천", "#3C3B3D", ".5")):
+    ROW[_i] = [_i, _n, "", "p:rough_linen", _s, _h, ".003", "fold"]; EXTRA[_i] = (_n, None)
+GROUND = {"ground-grey": ("a:Concrete034", 1, "#B9B4AC", .003), "ground-warm": ("a:Plaster001", .8, "#D9D2C6", .005), "ground-white": ("a:Plaster001", .9, "#F0EDE7", .003), "ground-dark": ("a:Concrete031", 1, "#4B4A4A", .003), "ground-sand": ("p:rough_linen", 1, "#CFC7B9", .004)}
 
 def make(s, i):
-    if i in EXTRA: EXTRA[i][1](s, i); shoot(s, i)
+    if i in EXTRA and EXTRA[i][1]: EXTRA[i][1](s, i); shoot(s, i)
     elif i in GROUND:
         a, sh, h, rel = GROUND[i]; r = [i, "", "", a, str(sh), h, str(rel), ""]; B.SCAN.append(r); m = B.maps(r); B.SCAN.pop(); field(s, i, material(i, m)[0], m[2]); s.camera.data.ortho_scale = 1.5; s.render.resolution_x = s.render.resolution_y = 1100; shoot(s, i); s.camera.data.ortho_scale = 1; s.render.resolution_x = s.render.resolution_y = R
     elif i == "chip":  # frayed swatch of cloth, neutral: the page multiplies the colour in
@@ -211,9 +214,9 @@ def make(s, i):
         *m, d = flat(i); np.save(os.path.join(TMP, i + ".npy"), d.astype("f")); mt, nt, P = material(i, m); gl = m[5] == "glass" or m[5][0] == "block"; z = m[2] - np.median(m[2])
         if gl:
             P.inputs["IOR"].default_value = 1.45
-            if m[5] == "glass": P.inputs["Transmission Weight"].default_value = 1
+            if m[5] == "glass": P.inputs["Transmission Weight"].default_value = .5 if i == "glass-reed" else 1
             else: nt.links.new(tex(nt, image(i, "t", m[5][1] * 255)), P.inputs["Transmission Weight"])
-            bpy.ops.mesh.primitive_plane_add(size=3.4, location=(0, 0, -.4)); b = bpy.context.object; bm, bt, _ = principled(); bt.nodes.clear(); em = bt.nodes.new("ShaderNodeEmission"); o = bt.nodes.new("ShaderNodeOutputMaterial"); bt.links.new(tex(bt, bpy.data.images.load(B.backdrop())), em.inputs[0]); em.inputs[1].default_value = .8; bt.links.new(em.outputs[0], o.inputs[0]); b.data.materials.append(bm)
+            bpy.ops.mesh.primitive_plane_add(size=3.4, location=(0, 0, -.4)); b = bpy.context.object; bm, bt, _ = principled(); bt.nodes.clear(); em = bt.nodes.new("ShaderNodeEmission"); o = bt.nodes.new("ShaderNodeOutputMaterial"); bt.links.new(tex(bt, bpy.data.images.load(B.backdrop())), em.inputs[0]); em.inputs[1].default_value = 1.7; bt.links.new(em.outputs[0], o.inputs[0]); b.data.materials.append(bm)
         field(s, i, mt, z); shoot(s, i)
     clear(s); develop(i)
 
@@ -223,14 +226,14 @@ def develop(i):  # white balance, outline, trim, save
     if i in GROUND: Image.fromarray((np.clip(x, 0, 1) * 255).astype("uint8")).save(os.path.join(CUT, i + ".jpg"), quality=80, optimize=True, progressive=True); return
     f = os.path.join(TMP, i + ".npy")
     if os.path.exists(f):
-        d = np.load(f); n = d.shape[0]; w = int(round(n / EXT)); o = (n - w) // 2; al = np.asarray(Image.fromarray(np.clip(d[o:o + w, o:o + w] * n / EXT + .5, 0, 1)).resize((R, R), Image.LANCZOS)) * (.86 if i in ("glass-reed", "glass-frost") else 1); al = np.clip(al, 0, 1)
+        d = np.load(f); n = d.shape[0]; w = int(round(n / EXT)); o = (n - w) // 2; al = np.asarray(Image.fromarray(np.clip(d[o:o + w, o:o + w] * n / EXT + .5, 0, 1)).resize((R, R), Image.LANCZOS)) * (.78 if i in ("glass-reed", "glass-frost") else 1); al = np.clip(al, 0, 1)
     im = Image.fromarray((np.clip(np.dstack([x, al]), 0, 1) * 255).astype("uint8"), "RGBA"); bb = im.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox(); im = im.crop(bb); im.thumbnail((720, 720), Image.LANCZOS); im.save(os.path.join(CUT, i + ".webp"), quality=80, alpha_quality=85, method=6)
 
 if __name__ == "__main__":
     allr = [r[0] for r in B.SCAN + B.MODEL] + list(EXTRA) + list(GROUND) + ["chip"]; want = sys.argv[2:] or ["new"]
     path = lambda i: os.path.join(CUT, i + (".jpg" if i in GROUND else ".webp"))
     todo = allr if want == ["all"] else [i for i in allr if not os.path.exists(path(i))] if want == ["new"] else [i for i in want if i in allr]; bad = []
-    if want == ["develop"]: [develop(i) for i in allr]
+    if want == ["develop"]: [develop(i) for i in allr if os.path.exists(os.path.join(TMP, i + ".png"))]
     elif todo:
         s = scene()
         for i in todo:

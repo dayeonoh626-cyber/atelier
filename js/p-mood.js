@@ -69,7 +69,7 @@ const itemHTML = (it, live, b) => {
     : it.k === "m" ? `<img class="cut" src="${esc(imgOf(it))}" alt="${esc(matName(it))}" draggable="false" loading="lazy"${it.a ? ` style="transform:rotate(${+it.a}deg)"` : ""}>`
     : it.crop ? `<span class="mb-crop"><img src="${esc(shown(it.r))}" style="${cropCSS(it.crop, itemRatio(it, b))}" alt="재료 조각" draggable="false" loading="lazy" referrerpolicy="no-referrer" onerror="imgRetry(this)"></span>`
     : `<img src="${esc(shown(imgOf(it)))}" alt="${esc(p ? p.n : "")}" draggable="false" loading="lazy" referrerpolicy="no-referrer" onerror="imgRetry(this)">${p && live ? `<small>${esc(p.b)} · ${esc(p.n)}</small>` : ""}`;
-  return `<div class="mb-it k-${it.k}${it.f ? " chip" : it.o ? " round" : ""}${live && MB.sel === it.id ? " sel" : ""}" ${live ? `data-it="${it.id}" tabindex="0"` : ""} style="left:${it.x}%;top:${it.y}%;width:${it.w}%;height:${it.h}%;z-index:${it.z}">${body}${live ? `<span class="mb-rs" data-rs aria-hidden="true"></span>` : ""}</div>`;
+  return `<div class="mb-it k-${it.k}${it.f ? " frayed" : it.o ? " round" : ""}${live && MB.sel === it.id ? " sel" : ""}" ${live ? `data-it="${it.id}" tabindex="0"` : ""} style="left:${it.x}%;top:${it.y}%;width:${it.w}%;height:${it.h}%;z-index:${it.z}">${body}${live ? `<span class="mb-rs" data-rs aria-hidden="true"></span>` : ""}</div>`;
 };
 const boardHTML = (b, live) => `<div class="mb-board${(b.bgi ? b.bgi === "dark" : dark(b.bg || "#F7F5F0")) ? " on-dark" : ""}"${live ? ` id="mbBoard"` : ""} style="--arw:${ARS[b.ar || "4:3"][0]};--arh:${ARS[b.ar || "4:3"][1]};aspect-ratio:${(b.ar || "4:3").replace(":", " / ")};background:${esc(b.bg || "#F7F5F0")}${b.bgi ? ` url(${groundSrc(b.bgi)}) center / cover` : ""}">${b.items.length ? b.items.map(it => itemHTML(it, live, b)).join("") : live ? `<div class="mb-empty">${ico("board", 30)}<p><b>왼쪽 재료함에서 눌러 담거나 끌어다 놓으세요</b>옮기기: 끌기 · 크기: 모서리 · 지우기: Delete · 되돌리기: Ctrl+Z</p></div>` : ""}</div>`;
 
@@ -104,28 +104,30 @@ const sat = h => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16))
 const SOFT = /^(fabric|linen|carpet|leather|tatami|rattan)/, FLAT = /^(plaster|concrete|paint|floor|wood|oak|walnut|ash|ply|timber|parquet|slats)/;
 // photo [x, y, w, h]; mats [cx, cy, w, turn] back to front; leaf / prop [cx, cy, w, turn]; chips [x, y, w, columns]; disc [cx, cy, w]
 const COLLAGE = [
-  { photo: [40, 5, 36, 44], mats: [[29, 40, 47, 0], [69, 66, 46, 0], [38, 63, 34, 0], [62, 47, 27, 0]], leaf: [80, 33, 38, 14], prop: [15, 83, 10, 0], chips: [84, 58, 11, 1], disc: [71, 27, 38] },
-  { photo: [8, 22, 34, 50], mats: [[63, 30, 50, 0], [66, 68, 46, 0], [42, 74, 32, 0], [49, 44, 25, 0]], leaf: [29, 32, 40, -20], prop: [83, 17, 11, 0], chips: [87, 47, 9, 1], disc: [80, 76, 34] },
-  { photo: [50, 40, 42, 34], mats: [[34, 31, 48, 0], [31, 72, 42, 0], [68, 27, 34, 0], [47, 53, 27, 0]], leaf: [73, 61, 40, 24], prop: [89, 12, 9, 0], chips: [58, 85, 7.4, 5], disc: [27, 79, 32] },
-  { photo: [22, 8, 31, 41], mats: [[68, 36, 48, 0], [32, 65, 48, 0], [71, 70, 36, 0], [52, 52, 27, 0]], leaf: [21, 40, 38, -10], prop: [88, 87, 11, 0], chips: [4.5, 47, 9, 1], disc: [82, 22, 30] },
+  { cloth: [25, 50, 54], photo: [50, 5, 42, 33], mats: [[78, 72, 50, 0], [84, 41, 36, 0], [36, 57, 38, 0], [58, 52, 29, 0]], leaf: [38, 44, 50, -8], prop: [13, 10, 10], chips: [5, 87, 9, 5] },
+  { cloth: [66, 29, 58], photo: [9, 21, 33, 50], mats: [[74, 50, 42, 0], [52, 73, 46, 0], [83, 80, 32, 0], [47, 45, 25, 0]], leaf: [26, 32, 46, -16], prop: [88, 13, 11], chips: [3, 50, 9.5, 1], disc: [76, 70, 34] },
+  { cloth: [63, 75, 62], photo: [44, 6, 48, 37], mats: [[25, 28, 50, 0], [28, 70, 44, 0], [79, 58, 34, 0], [51, 49, 28, 0]], leaf: [80, 38, 48, 14], prop: [11, 92, 10], chips: [50, 88.5, 9, 5] },
+  { cloth: [76, 31, 58], photo: [7, 8, 41, 41], mats: [[29, 73, 54, 0], [76, 74, 44, 0], [59, 43, 32, 0], [40, 55, 26, 0]], leaf: [82, 58, 48, 10], prop: [12, 56, 10], chips: [89, 5, 9, 1], disc: [47, 84, 28] },
 ];
+const CLOTHS = { linen: "#D9CDB8", "fabric-grey": "#A3A19D", "fabric-blue": "#6F8496", "cloth-navy": "#2B3550", "cloth-sage": "#8C9880", "cloth-brown": "#6A4A38", "cloth-ochre": "#B98A4A", "cloth-char": "#3C3B3D", "fabric-red": "#8F2A2A", "fabric-pink": "#D9A3A0" };
+const near = (h, o) => { const v = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)), [r, g, b] = v(h), d = c => { const [x, y, z] = v(c); return 2 * (r - x) ** 2 + 4 * (g - y) ** 2 + 3 * (b - z) ** 2; }; return Object.keys(o).map(k => [d(o[k]), k]).sort((p, q) => p[0] - q[0])[0]; };
 function refItems(b) {
-  const j = projById(b.p), seed = [...b.p].reduce((a, c) => a * 33 + c.charCodeAt(0) >>> 0, 11), L = COLLAGE[seed % COLLAGE.length], R = window.CUTS || {};
+  const seed = [...b.p].reduce((a, c) => a * 33 + c.charCodeAt(0) >>> 0, 11), L = COLLAGE[(seed >>> 3) % COLLAGE.length], R = window.CUTS || {}, [aw, ah] = ARS["4:5"];
   const put = (o, x, y, w, h, z) => ({ id: uid(), ...o, x: +x.toFixed(2), y: +y.toFixed(2), w: +w.toFixed(2), h: +h.toFixed(2), z });
-  const [aw, ah] = ARS["4:5"], fit = (o, [cx, cy, w, a = 0], z) => { const h = w / (R[o.r] || 1) * aw / ah, k = Math.min(1, (w * 1.22) / h); return put({ ...o, ...(a ? { a } : {}) }, cx - w * k / 2, cy - h * k / 2, w * k, h * k, z); };
-  // cloth and carpet lie at the back, hard samples on top, the most colourful one last
-  const ms = refMats(b).sort((p, q) => SOFT.test(MAT_TEX[q]) - SOFT.test(MAT_TEX[p]) || FLAT.test(MAT_TEX[q]) - FLAT.test(MAT_TEX[p]));
+  const fit = (o, [cx, cy, w, a = 0], z) => { const h = w / (R[o.r] || 1) * aw / ah, k = Math.min(1, w * 1.12 / h); return put({ ...o, ...(a ? { a } : {}) }, cx - w * k / 2, cy - h * k / 2, w * k, h * k, z); };
+  // soft things lie at the back, the hard and colourful samples on top. A cloth in one of the space's colours joins when it has none of its own
+  const id = n => MAT_TEX[n], all = refMats(b), own = all.find(n => CLOTHS[id(n)]), ms = all.filter(n => n !== own).sort((p, q) => SOFT.test(id(q)) - SOFT.test(id(p)) || FLAT.test(id(q)) - FLAT.test(id(p)));
   const warm = b.pal.reduce((t, c) => t + parseInt(c.slice(1, 3), 16) - parseInt(c.slice(5, 7), 16), 0) / b.pal.length, dk = b.pal.reduce((t, c) => t + lum(c), 0) / b.pal.length;
-  const green = b.m.some(x => /식물|식재|초록|녹색|세이지|연두|올리브/.test(x)), leaf = green ? ["euc-sage", "olive"][seed % 2] : warm > 34 ? ["euc-rust", "olive-dry", "thistle-dry"][seed % 3] : ["thistle-blue", "olive", "euc-sage"][seed % 3];
-  const metal = b.m.some(x => /황동|금빛/.test(x)) ? "ball-brass" : b.m.some(x => /조명|펜던트|유리/.test(x)) ? "ball-opal" : warm > 48 ? "ball-brass" : "ball-steel";
-  const main = [...b.pal].sort((p, q) => sat(q) * (lum(q) > 40) - sat(p) * (lum(p) > 40))[0], chips = b.pal.slice(0, 5), [px, py, pw, n] = L.chips, ph = pw * aw / ah;
+  const main = [...b.pal].sort((p, q) => sat(q) * (lum(q) > 40) - sat(p) * (lum(p) > 40))[0], cloth = own ? { r: id(own), n: own } : { r: b.pal.slice(1).map(c => near(c, CLOTHS)).sort((p, q) => p[0] - q[0])[0][1] };
+  const green = b.m.some(x => /식물|식재|초록|녹색|세이지|연두|올리브/.test(x)), leaf = green ? ["euc-sage", "olive"][seed % 2] : warm > 34 ? ["euc-rust", "olive-dry", "thistle-dry", "thistle-blue"][seed % 4] : ["thistle-blue", "olive", "euc-sage"][seed % 3];
+  const ball = b.m.some(x => /황동|금빛/.test(x)) ? "ball-brass" : b.m.some(x => /조명|펜던트|유리/.test(x)) ? "ball-opal" : ["ball-steel", warm > 40 ? "ball-brass" : "ball-steel", "ball-opal"][(seed >>> 5) % 3];
+  const chips = b.pal.slice(0, 5), [px, py, pw, n] = L.chips, ph = pw * aw / ah;
   return { bgi: dk < 84 ? "dark" : warm > 60 ? "sand" : warm > 26 ? "warm" : seed % 2 ? "grey" : "white", items: [
-    put({ k: "c", r: main, o: 1 }, L.disc[0] - L.disc[2] / 2, L.disc[1] - L.disc[2] * aw / ah / 2, L.disc[2], L.disc[2] * aw / ah, 1),
-    ...(ms[0] ? [fit({ k: "m", r: MAT_TEX[ms[0]], n: ms[0] }, L.mats[0], 2)] : []),
-    put({ k: "i", r: adu(b.det[0]) }, ...L.photo, 3),
-    ...ms.slice(1).map((n, i) => fit({ k: "m", r: MAT_TEX[n], n }, L.mats[i + 1], 4 + i)),
-    ...chips.map((c, i) => put({ k: "c", r: c, f: 1 }, px + (n > 1 ? i * pw * .9 : i % 2 * .5), py + (n > 1 ? i % 2 * .6 : i * ph * .9), pw, ph, 8 + i)),
-    fit({ k: "m", r: metal }, L.prop, 14), fit({ k: "m", r: leaf }, L.leaf, 15),
+    fit({ k: "m", ...cloth }, L.cloth, 1), put({ k: "i", r: adu(b.det[0]) }, ...L.photo, 2),
+    ...ms.map((n, i) => fit({ k: "m", r: id(n), n }, L.mats[ms.length < 4 ? [[3], [0, 3], [0, 2, 3]][ms.length - 1][i] : i], 3 + i)),
+    ...(L.disc ? [put({ k: "c", r: main, o: 1 }, L.disc[0] - L.disc[2] / 2, L.disc[1] - L.disc[2] * aw / ah / 2, L.disc[2], L.disc[2] * aw / ah, 7)] : []),
+    ...chips.map((c, i) => put({ k: "c", r: c, f: 1 }, px + (n > 1 ? i * pw * .82 : i % 2 * .5), py + (n > 1 ? i % 2 * .5 : i * ph * .82), pw, ph, 8 + i)),
+    fit({ k: "m", r: ball }, L.prop, 14), fit({ k: "m", r: leaf }, L.leaf, 15),
   ] };
 }
 const refBoard = b => ({ n: projById(b.p).n, ar: "4:5", bg: "#E4DFD6", ...refItems(b) });

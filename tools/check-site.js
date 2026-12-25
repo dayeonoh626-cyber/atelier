@@ -26,7 +26,7 @@ const W = ctx.WEEKLY[0], bad = [];
     await need("#/ref", "#refGrid > *", 36, "ref");
     await need("#/mood", ".mbr", ctx.BOARDS.length, "mood");
     const tx = await p.evaluate(async () => {
-      const u = [...new Set([...document.querySelectorAll(".mb-tx img")].map(i => i.src))];
+      const u = [...new Set([...document.querySelectorAll(".mb-board .cut, .mbr-m img")].map(i => i.src))];
       const ok = await Promise.all(u.map(s => new Promise(f => { const i = new Image(); i.onload = () => f(true); i.onerror = () => f(false); i.src = s; })));
       return [u.length, ok.filter(x => !x).length]; });
     if (!tx[0] || tx[1]) bad.push(`${w} material swatches: ${tx[1]} of ${tx[0]} did not load`);

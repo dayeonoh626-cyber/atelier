@@ -49,7 +49,7 @@ stone-dark|짙은 석재|돌 · 벽돌|p:slate_floor|.5|#45464A|.016|
 stone-red|붉은 석재|돌 · 벽돌|p:granite_tile_03|.4|#94493A|.006|
 gravel|자갈|돌 · 벽돌|p:clean_pebbles|.4|#A8A196|.05|
 terrazzo|테라조|돌 · 벽돌|a:Terrazzo013|.5||0|
-marble|무늬 대리석|돌 · 벽돌|a:Marble012|.7||0|
+marble|무늬 대리석|돌 · 벽돌|a:Marble012|.7|#E9E6E1|0|
 marble-green|녹색 대리석|돌 · 벽돌|a:Marble016|.6|#2F5143|0|vein
 travertine|트래버틴|돌 · 벽돌|a:Travertine009|.7||0|rough=2
 brick|붉은 벽돌|돌 · 벽돌|p:red_brick|.45||.03|

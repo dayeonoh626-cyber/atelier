@@ -4,7 +4,7 @@
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, "..");
 const ctx = { window: {} }; ctx.window = ctx; vm.createContext(ctx);
-for (const f of ["data-styles", "data-learn", "data-details", "data-brands", "data-deep", "data-people", "x-moves", "covers", "data-products", "data-projects", "data-recent", "data-designers", "data-sites", "data-boards", "data-textures", "data-weekly"]) {
+for (const f of ["data-styles", "data-learn", "data-details", "data-brands", "data-deep", "data-people", "x-moves", "covers", "data-products", "data-projects", "data-recent", "data-designers", "data-sites", "data-boards", "data-textures", "data-cutouts", "data-weekly"]) {
   const p = path.join(root, "js", f + ".js");
   if (fs.existsSync(p)) vm.runInContext(fs.readFileSync(p, "utf8"), ctx, { filename: f });
   else console.log(`(missing js/${f}.js)`);
@@ -53,6 +53,9 @@ for (const b of ctx.BRANDS || []) if (!(ctx.BRAND_CATS || []).includes(b[1]) || 
 for (const b of ctx.BOARDS || []) if (!ids.has(b.p) || b.det.length !== 2 || b.real.length < 4 || b.chips.length !== 3 || b.pal.length !== 5) E(`board ${b.p}: incomplete`);
 const tex = new Set((ctx.TEXTURES || []).map(t => t.id)), mat = ctx.MAT_TEX || {};
 for (const t of tex) if (!fs.existsSync(path.join(root, "data/tx", t + ".jpg"))) E(`texture ${t}: no image`);
+const cuts = ctx.CUTS || {};
+for (const t of tex) if (!cuts[t]) E(`texture ${t}: no collage piece (tools/build-cutouts.py)`);
+for (const t of [...Object.keys(cuts), ...Object.keys(ctx.PROPS || {})]) if (!cuts[t] || !fs.existsSync(path.join(root, "data/cut", t + ".webp"))) E(`collage piece ${t}: no image`);
 for (const [k, v] of Object.entries(mat)) if (v && !tex.has(v)) E(`material ${k}: unknown texture ${v}`);
 for (const b of ctx.BOARDS || []) {
   for (const m of b.m) if (!(m in mat)) E(`board ${b.p}: material "${m}" has no texture (MAT_TEX in tools/build-textures.py)`);
