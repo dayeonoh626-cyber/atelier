@@ -1,8 +1,9 @@
 /* 이번 주 업데이트: 매주 한 호씩, 최신 호를 맨 위에 추가. 만드는 순서와 기준은 tools/WEEKLY.md
    d 날짜 · t 제목 · s 소개 · trends [{ k 분류(컬러·자재·스타일·디자인·전시), t 제목, d 내용, use 써먹는 법, src [[이름, URL]…] }]
-   ref 새 레퍼런스 id · boards 새 참고 무드보드 id · sites 새 사이트 이름(data-sites.js) · brands 새 브랜드 이름(data-brands.js) */
+   ref 새 레퍼런스 id · more 호와 별도로 더한 레퍼런스 id(목록 앞에만 놓임, 선택) · boards 새 참고 무드보드 id · sites 새 사이트 이름(data-sites.js) · brands 새 브랜드 이름(data-brands.js) */
 window.WEEKLY = [
   { d: "2026-12-24", t: "2027년은 초록에서 시작해요", s: "주요 브랜드의 올해의 컬러가 나왔어요. 회색이 물러난 자리에 초록과 흙빛, 짙은 나무가 들어오고, 1월에는 뮌헨과 프랑크푸르트에서 큰 자재 박람회가 열려요.",
+    more: ["ad1034049","ad1032720","ad1188597","ad1031806","ad1030339","ad1186945","ad1031496","ad1029233","ad1149796","ad1149097","ad1040620","ad1190102","ad1026321","ad1034445","ad1189479","ad1020166","ad1187683","ad1187773","ad1182512","ad1092361","ad1185622","ad1188511","ad1148866","ad1189339","ad1188445","ad1029380","ad984380","ad1004543","ad1018537","ad987169","ad999251","ad963751","ad1024100","ad1035615","ad1016151","ad1016464","ad994562","ad979795","ad970165","ad977081","ad1187278","ad964198","ad977557","ad993024","ad1188141","ad1039270","ad981549","ad1023558","ad1031933","ad1031477","ad1029771","ad1029882","ad1187560"],
     trends: [
       { k: "컬러", t: "팬톤 2027 올해의 컬러, 아쿠아 스플래시", d: "12월 1일 발표된 14-4812 Aqua Splash는 맑은 청록색이에요. 몇 년간 이어진 흰색과 흙빛 뉴트럴에서 벗어난 선택이라는 평가가 많아요.", use: "욕실이나 주방 타일 한 면에 쓰고, 테라코타나 원목을 곁들여 차가움을 덜어 보세요.",
         src: [["Builder", "https://www.builderonline.com/design/consumer-trends/meet-aqua-splash-pantones-2027-color-of-the-year/"], ["Country & Town House", "https://www.countryandtownhouse.com/interiors/pantone-colour-of-the-year-2027/"]] },

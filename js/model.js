@@ -3,7 +3,7 @@
 const PRODUCTS_ = window.PRODUCTS || [], PCATS_ = window.PCATS || [], PBRANDS_ = window.PBRANDS || [];
 // recent (2021–) first; older "recent" entries become "modern"; exterior-only housing blocks are left out
 const KIND = t => /카페|베이커리|찻집/.test(t) ? "카페" : /호텔|스테이|리조트|게스트하우스/.test(t) ? "숙박" : /오피스 전환/.test(t) ? "주거" : /오피스/.test(t) ? "오피스" : /매장|쇼룸|바$|바|스토어|상점|레스토랑|상업/.test(t) ? "상업" : /뮤지엄|미술관|박물관|도서관|갤러리|전시|문화 홀/.test(t) ? "뮤지엄·공공" : /주택|아파트|빌라|하우스|집|다세대|저택|별장|궁/.test(t) ? "주거" : "기타";
-const WK_NEW = new Set((window.WEEKLY || [])[0]?.ref); // newest weekly issue comes first in lists
+const WK_NEW = new Set([...((window.WEEKLY || [])[0]?.ref || []), ...((window.WEEKLY || [])[0]?.more || [])]); // newest weekly issue comes first in lists
 const PROJECTS_ = [...(window.RECENT || []).slice().sort((a, b) => WK_NEW.has(b.id) - WK_NEW.has(a.id) || b.y - a.y || b.id.slice(2) - a.id.slice(2)), ...(window.PROJECTS || []).filter(j => !["marmalade-lane", "goldsmith-street", "gasholders", "the-silo", "via57"].includes(j.id))
   .map(j => j.era === "recent" && +String(j.y).slice(0, 4) < 2021 ? { ...j, era: "modern" } : j)].map(j => ({ ...j, kind: KIND(j.type || "") })), DES_ = window.DES || [];
 const XM_ = window.XM || { a: { items: [], groups: [], img: {}, gloss: [] }, g: { items: [], groups: [], img: {}, gloss: [] } };
